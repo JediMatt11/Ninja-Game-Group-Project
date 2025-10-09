@@ -1,8 +1,8 @@
 package gameobjects;
 
-import gameframework.gameobjects.ObjectType;
+import gameframework.gameobjects.GameObjectType;
 
-public class NinjaObjectType extends ObjectType
+public class NinjaObjectType extends GameObjectType
 {
 
 }

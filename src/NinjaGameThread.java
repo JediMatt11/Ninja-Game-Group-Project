@@ -1,23 +1,27 @@
+import gamecharacters.ElfPlayer;
 import gamecharacters.NinjaPlayer;
 import gameframework.GameLevel;
 import gameframework.GameThread;
+import gameframework.animations.Animation;
+import gameframework.animations.Spritesheet;
 import gameframework.display.GameDisplay;
 import gameframework.gameobjects.GameObjectFactory;
 import gameobjects.NinjaGameObjectFactory;
 
 import java.awt.*;
-import java.awt.image.BufferedImage;
 
-public class NinjaGameThread extends GameThread {
+public class NinjaGameThread extends GameThread
+{
     public static final int DISPLAY_WIDTH = 1920 /*1280*/;
     public static final int DISPLAY_HEIGHT = 1080 /*800*/;
 
-    public NinjaGameThread(GameObjectFactory gameObjectFactory) {
+    public NinjaGameThread(GameObjectFactory gameObjectFactory)
+    {
         super(gameObjectFactory);
-
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         //set game resolution
         GameDisplay.setDisplayResolution(DISPLAY_WIDTH, DISPLAY_HEIGHT);
         //define all game levels
@@ -34,10 +38,20 @@ public class NinjaGameThread extends GameThread {
         ninjaGameThread.setGameTitle("My Ninja Game.");
 
         //create all playable characters for the game
-        NinjaPlayer ninjaPlayer = new NinjaPlayer("elf1", 200, 200, 1,
-                300, 300, 200, 3);
+        NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
+                300, 300);
         //BufferedImage image = resourceManager.loadImageResource("elf_idle.png");
-        ninjaGameThread.addPlayableCharacter(ninjaPlayer, true);
+        ninjaGameThread.addPlayableCharacter(ninjaPlayer, false);
+
+        //guest player in the game :-) (for the time being)
+        ElfPlayer elfPlayer = new ElfPlayer("elf1", 200, 200,
+                150, 150);
+        Spritesheet spritesheet = new Spritesheet("elf_walk_right.png", 3, 2, 5);
+        Animation animation = new Animation(spritesheet, 150, 150);
+        animation.setSpeed(5);
+        elfPlayer.setCurAnimation(animation);
+        elfPlayer.setSpeed(3);
+        ninjaGameThread.addPlayableCharacter(elfPlayer, true);
 
         try
         {
