@@ -1,8 +1,6 @@
 package inputhandlers;
 
-import gameframework.gamecharacters.Player;
 import gameframework.inputhandlers.KeyboardHandler;
-
 import java.awt.event.KeyEvent;
 
 public class NinjaKeyboardHandler extends KeyboardHandler
@@ -11,11 +9,15 @@ public class NinjaKeyboardHandler extends KeyboardHandler
     public void keyPressed(KeyEvent ke)
     {
         int keyCode = ke.getKeyCode();
-        Player player = Player.getActivePlayer();
         int keyHeldId = -1;
 
         switch (keyCode)
         {
+            /* Allow character to be moved with the 'D','A','S' and 'W' in addition to
+             * the arrow keys, that are the default trigger for those actions in the engine,
+             * if you want to disable or change the functionality of the arrow keys, you need
+             * to add entries here for them.
+             */
             case KeyEvent.VK_D:
                 keyPressedActionHandler(HANDLER_MOVE_RIGHT, ke, keyHeldId);
                 break;
@@ -28,17 +30,17 @@ public class NinjaKeyboardHandler extends KeyboardHandler
             case KeyEvent.VK_W:
                 keyPressedActionHandler(HANDLER_MOVE_UP, ke, keyHeldId);
                 break;
-            case KeyEvent.VK_F2:
-                keyPressedActionHandler(HANDLER_DISPLAY_FRAMERATE, ke, keyHeldId);
-                break;
+            /*******/
             default:
+                //any non overriden keys use the engine default
+                super.keyPressed(ke);
         }
     }
 
     @Override
-    public void keyReleased(KeyEvent e)
+    public void keyReleased(KeyEvent ke)
     {
-        int keyCode = e.getKeyCode();
+        int keyCode = ke.getKeyCode();
 
         switch (keyCode)
         {
@@ -54,6 +56,8 @@ public class NinjaKeyboardHandler extends KeyboardHandler
             case KeyEvent.VK_W:
                 keyReleasedActionHandler(HANDLER_MOVE_UP);
                 break;
+            default:
+                super.keyReleased(ke);
         }
     }
 

@@ -5,10 +5,7 @@ import gameframework.gamecharacters.Player;
 import gameframework.animations.Spritesheet;
 import gameframework.animations.Animation;
 
-import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.util.Arrays;
-import java.util.List;
 
 public class ElfPlayer extends Player
 {
@@ -26,22 +23,57 @@ public class ElfPlayer extends Player
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
-
     }
 
     @Override
     public void initializeAnimations()
     {
         //initialize all of this character's animations here
+        BufferedImage image = GameThread.resourceManager.loadImageResource("spritesheets/elf_idle.png", "");
+        idle = new Animation(image, "elf_idle", scaleWidth, scaleHeight);
+
         Spritesheet spritesheet = new Spritesheet("elf_walk_right.png", 3, 2, 5);
-        walkRight = new Animation(spritesheet, 150, 150);
+        walkRight = new Animation(spritesheet, scaleWidth, scaleHeight);
         walkRight.setSpeed(5);
+        runRight = walkRight;
 
         spritesheet = new Spritesheet("elf_walk_left.png", 3, 2, 5, false);
-        walkLeft = new Animation(spritesheet, 150, 150);
+        walkLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
         walkLeft.setSpeed(5);
+        runLeft = walkLeft;
 
+        spritesheet = new Spritesheet("elf_attack_right.png", 3, 2, 5);
+        attackRight = new Animation(spritesheet, (int)(scaleWidth * 1.2), scaleHeight);
+        attackRight.setSpeed(4);
 
+    }
+
+    @Override
+    public Animation getMoveUpAnimation()
+    {
+        if (velX < 0)
+            return walkLeft;
+        else return walkRight;
+    }
+
+    @Override
+    public Animation getMoveDownAnimation()
+    {
+        return getMoveUpAnimation();
+    }
+
+    @Override
+    public Animation getRunUpAnimation()
+    {
+        if (velX < 0)
+            return runLeft;
+        else return runRight;
+    }
+
+    @Override
+    public Animation getRunDownAnimation()
+    {
+        return getRunUpAnimation();
     }
 
 }

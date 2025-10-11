@@ -1,5 +1,6 @@
 package gameobjects;
 
+import gamecharacters.DarkElf;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjectFactory;
 
@@ -13,8 +14,12 @@ public class NinjaGameObjectFactory extends GameObjectFactory
         {
             switch (type)
             {
+                case NinjaObjectType.DARK_ELF:
+                    gameObject = new DarkElf(subtype, posX, posY, 2, scaleWidth, scaleHeight);
+                    break;
             }
         }
         return gameObject;
+
     }
 }

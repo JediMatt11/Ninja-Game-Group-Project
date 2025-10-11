@@ -2,8 +2,6 @@ import gamecharacters.ElfPlayer;
 import gamecharacters.NinjaPlayer;
 import gameframework.GameLevel;
 import gameframework.GameThread;
-import gameframework.animations.Animation;
-import gameframework.animations.Spritesheet;
 import gameframework.display.GameDisplay;
 import gameframework.gameobjects.GameObjectFactory;
 import gameobjects.NinjaGameObjectFactory;
@@ -27,7 +25,7 @@ public class NinjaGameThread extends GameThread
         GameDisplay.setDisplayResolution(DISPLAY_WIDTH, DISPLAY_HEIGHT);
         //define all game levels
         GameLevel level1 = new GameLevel("level1", 1, "FirstLevel_BG.png",
-                "", new Point(83, 676));
+                "", new Point(83, 655));
         GameThread.addLevel(level1);
 
         //create a specific game factory for the game
