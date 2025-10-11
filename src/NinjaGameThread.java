@@ -7,6 +7,7 @@ import gameframework.animations.Spritesheet;
 import gameframework.display.GameDisplay;
 import gameframework.gameobjects.GameObjectFactory;
 import gameobjects.NinjaGameObjectFactory;
+import inputhandlers.NinjaKeyboardHandler;
 
 import java.awt.*;
 
@@ -36,6 +37,7 @@ public class NinjaGameThread extends GameThread
         //create the game thread and start the engine
         NinjaGameThread ninjaGameThread = new NinjaGameThread(ninjaGameObjectFactory);
         ninjaGameThread.setGameTitle("My Ninja Game.");
+        GameThread.changeKeyboardHandler(new NinjaKeyboardHandler());
 
         //create all playable characters for the game
         NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
@@ -46,11 +48,6 @@ public class NinjaGameThread extends GameThread
         //guest player in the game :-) (for the time being)
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 200, 200,
                 150, 150);
-        Spritesheet spritesheet = new Spritesheet("elf_walk_right.png", 3, 2, 5);
-        Animation animation = new Animation(spritesheet, 150, 150);
-        animation.setSpeed(5);
-        elfPlayer.setCurAnimation(animation);
-        elfPlayer.setSpeed(3);
         ninjaGameThread.addPlayableCharacter(elfPlayer, true);
 
         try

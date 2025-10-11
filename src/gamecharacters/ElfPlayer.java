@@ -22,6 +22,10 @@ public class ElfPlayer extends Player
     public void initializeStatus()
     {
         //initialize character attributes
+        speed = 2;
+        setTotalHealth(400);
+        setCurHealth(400);
+        curAnimation = idle;
 
     }
 
@@ -29,6 +33,14 @@ public class ElfPlayer extends Player
     public void initializeAnimations()
     {
         //initialize all of this character's animations here
+        Spritesheet spritesheet = new Spritesheet("elf_walk_right.png", 3, 2, 5);
+        walkRight = new Animation(spritesheet, 150, 150);
+        walkRight.setSpeed(5);
+
+        spritesheet = new Spritesheet("elf_walk_left.png", 3, 2, 5, false);
+        walkLeft = new Animation(spritesheet, 150, 150);
+        walkLeft.setSpeed(5);
+
 
     }
 
