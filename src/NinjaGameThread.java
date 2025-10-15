@@ -39,14 +39,14 @@ public class NinjaGameThread extends GameThread
 
         //create all playable characters for the game
         NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
-                300, 300);
+                135, 135);
         //BufferedImage image = resourceManager.loadImageResource("elf_idle.png");
         ninjaGameThread.addPlayableCharacter(ninjaPlayer, false);
 
         //guest player in the game :-) (for the time being)
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 200, 200,
                 150, 150);
-        ninjaGameThread.addPlayableCharacter(elfPlayer, true);
+        ninjaGameThread.addPlayableCharacter(ninjaPlayer, true);
 
         try
         {
