@@ -14,7 +14,7 @@ public class NinjaGameObjectFactory extends GameObjectFactory
         {
             switch (type)
             {
-                case NinjaObjectType.DARK_ELF:
+                case NinjaGameObjectType.DARK_ELF:
                     gameObject = new DarkElf(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
             }
