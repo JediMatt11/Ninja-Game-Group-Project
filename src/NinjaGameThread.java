@@ -56,6 +56,6 @@ public class NinjaGameThread extends GameThread
             e.printStackTrace();
         }
     }
-}
+}   
 
 // This is a test commit message from team Enemy AI
