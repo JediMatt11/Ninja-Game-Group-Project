@@ -14,7 +14,7 @@ public class SamuraiBoss extends GameCharacter
     protected Animation jumpRight;
 
 
-    public SamuraiBoss(String name, int type, int x, int y, int scaleWidth, int scaleHeight)
+    public SamuraiBoss(String name, int x, int y, int z, int scaleWidth, int scaleHeight)
     {
         super(name, NinjaObjectType.SAMURAI_MINI_BOSS, x, y, scaleWidth, scaleHeight);
     }
@@ -25,7 +25,7 @@ public class SamuraiBoss extends GameCharacter
         speed = 3;
         setTotalHealth(200);
         setCurHealth(200);
-        curAnimation = idle;
+        curAnimation = jumpLeft;
     }
 
     @Override
@@ -41,20 +41,23 @@ public class SamuraiBoss extends GameCharacter
         runRight = walkRight;
         runRight.setSpeed(6);
 
-        spritesheet = new Spritesheet("samurai_walk_left.png", 4,1,1);
+        spritesheet = new Spritesheet("samurai_walk_left.png", 4,1,4);
         walkLeft = new Animation(spritesheet,scaleWidth,scaleHeight);
         walkLeft.setSpeed(3);
         runLeft = walkLeft;
         runLeft.setSpeed(6);
 
-        spritesheet = new Spritesheet("samurai_idle.png",3,1,1);
+        spritesheet = new Spritesheet("samurai_idle.png",3,1,3);
         idle = new Animation(spritesheet,scaleWidth,scaleHeight);
+        idle.setSpeed(3);
 
-        spritesheet = new Spritesheet("samurai_jump_right.png",3,1,1);
+        spritesheet = new Spritesheet("samurai_jump_right.png",3,1,3);
         jumpRight = new Animation(spritesheet,scaleWidth,scaleHeight);
+        jumpRight.setSpeed(3);
 
-        spritesheet = new Spritesheet("samurai_jump_left.png",3,1,1);
+        spritesheet = new Spritesheet("samurai_jump_left.png",3,1,3);
         jumpLeft = new Animation(spritesheet,scaleWidth,scaleHeight);
+        jumpLeft.setSpeed(3);
 
         spritesheet = new Spritesheet("samurai_attack_right.png",1,1,1);
         attackRight = new Animation(spritesheet,scaleWidth,scaleHeight);
