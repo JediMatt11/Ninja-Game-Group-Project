@@ -35,31 +35,31 @@ public class SamuraiBoss extends GameCharacter
 
 
 
-        spritesheet = new Spritesheet("samurai_walk_right.jpg",4,1,3);
+        spritesheet = new Spritesheet("samurai_walk_right.png",4,1,3);
         walkRight = new Animation(spritesheet, scaleWidth,scaleHeight);
         walkRight.setSpeed(3);
         runRight = walkRight;
         runRight.setSpeed(6);
 
-        spritesheet = new Spritesheet("samurai_walk_left.jpg", 4,1,1);
+        spritesheet = new Spritesheet("samurai_walk_left.png", 4,1,1);
         walkLeft = new Animation(spritesheet,scaleWidth,scaleHeight);
         walkLeft.setSpeed(3);
         runLeft = walkLeft;
         runLeft.setSpeed(6);
 
-        spritesheet = new Spritesheet("samurai_idle.jpg",3,1,1);
+        spritesheet = new Spritesheet("samurai_idle.png",3,1,1);
         idle = new Animation(spritesheet,scaleWidth,scaleHeight);
 
-        spritesheet = new Spritesheet("samurai_jump_right.jpg",3,1,1);
+        spritesheet = new Spritesheet("samurai_jump_right.png",3,1,1);
         jumpRight = new Animation(spritesheet,scaleWidth,scaleHeight);
 
-        spritesheet = new Spritesheet("samurai_jump_left.jpg",3,1,1);
+        spritesheet = new Spritesheet("samurai_jump_left.png",3,1,1);
         jumpLeft = new Animation(spritesheet,scaleWidth,scaleHeight);
 
-        spritesheet = new Spritesheet("samurai_attack_right.jpg",1,1,1);
+        spritesheet = new Spritesheet("samurai_attack_right.png",1,1,1);
         attackRight = new Animation(spritesheet,scaleWidth,scaleHeight);
 
-        spritesheet = new Spritesheet("samurai_attack_left.jpg",1,1,1);
+        spritesheet = new Spritesheet("samurai_attack_left.png",1,1,1);
         attackLeft = new Animation(spritesheet,scaleWidth,scaleHeight);
 
     }
