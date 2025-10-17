@@ -57,3 +57,5 @@ public class NinjaGameThread extends GameThread
         }
     }
 }
+
+// This is a test commit message from team Enemy AI
