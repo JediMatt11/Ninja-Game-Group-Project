@@ -8,8 +8,6 @@ import gameobjects.NinjaGameObjectType;
 
 import java.util.LinkedList;
 
-import java.util.LinkedList;
-
 public class DarkElf extends GameCharacter
 {
     public DarkElf(String name,
