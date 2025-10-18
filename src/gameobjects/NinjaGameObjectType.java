@@ -5,6 +5,7 @@ import gameframework.gameobjects.GameObjectType;
 public class NinjaGameObjectType extends GameObjectType
 {
     public static final int DARK_ELF = 10;
+    public static final int NINJA = 11;
     public static final int SAMURAI_MINI_BOSS = 15;
     public static final int FIRE_SPIRIT = 10;
 
