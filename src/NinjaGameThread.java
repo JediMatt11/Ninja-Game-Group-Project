@@ -1,5 +1,6 @@
 import gamecharacters.ElfPlayer;
 import gamecharacters.NinjaPlayer;
+import gamecharacters.SamuraiBoss;
 import gameframework.GameLevel;
 import gameframework.GameThread;
 import gameframework.display.GameDisplay;
