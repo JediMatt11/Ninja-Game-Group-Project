@@ -1,7 +1,10 @@
 package gamecharacters;
 
 import gameframework.gamecharacters.GameCharacter;
+import gameframework.gameobjects.GameObject;
 import gameobjects.NinjaGameObjectType;
+
+import java.util.LinkedList;
 
 public class Ninja extends GameCharacter {
 
@@ -26,5 +29,8 @@ public class Ninja extends GameCharacter {
 
     }
 
-    public
+    @Override
+    public void update(LinkedList<GameObject> objects) {
+        super.update(objects);
+    }
 }
