@@ -12,6 +12,9 @@ import java.util.Random;
 
 public class Ninja extends GameCharacter {
 
+    private long lastMoveTime = 0; // store when the last movement happened
+    private long moveDelay = 2000; // 2 seconds
+
     public Ninja(String name,
                    int x, int y, int z,
                    int scaleWidth, int scaleHeight)
@@ -27,8 +30,6 @@ public class Ninja extends GameCharacter {
         setTotalHealth(200);
         setCurHealth(200);
         curAnimation = idle;
-        long lastMoveTime = 0;
-        int moveDelay = 1000; // milliseconds between random decisions
     }
 
     @Override
@@ -48,15 +49,23 @@ public class Ninja extends GameCharacter {
     public void update(LinkedList<GameObject> objects) {
         super.update(objects);
 
-        int randomNumber = (int)(Math.random() * 50);
+        int randomTime = (int) (Math.random() * 2000);
+        moveDelay = randomTime;
 
-        moveChar(randomNumber);
+        long currentTime = System.currentTimeMillis();
+
+        // Only move again after 2 seconds have passed
+        if (currentTime - lastMoveTime >= moveDelay) {
+            int randomNumber = (int) (Math.random() * 50);
+            moveChar(randomNumber);
+            lastMoveTime = currentTime; // reset timer
+        }
     }
 
     public void moveChar(int randomNumber){
         if (randomNumber <= 20) {
             moveRight(false);
-            curAnimation = walkLeft;
+            curAnimation = walkRight;
         }
         else if (randomNumber > 20 && randomNumber < 30) {
             stop();
@@ -64,7 +73,7 @@ public class Ninja extends GameCharacter {
         }
         else {
             moveLeft(false);
-            curAnimation = walkRight;
+            curAnimation = walkLeft;
         }
     }
 }
