@@ -25,4 +25,14 @@ public class HUDManager
     {
         setPlayer(player);
     }
+
+    public void displayInteraction()
+    {
+        //This method will be used to display any dialog between players and npc
+    }
+
+    public void initializeHearts()
+    {
+        //will be used to generate the amount of hearts a player has
+    }
 }
