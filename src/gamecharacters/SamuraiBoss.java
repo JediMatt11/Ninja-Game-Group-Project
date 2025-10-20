@@ -1,10 +1,9 @@
 package gamecharacters;
 
-import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
-import gameobjects.NinjaObjectType;
+import gameobjects.NinjaGameObjectType;
 
 public class SamuraiBoss extends GameCharacter
 {
@@ -12,10 +11,9 @@ public class SamuraiBoss extends GameCharacter
     protected Animation jumpRight;
     int i=0;
 
-
     public SamuraiBoss(String name, int x, int y, int z, int scaleWidth, int scaleHeight)
     {
-        super(name, NinjaObjectType.SAMURAI_MINI_BOSS, x, y, scaleWidth, scaleHeight);
+        super(name, NinjaGameObjectType.SAMURAI_MINI_BOSS, x, y, scaleWidth, scaleHeight);
     }
 
     @Override
@@ -31,8 +29,6 @@ public class SamuraiBoss extends GameCharacter
     public void initializeAnimations()
     {
         Spritesheet spritesheet;
-
-
 
         spritesheet = new Spritesheet("samurai_walk_right.png",4,1,3);
         walkRight = new Animation(spritesheet, scaleWidth,scaleHeight);

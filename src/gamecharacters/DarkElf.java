@@ -3,7 +3,10 @@ package gamecharacters;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
-import gameobjects.NinjaObjectType;
+import gameframework.gameobjects.GameObject;
+import gameobjects.NinjaGameObjectType;
+
+import java.util.LinkedList;
 
 public class DarkElf extends GameCharacter
 {
@@ -11,7 +14,7 @@ public class DarkElf extends GameCharacter
                    int x, int y, int z,
                    int scaleWidth, int scaleHeight)
     {
-        super(name, NinjaObjectType.DARK_ELF,
+        super(name, NinjaGameObjectType.DARK_ELF,
                 x, y, scaleWidth, scaleHeight);
     }
 
@@ -32,20 +35,25 @@ public class DarkElf extends GameCharacter
         walkLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
     }
 
-    public void update()
+    public void update(LinkedList<GameObject> objects)
     {
-        super.update();
+        super.update(objects);
 
         int randomNumber = (int)(Math.random() * 50);
 
         if (randomNumber < 12)
-            velX = getSpeed();
+            moveRight(false);
         else if (randomNumber < 25)
-            velX = - getSpeed();
+            moveLeft(false);
         /*else if (randomNumber < 45)
-            velY = getSpeed();
+            moveUp(false);
         else
-            velY = -getSpeed();*/
+            moveDown(false);*/
+    }
 
+    @Override
+    public boolean handleObjectCollision(GameObject object)
+    {
+        return false;
     }
 }
