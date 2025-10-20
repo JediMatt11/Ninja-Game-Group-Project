@@ -462,7 +462,7 @@
 < 6291 952 3 Skeleton_Enemy 80 91 >
 < 5591 954 3 Skeleton_Enemy 80 91 >
 < 5066 953 3 Skeleton_Enemy 80 91 >
-< 6509 920 3 MiniBoss_1 109 124 >
+< 6509 920 15 MiniBoss_1 109 124 >
 < 6451 1227 3 Spikes_01 81 41 >
 < 6535 1228 3 Spikes_01 81 41 >
 < 6803 1182 3 big-treasure-chest-closed 127 87 >
@@ -691,4 +691,3 @@
 < 4387 2170 3 empty_fill 1032 517 >
 < 8705 2161 3 empty_fill 4315 516 >
 < 96 655 10 dark_elf 150 150 >
-< 200 200 15 samurai 150 150 >
