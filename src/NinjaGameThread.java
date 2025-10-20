@@ -40,14 +40,13 @@ public class NinjaGameThread extends GameThread
 
         //create all playable characters for the game
         NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
-                300, 300);
-        //BufferedImage image = resourceManager.loadImageResource("elf_idle.png");
-        ninjaGameThread.addPlayableCharacter(ninjaPlayer, false);
+                130, 130);
+        GameThread.addPlayableCharacter(ninjaPlayer, false);
 
         //guest player in the game :-) (for the time being)
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 200, 200,
                 150, 150);
-        ninjaGameThread.addPlayableCharacter(elfPlayer, true);
+        GameThread.addPlayableCharacter(elfPlayer, true);
 
         try
         {
@@ -57,4 +56,6 @@ public class NinjaGameThread extends GameThread
             e.printStackTrace();
         }
     }
-}
+}   
+
+// This is a test commit message from team Enemy AI

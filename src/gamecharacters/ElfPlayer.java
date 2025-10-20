@@ -4,6 +4,8 @@ import gameframework.GameThread;
 import gameframework.gamecharacters.Player;
 import gameframework.animations.Spritesheet;
 import gameframework.animations.Animation;
+import gameframework.gameobjects.GameObject;
+import gameobjects.NinjaGameObjectType;
 
 import java.awt.image.BufferedImage;
 
@@ -76,4 +78,23 @@ public class ElfPlayer extends Player
         return getRunUpAnimation();
     }
 
+    @Override
+    public boolean handleObjectCollision(GameObject go)
+    {
+        //Handle here any objects that require some specific action by the
+        //elf character when collision occurs
+        boolean handled = true;
+
+        switch (go.getType())
+        {
+            case NinjaGameObjectType.DARK_ELF:
+                handleCollision(go);
+                break;
+            default:
+                handled = super.handleObjectCollision(go);
+                break;
+        }
+        return handled;
+
+    }
 }
