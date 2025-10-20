@@ -82,7 +82,7 @@
 < 2383 508 3 top_stone 91 87 >
 < 2472 507 3 top_stone 91 88 >
 < 2558 508 3 top_stone 97 87 >
-< 2384 408 3 1side 94 112 >
+< 2384 408 11 1side 94 112 >
 < 2616 15 3 bottom_left_stone 96 72 >
 < 2709 27 3 roof_slant_left 94 86 >
 < 2763 71 3 roof_slant_left 91 79 >
