@@ -30,7 +30,7 @@ public class SamuraiBoss extends GameCharacter
     {
         Spritesheet spritesheet;
 
-        spritesheet = new Spritesheet("samurai_walk_right.png",4,1,3);
+        spritesheet = new Spritesheet("samurai_walk_right.png",4,1,4);
         walkRight = new Animation(spritesheet, scaleWidth,scaleHeight);
         walkRight.setSpeed(3);
         runRight = walkRight;
