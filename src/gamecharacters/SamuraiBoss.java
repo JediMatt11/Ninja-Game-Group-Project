@@ -6,9 +6,6 @@ import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
 import gameobjects.NinjaObjectType;
 
-import java.awt.image.BufferedImage;
-import java.util.Timer;
-
 public class SamuraiBoss extends GameCharacter
 {
     protected Animation jumpLeft;
