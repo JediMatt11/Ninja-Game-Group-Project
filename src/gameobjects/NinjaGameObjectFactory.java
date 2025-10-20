@@ -28,7 +28,7 @@ public class NinjaGameObjectFactory extends GameObjectFactory
 
 
                 case LEVEL_BOSS: //
-                    gameObject = new LevelBoss("boss1", posX, posY, 2, scaleWidth, scaleHeight);
+                    gameObject = new LevelBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
             }
         }

@@ -5,10 +5,12 @@ import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
+import gameframework.gameobjects.GameObject;
 import gameobjects.NinjaGameObjectType;
 //import gameobjects.NinjaObjectType;
 
 import java.awt.image.BufferedImage;
+import java.util.LinkedList;
 
 
 public class LevelBoss extends GameCharacter {
@@ -68,12 +70,9 @@ public class LevelBoss extends GameCharacter {
     }
 
 
+    public void update(LinkedList<GameObject> objects) {
 
-
-
-    public void update() {
-
-        //super.update();
+        super.update(objects);
 
         // Example: follow player X position (you can pass player reference later)
         // For now, let's make it move left/right randomly for testing
@@ -141,4 +140,15 @@ public class LevelBoss extends GameCharacter {
         System.out.println("Boss uses SPECIAL attack!");
         attackCooldown = 150;
     }
+
+    @Override
+    public boolean handleObjectCollision(GameObject object)
+    {
+        return false;
+    }
+
+
+
+
+
 }

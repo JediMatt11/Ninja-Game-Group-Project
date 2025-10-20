@@ -52,8 +52,7 @@ public class NinjaGameThread extends GameThread
         GameThread.addPlayableCharacter(elfPlayer, true);
 
 
-        LevelBoss boss = new LevelBoss("boss1", 800, 600, 2, 300, 300);
-        ninjaGameThread.addPlayableCharacter(LevelBoss,false);
+
 
         try
         {
