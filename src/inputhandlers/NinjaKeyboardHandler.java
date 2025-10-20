@@ -30,6 +30,9 @@ public class NinjaKeyboardHandler extends KeyboardHandler
             case KeyEvent.VK_W:
                 keyPressedActionHandler(HANDLER_MOVE_UP, ke, keyHeldId);
                 break;
+            case KeyEvent.VK_E:
+                keyPressedActionHandler(HANDLER_RANGED_ATTACK_RIGHT, ke, keyHeldId);
+                break;
             /*******/
             default:
                 //any non overriden keys use the engine default
@@ -55,6 +58,9 @@ public class NinjaKeyboardHandler extends KeyboardHandler
                 break;
             case KeyEvent.VK_W:
                 keyReleasedActionHandler(HANDLER_MOVE_UP);
+                break;
+            case KeyEvent.VK_E:
+                keyReleasedActionHandler(HANDLER_RANGED_ATTACK_RIGHT);
                 break;
             default:
                 super.keyReleased(ke);

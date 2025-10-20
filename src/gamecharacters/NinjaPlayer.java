@@ -1,6 +1,11 @@
 package gamecharacters;
 
+import gameframework.GameThread;
+import gameframework.animations.Animation;
+import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.Player;
+
+import java.awt.image.BufferedImage;
 
 public class NinjaPlayer extends Player
 {
@@ -13,12 +18,60 @@ public class NinjaPlayer extends Player
     @Override
     public void initializeStatus()
     {
-
+        //initialize character attributes
+        speed = 2;
+        setTotalHealth(400);
+        setCurHealth(400);
+        curAnimation = idle;
     }
 
     @Override
     public void initializeAnimations()
     {
+        //initialize all of this character's animations here
+        BufferedImage image = GameThread.resourceManager.loadImageResource("spritesheets/ninja_player_idle.png", "");
+        idle = new Animation(image, "ninja_player_idle", scaleWidth, scaleHeight);
 
+        Spritesheet spritesheet = new Spritesheet("ninja_player_walk_right.png", 4, 1, 4);
+        walkRight = new Animation(spritesheet, scaleWidth, scaleHeight);
+        walkRight.setSpeed(5);
+        runRight = walkRight;
+
+        spritesheet = new Spritesheet("ninja_player_walk_left.png", 4, 1, 4, false);
+        walkLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
+        walkLeft.setSpeed(5);
+        runLeft = walkLeft;
+
+        spritesheet = new Spritesheet("ninja_player_attack_right.png", 1, 1, 1);
+        attackRight = new Animation(spritesheet, scaleWidth, scaleHeight);
+        attackRight.setSpeed(4);
+    }
+
+    @Override
+    public Animation getMoveUpAnimation()
+    {
+        if (velX < 0)
+            return walkLeft;
+        else return walkRight;
+    }
+
+    @Override
+    public Animation getMoveDownAnimation()
+    {
+        return getMoveUpAnimation();
+    }
+
+    @Override
+    public Animation getRunUpAnimation()
+    {
+        if (velX < 0)
+            return runLeft;
+        else return runRight;
+    }
+
+    @Override
+    public Animation getRunDownAnimation()
+    {
+        return getRunUpAnimation();
     }
 }
