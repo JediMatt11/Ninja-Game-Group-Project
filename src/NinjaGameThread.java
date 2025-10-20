@@ -1,4 +1,5 @@
 import gamecharacters.ElfPlayer;
+import gamecharacters.Ninja;
 import gamecharacters.NinjaPlayer;
 import gamecharacters.SamuraiBoss;
 import gameframework.GameLevel;
@@ -47,6 +48,10 @@ public class NinjaGameThread extends GameThread
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 200, 200,
                 150, 150);
         GameThread.addPlayableCharacter(elfPlayer, true);
+
+        //Add ninja character testing
+        Ninja ninjaCharacter = new Ninja("1side", 2384, 408,3, 194,
+                112);
 
         try
         {
