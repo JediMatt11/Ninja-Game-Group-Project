@@ -5,6 +5,7 @@ import gamecharacters.NinjaPlayer;
 import gamecharacters.SamuraiBoss;
 import gameframework.GameLevel;
 import gameframework.GameThread;
+import gameframework.collision.CollisionLayers;
 import gameframework.display.GameDisplay;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObjectFactory;
@@ -52,6 +53,12 @@ public class NinjaGameThread extends GameThread
                 150, 150);
         GameThread.addPlayableCharacter(elfPlayer, true);
 
+        //Test adding ElfPlayer to Character collision layer
+        //Add characters to the character collision layer
+        CollisionLayers.characterLayer.add(elfPlayer);
+
+        //Have characters scan the ground layer
+        elfPlayer.addCollisionScanLayer(CollisionLayers.groundLayer);
 
 
 

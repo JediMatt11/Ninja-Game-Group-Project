@@ -4,6 +4,7 @@ import gamecharacters.DarkElf;
 import gamecharacters.LevelBoss;
 import gamecharacters.Ninja;
 import gamecharacters.SamuraiBoss;
+import gameframework.collision.CollisionLayers;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjectFactory;
 
