@@ -7,8 +7,9 @@ public class NinjaGameObjectType extends GameObjectType
     public static final int DARK_ELF = 10;
     public static final int NINJA = 11;
     public static final int SAMURAI_MINI_BOSS = 15;
-    public static final int FIRE_SPIRIT = 10;
-
+    public static final int LEVEL_BOSS = 20;
+    public static final int FIRE_SPIRIT = 12;
     public static final int SKELETON = 13;
+
 
 }

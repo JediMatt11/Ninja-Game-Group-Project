@@ -1,10 +1,12 @@
 import gamecharacters.ElfPlayer;
+import gamecharacters.LevelBoss;
 import gamecharacters.Ninja;
 import gamecharacters.NinjaPlayer;
 import gamecharacters.SamuraiBoss;
 import gameframework.GameLevel;
 import gameframework.GameThread;
 import gameframework.display.GameDisplay;
+import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObjectFactory;
 import gameobjects.NinjaGameObjectFactory;
 import inputhandlers.NinjaKeyboardHandler;
@@ -15,6 +17,7 @@ public class NinjaGameThread extends GameThread
 {
     public static final int DISPLAY_WIDTH = 1920 /*1280*/;
     public static final int DISPLAY_HEIGHT = 1080 /*800*/;
+    private static Player LevelBoss;
 
     public NinjaGameThread(GameObjectFactory gameObjectFactory)
     {
@@ -48,6 +51,9 @@ public class NinjaGameThread extends GameThread
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 200, 200,
                 150, 150);
         GameThread.addPlayableCharacter(elfPlayer, true);
+
+
+
 
         try
         {

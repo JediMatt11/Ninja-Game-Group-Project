@@ -1,6 +1,7 @@
 package gameobjects;
 
 import gamecharacters.DarkElf;
+import gamecharacters.LevelBoss;
 import gamecharacters.Ninja;
 import gamecharacters.SamuraiBoss;
 import gameframework.gameobjects.GameObject;
@@ -21,6 +22,9 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                     break;
                 case NinjaGameObjectType.SAMURAI_MINI_BOSS:
                     gameObject = new SamuraiBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
+                    break;
+                case LEVEL_BOSS: //
+                    gameObject = new LevelBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
                 case NinjaGameObjectType.NINJA:
                     gameObject = new Ninja(subtype, posX, posY, 2, scaleWidth, scaleHeight);
