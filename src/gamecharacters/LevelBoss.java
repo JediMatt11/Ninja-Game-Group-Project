@@ -11,6 +11,13 @@ import gameobjects.NinjaGameObjectType;
 
 import java.awt.image.BufferedImage;
 import java.util.LinkedList;
+// work on take damge method
+// talk to the player team
+// we are using hitboxes
+//
+ // what is the boss going to interact with the player and the ground.
+
+
 
 
 public class LevelBoss extends GameCharacter {
@@ -69,7 +76,7 @@ public class LevelBoss extends GameCharacter {
 
     }
 
-
+// work on the direction
     public void update(LinkedList<GameObject> objects) {
 
         super.update(objects);
@@ -147,7 +154,7 @@ public class LevelBoss extends GameCharacter {
         return false;
     }
 
-
+// use the direction to face the correct way
 
 
 
