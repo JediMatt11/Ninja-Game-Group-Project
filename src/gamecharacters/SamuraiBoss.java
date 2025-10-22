@@ -68,6 +68,7 @@ public class SamuraiBoss extends GameCharacter
     public void update(LinkedList<GameObject> objects)
     {
         super.update(objects);
+
         if(i<30)
         {
             velX = 3;

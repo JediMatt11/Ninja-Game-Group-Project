@@ -25,7 +25,7 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                 case NinjaGameObjectType.SAMURAI_MINI_BOSS:
                     gameObject = new SamuraiBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
-                case LEVEL_BOSS: //
+                case NinjaGameObjectType.LEVEL_BOSS: //
                     gameObject = new LevelBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
                 case NinjaGameObjectType.NINJA:
