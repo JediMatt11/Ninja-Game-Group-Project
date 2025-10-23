@@ -1,9 +1,6 @@
 package gameobjects;
 
-import gamecharacters.DarkElf;
-import gamecharacters.LevelBoss;
-import gamecharacters.Ninja;
-import gamecharacters.SamuraiBoss;
+import gamecharacters.*;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjectFactory;
 
@@ -29,6 +26,8 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                 case NinjaGameObjectType.NINJA:
                     gameObject = new Ninja(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
+                case NinjaGameObjectType.PEASHOOTER_MINI_BOSS:
+                    gameObject = new PeaShooterBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
             }
         }
         return gameObject;
