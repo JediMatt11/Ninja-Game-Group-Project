@@ -50,7 +50,7 @@ public class NinjaGameThread extends GameThread
         //guest player in the game :-) (for the time being)
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 200, 200,
                 150, 150);
-        GameThread.addPlayableCharacter(elfPlayer, true);
+        GameThread.addPlayableCharacter(ninjaPlayer, true);
 
 
 

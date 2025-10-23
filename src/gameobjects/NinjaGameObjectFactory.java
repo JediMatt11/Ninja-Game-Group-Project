@@ -7,6 +7,8 @@ import gamecharacters.SamuraiBoss;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjectFactory;
 
+import static gameobjects.NinjaGameObjectType.LEVEL_BOSS;
+
 public class NinjaGameObjectFactory extends GameObjectFactory
 {
     public GameObject createGameObject(String objectStr)
