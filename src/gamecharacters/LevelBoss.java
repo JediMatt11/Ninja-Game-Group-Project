@@ -26,7 +26,13 @@ public class LevelBoss extends GameCharacter {
     private int attackCooldown = 0; // frames until next attack allowed
     private int attackPhase = 1;// 1 = normal, 2 = enraged, etc.
     private Animation attack;
-    private int frameCounter = 0;   // used for movement timing
+    private int frameCounter = 0;
+
+
+    // === Boss-specific animations ===
+    private Animation heavyAttackLeft, heavyAttackRight;
+    private Animation specialAttackLeft, specialAttackRight;
+
 
 
     public LevelBoss(String name,
@@ -79,28 +85,23 @@ public class LevelBoss extends GameCharacter {
         attackLeft.setSpeed(4);
 
 // ====== HEAVY ATTACK (Phase 2) ======
-        // You can reuse same sprite temporarily if needed.
-        // we need the engine to support them
-        Spritesheet heavyRightSheet = new Spritesheet(
-                "boss_attack/boss_heavy_right.png", 3, 1, 3);
-        Animation heavyAttackRight = new Animation(heavyRightSheet, (int)(scaleWidth * 1.3), scaleHeight);
+        Spritesheet heavyRightSheet = new Spritesheet("boss_attack/boss_heavy_right.png", 3, 1, 3);
+        heavyAttackRight = new Animation(heavyRightSheet, (int)(scaleWidth * 1.3), scaleHeight);
         heavyAttackRight.setSpeed(3);
 
-        Spritesheet heavyLeftSheet = new Spritesheet(
-                "boss_attack/boss_heavy_left.png", 3, 1, 3, false);
-        Animation heavyAttackLeft = new Animation(heavyLeftSheet, (int)(scaleWidth * 1.3), scaleHeight);
+        Spritesheet heavyLeftSheet = new Spritesheet("boss_attack/boss_heavy_left.png", 3, 1, 3, false);
+        heavyAttackLeft = new Animation(heavyLeftSheet, (int)(scaleWidth * 1.3), scaleHeight);
         heavyAttackLeft.setSpeed(3);
-
 
         // ====== SPECIAL ATTACK (Phase 3) ======
         Spritesheet specialRightSheet = new Spritesheet(
                 "boss_attack/boss_special_right.png", 4, 1, 4);
-        Animation specialAttackRight = new Animation(specialRightSheet, (int)(scaleWidth * 1.4), scaleHeight);
+        specialAttackRight = new Animation(specialRightSheet, (int)(scaleWidth * 1.4), scaleHeight);
         specialAttackRight.setSpeed(2);
 
         Spritesheet specialLeftSheet = new Spritesheet(
                 "boss_attack/boss_special_left.png", 4, 1, 4, false);
-        Animation specialAttackLeft = new Animation(specialLeftSheet, (int)(scaleWidth * 1.4), scaleHeight);
+        specialAttackLeft = new Animation(specialLeftSheet, (int)(scaleWidth * 1.4), scaleHeight);
         specialAttackLeft.setSpeed(2);
 
         // ====== DIE (Death animation) ======
@@ -187,37 +188,19 @@ public class LevelBoss extends GameCharacter {
     }
 
     private void basicAttack() {
-        if (direction == Direction.LEFT) {
-            curAnimation = attackLeft;
-        } else {
-            curAnimation = attackRight;
-        }
-
+        curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
         System.out.println("Boss uses BASIC attack!");
         attackCooldown = 90;
-
-
-
     }
 
     private void heavyAttack() {
-        if (direction == Direction.LEFT) {
-            curAnimation = attackLeft;
-        } else {
-            curAnimation = attackRight;
-        }
-
+        curAnimation = (direction == Direction.LEFT) ? heavyAttackLeft : heavyAttackRight;
         System.out.println("Boss uses HEAVY attack!");
         attackCooldown = 120;
     }
 
     private void specialAttack() {
-        if (direction == Direction.LEFT) {
-            curAnimation = attackLeft;
-        } else {
-            curAnimation = attackRight;
-        }
-
+        curAnimation = (direction == Direction.LEFT) ? specialAttackLeft : specialAttackRight;
         System.out.println("Boss uses SPECIAL attack!");
         attackCooldown = 150;
     }
