@@ -8,10 +8,7 @@ public class HUDManager
 {
     private NinjaPlayer player;
 
-    private int hearts;
-    private int arrowAmount;
-    private int kunaiAmount;
-    private int shurikenAmount;
+    private ArrayList <Heart> hearts;
 
 
     public NinjaPlayer getPlayer() {return player;}
@@ -24,8 +21,10 @@ public class HUDManager
     public HUDManager(NinjaPlayer player)
     {
         setPlayer(player);
-    }
 
+
+
+    }
     public void displayInteraction()
     {
         //This method will be used to display any dialog between players and npc
@@ -33,6 +32,24 @@ public class HUDManager
 
     public void initializeHearts()
     {
-        //will be used to generate the amount of hearts a player has
+        //will be used to generate the amount of hearts a player has/ initially
+        int heartAmount = player.getTotalHealth()/100;
+        Heart emptyHeart = new Heart(true);
+        while (heartAmount > 0)
+        {
+            hearts.add(emptyHeart);
+            heartAmount -= 1;
+        }
+
+        //will be used to generate the amount of hearts that are full
+        int fullHeartAmount = player.getCurHealth()/100;
+        while (fullHeartAmount > 0)
+        {
+            for (Heart heart: hearts)
+            {
+                heart.setHeartIsEmpty(false);
+                fullHeartAmount --;
+            }
+        }
     }
 }
