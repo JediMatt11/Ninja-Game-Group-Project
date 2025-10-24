@@ -7,6 +7,7 @@ import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gameobjects.Direction;
 import gameframework.gameobjects.GameObject;
+import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
 //import gameobjects.NinjaObjectType;
 
@@ -118,7 +119,7 @@ public class LevelBoss extends GameCharacter {
 // work on the direction
     public void update(LinkedList<GameObject> objects) {
 
-        super.update(objects);
+        super.update((GameObjects) objects);
 
         // Example: follow player X position (you can pass player reference later)
         // For now, let's make it move left/right randomly for testing

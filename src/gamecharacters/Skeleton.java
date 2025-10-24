@@ -5,6 +5,7 @@ import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gameobjects.GameObject;
+import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
 
 import java.awt.image.BufferedImage;
@@ -33,9 +34,9 @@ public class Skeleton extends GameCharacter {
         idle = new Animation(spritesheet, scaleWidth, scaleHeight);
     }
 
-    @Override
+
     public void update(LinkedList<GameObject> objects){
 
-        super.update(objects);
+        super.update((GameObjects) objects);
     }
 }

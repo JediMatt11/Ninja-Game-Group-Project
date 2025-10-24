@@ -4,6 +4,7 @@ import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gameobjects.GameObject;
+import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
 
 import javax.swing.*;
@@ -45,9 +46,9 @@ public class Ninja extends GameCharacter {
         idle = new Animation(spritesheetIdle, scaleWidth, scaleHeight);
     }
 
-    @Override
+
     public void update(LinkedList<GameObject> objects) {
-        super.update(objects);
+        super.update((GameObjects) objects);
 
         int randomTime = (int) (Math.random() * 2000);
         moveDelay = randomTime;
