@@ -3,12 +3,8 @@ package gamecharacters;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
-import gameframework.gameobjects.GameObject;
+import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
-
-import javax.swing.*;
-import java.util.LinkedList;
-import java.util.Random;
 
 public class Ninja extends GameCharacter {
 
@@ -46,7 +42,7 @@ public class Ninja extends GameCharacter {
     }
 
     @Override
-    public void update(LinkedList<GameObject> objects) {
+    public void update(GameObjects objects) {
         super.update(objects);
 
         int randomTime = (int) (Math.random() * 2000);
