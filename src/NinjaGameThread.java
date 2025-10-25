@@ -25,7 +25,7 @@ public class NinjaGameThread extends GameThread
         GameDisplay.setDisplayResolution(DISPLAY_WIDTH, DISPLAY_HEIGHT);
         //define all game levels
         GameLevel level1 = new GameLevel("level1", 1, "FirstLevel_BG.png",
-                "", new Point(153, 655));
+                "", new Point(153, 655), 45, 1);
         GameThread.addLevel(level1);
 
         //create a specific game factory for the game
