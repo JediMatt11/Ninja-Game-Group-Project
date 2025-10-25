@@ -4,6 +4,7 @@ import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gameobjects.GameObject;
+import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
 
 import java.util.LinkedList;
@@ -65,7 +66,7 @@ public class SamuraiBoss extends GameCharacter
 
     }
 
-    public void update(LinkedList<GameObject> objects)
+    public void update(GameObjects objects)
     {
         super.update(objects);
 
