@@ -21,7 +21,7 @@ public class ElfPlayer extends Player
     public void initializeStatus()
     {
         //initialize character attributes
-        speed = 7;
+        speed = 3;
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
@@ -107,13 +107,4 @@ public class ElfPlayer extends Player
         return handled;
     }
 
-    public boolean isAbleToMove()
-    {
-        return super.isAbleToMove();
-    }
-
-    public void changeActiveAnimation(Animation newAnimation)
-    {
-       super.changeActiveAnimation(newAnimation);
-    }
 }
