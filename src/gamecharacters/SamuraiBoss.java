@@ -66,7 +66,7 @@ public class SamuraiBoss extends GameCharacter
 
     }
 
-    public void update(LinkedList<GameObject> objects)
+    public void update(GameObjects objects)
     {
         super.update((GameObjects) objects);
 

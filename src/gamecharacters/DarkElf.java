@@ -36,7 +36,7 @@ public class DarkElf extends GameCharacter
         walkLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
     }
 
-    public void update(LinkedList<GameObject> objects)
+    public void update(GameObjects objects)
     {
         super.update((GameObjects) objects);
 

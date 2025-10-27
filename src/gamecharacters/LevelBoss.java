@@ -9,20 +9,16 @@ import gameframework.gameobjects.Direction;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
-//import gameobjects.NinjaObjectType;
-
 import java.awt.image.BufferedImage;
-import java.util.LinkedList;
-// work on take damge method
+
+// work on take damage method
 // talk to the player team
 // we are using hitboxes
 //
  // what is the boss going to interact with the player and the ground.
 
-
-
-
-public class LevelBoss extends GameCharacter {
+public class LevelBoss extends GameCharacter
+{
     private int attackCooldown = 0; // frames until next attack allowed
     private int attackPhase = 1;// 1 = normal, 2 = enraged, etc.
     private Animation attack;
@@ -37,14 +33,16 @@ public class LevelBoss extends GameCharacter {
 
     public LevelBoss(String name,
                      int x, int y, int z,
-                     int scaleWidth, int scaleHeight) {
+                     int scaleWidth, int scaleHeight)
+    {
         super(name, NinjaGameObjectType.LEVEL_BOSS,
                 x, y, scaleWidth, scaleHeight);
 
     }
 
     @Override
-    public void initializeStatus() {
+    public void initializeStatus()
+    {
         // The boss should be stronger and slower than regular enemies
         speed = 2;                 // slower but powerful
         setTotalHealth(1000);      // high HP for a boss
@@ -54,7 +52,8 @@ public class LevelBoss extends GameCharacter {
     }
 
     @Override
-    public void initializeAnimations() {
+    public void initializeAnimations()
+    {
 
 // Idle animation // idel is 0
         BufferedImage idleImg = GameThread.resourceManager.loadImageResource("spritesheets/bossidle.png", "");
@@ -117,10 +116,9 @@ public class LevelBoss extends GameCharacter {
 
     }
 
-// work on the direction
-    public void update(LinkedList<GameObject> objects) {
-
-        super.update((GameObjects) objects);
+    public void update(GameObjects objects)
+    {
+        super.update(objects);
 
         // Example: follow player X position (you can pass player reference later)
         // For now, let's make it move left/right randomly for testing
@@ -142,7 +140,8 @@ public class LevelBoss extends GameCharacter {
         if (attackCooldown > 0) attackCooldown--;
     }
 // this would be called when it hits a player
-    public void takeDamage(int damage) {
+    public void takeDamage(int damage)
+    {
         setCurHealth(getCurHealth() - damage);
 
         // Optional: play a hurt animation
@@ -152,12 +151,6 @@ public class LevelBoss extends GameCharacter {
             getDieRightAnimation();
         }
     }
-
-
-
-
-
-
 
     // =============================
     // Attack logic by phase
