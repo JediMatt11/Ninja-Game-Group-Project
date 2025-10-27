@@ -3,12 +3,17 @@ package gamecharacters;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
+import gameframework.gameobjects.GameObject;
+import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
+
+import java.util.LinkedList;
 
 public class SamuraiBoss extends GameCharacter
 {
     protected Animation jumpLeft;
     protected Animation jumpRight;
+    int i=0;
 
     public SamuraiBoss(String name, int x, int y, int z, int scaleWidth, int scaleHeight)
     {
@@ -21,7 +26,7 @@ public class SamuraiBoss extends GameCharacter
         speed = 3;
         setTotalHealth(200);
         setCurHealth(200);
-        curAnimation = jumpLeft;
+        curAnimation = idle;
     }
 
     @Override
@@ -29,7 +34,7 @@ public class SamuraiBoss extends GameCharacter
     {
         Spritesheet spritesheet;
 
-        spritesheet = new Spritesheet("samurai_walk_right.png",4,1,3);
+        spritesheet = new Spritesheet("samurai_walk_right.png",4,1,4);
         walkRight = new Animation(spritesheet, scaleWidth,scaleHeight);
         walkRight.setSpeed(3);
         runRight = walkRight;
@@ -43,7 +48,7 @@ public class SamuraiBoss extends GameCharacter
 
         spritesheet = new Spritesheet("samurai_idle.png",3,1,3);
         idle = new Animation(spritesheet,scaleWidth,scaleHeight);
-        idle.setSpeed(3);
+        idle.setSpeed(10);
 
         spritesheet = new Spritesheet("samurai_jump_right.png",3,1,3);
         jumpRight = new Animation(spritesheet,scaleWidth,scaleHeight);
@@ -58,6 +63,27 @@ public class SamuraiBoss extends GameCharacter
 
         spritesheet = new Spritesheet("samurai_attack_left.png",1,1,1);
         attackLeft = new Animation(spritesheet,scaleWidth,scaleHeight);
+
+    }
+
+    public void update(GameObjects objects)
+    {
+        super.update((GameObjects) objects);
+
+        if(i<30)
+        {
+            velX = 3;
+            curAnimation = walkRight;
+        }
+        else
+        {
+            velX = -3;
+            curAnimation = walkLeft;
+        }
+        i++;
+        if (i == 60)
+            i=0;
+
 
     }
 }

@@ -4,6 +4,7 @@ import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.Player;
+import gameframework.gameobjects.GameObjects;
 
 import java.awt.image.BufferedImage;
 
@@ -73,5 +74,10 @@ public class NinjaPlayer extends Player
     public Animation getRunDownAnimation()
     {
         return getRunUpAnimation();
+    }
+
+    public void update(GameObjects gameObjects)
+    {
+        super.update(gameObjects);
     }
 }
