@@ -47,7 +47,8 @@ public class LevelBoss extends GameCharacter
         speed = 2;                 // slower but powerful
         setTotalHealth(1000);      // high HP for a boss
         setCurHealth(1000);
-        //attackPower = 50;          // you can define this field in GameCharacter if needed
+        gravity = 10;
+
         curAnimation = idle;       // start idle
     }
 
