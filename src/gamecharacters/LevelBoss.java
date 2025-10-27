@@ -56,9 +56,13 @@ public class LevelBoss extends GameCharacter
     public void initializeAnimations()
     {
 
-// Idle animation // idel is 0
-        BufferedImage idleImg = GameThread.resourceManager.loadImageResource("spritesheets/bossidle.png", "");
-        idle = new Animation(idleImg, "boss_idle", scaleWidth, scaleHeight);
+// Idle animation (now using spritesheet)
+// Suppose your sheet has 4 frames in 1 row — adjust rows/cols/frames as needed
+        Spritesheet idleSheet = new Spritesheet("boss_idle/bossIldleSheet.png", 1, 2, 2, false);
+        idle = new Animation(idleSheet, scaleWidth, scaleHeight);
+        idle.setSpeed(5);
+
+
 // Walk right animation (temporarily we can reuse attack sprite if needed)
 // walking right is 3
         Spritesheet walkRightSheet = new Spritesheet("boss_walking/boss_walking_3.png", 1, 1, 1, false);
