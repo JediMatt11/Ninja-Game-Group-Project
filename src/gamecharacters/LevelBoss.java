@@ -186,7 +186,7 @@ public class LevelBoss extends GameCharacter {
                 break;
         }
     }
-
+// add this to master
     private void basicAttack() {
         curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
         System.out.println("Boss uses BASIC attack!");
