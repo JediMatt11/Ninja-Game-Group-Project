@@ -3,6 +3,7 @@ package gamecharacters;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
+import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
@@ -14,9 +15,11 @@ import java.util.Random;
 
 public class Ninja extends GameCharacter {
 
+    private final long MAX_CHARACTER_VISION = 5000;
     private long lastMoveTime = 0; // store when the last movement happened
-    private long moveDelay = 2000; // 2 seconds
-    private ElfPlayer elfPlayer;
+    private long moveDelay = 2000;
+    private double distanceToPlayer;
+    private Player elfPlayer;
     private Point spawnPoint;
     private Point leftPatrolBounds;
     private Point rightPatrolBounds;
@@ -25,8 +28,8 @@ public class Ninja extends GameCharacter {
     private Random rand = new Random();
 
     public Ninja(String name,
-                   int x, int y, int z,
-                   int scaleWidth, int scaleHeight)
+                 int x, int y, int z,
+                 int scaleWidth, int scaleHeight)
     {
         super(name, NinjaGameObjectType.NINJA,
                 x, y, scaleWidth, scaleHeight);
@@ -51,24 +54,39 @@ public class Ninja extends GameCharacter {
     @Override
     public void initializeAnimations() {
         Spritesheet spritesheetLeft = new Spritesheet("ninja_enemy_walk_left.png",
-                2, 1,2, false);
+                2, 1, 2, false);
         walkLeft = new Animation(spritesheetLeft, scaleWidth, scaleHeight);
         walkLeft.setSpeed(5);
+
         Spritesheet spritesheetRight = new Spritesheet("ninja_enemy_walk_right.png",
-                2, 1,2, false);
+                2, 1, 2, false);
         walkRight = new Animation(spritesheetRight, scaleWidth, scaleHeight);
         walkRight.setSpeed(5);
+
         Spritesheet spritesheetIdle = new Spritesheet("ninja_idle.png",
-                1, 1,1, false);
+                1, 1, 1, false);
         idle = new Animation(spritesheetIdle, scaleWidth, scaleHeight);
         idle.setSpeed(5);
     }
 
-
-    public void update(LinkedList<GameObject> objects) {
+    public void update(GameObjects objects) {
         super.update((GameObjects) objects);
 
-        // LAZY Instace creator, check if the spawnPoint is null and if yes, set the spawn point to the current x and y (spawn point)
+        // Code to grab the elf player instance from the object list
+        if (elfPlayer == null) {
+            for (GameObject obj : objects) {
+                if (obj instanceof ElfPlayer) {
+                    elfPlayer = (ElfPlayer) obj;
+                    //System.out.println("found the player!"); // Test debug statement
+                    break;
+                }
+            }
+
+            if (elfPlayer == null)
+                return;
+        }
+
+        // LAZY Instance creator, check if the spawnPoint is null and if yes, set the spawn point to the current x and y (spawn point)
         if (spawnPoint == null) {
             spawnPoint = new Point(getX(), getY());
             // Create the left and right patrol bound points, a deviation of the spawn point
@@ -92,8 +110,8 @@ public class Ninja extends GameCharacter {
                     movingRight = false;
                     atPatrolBound = true;
                 }
-            // If moving right is false, then we must be moving left...
-            // set movement to moveLeft and current animation to walkLeft animation
+                // If moving right is false, then we must be moving left...
+                // set movement to moveLeft and current animation to walkLeft animation
             } else {
                 moveLeft(false);
                 curAnimation = walkLeft;
@@ -120,41 +138,22 @@ public class Ninja extends GameCharacter {
                 curAnimation = idle;
             }
 
-            // If the random time delay (set above) has passed then it's time to get back to patroling
+            // If the random time delay (set above) has passed then it's time to get back to patrolling
             // Set the atPatrolBound to false to break this loop and set the last move time to 0 for the next time we reach a bound
             if (currentTime - lastMoveTime >= moveDelay) {
                 // Done idling, resume patrol
                 atPatrolBound = false;
                 lastMoveTime = 0; // reset timer for next bound
             }
-
-//        int randomTime = (int) (Math.random() * 2000);
-//        moveDelay = randomTime;
-//
-//        long currentTime = System.currentTimeMillis();
-//
-//        // Only move again after 2 seconds have passed
-//        if (currentTime - lastMoveTime >= moveDelay) {
-//            int randomNumber = (int) (Math.random() * 50);
-//            moveChar(randomNumber);
-//            lastMoveTime = currentTime; // reset timer
         }
     }
 
-
-
-//    public void moveChar(int randomNumber){
-//        if (randomNumber <= 20) {
-//            moveRight(false);
-//            curAnimation = walkRight;
-//        }
-//        else if (randomNumber > 20 && randomNumber < 30) {
-//            stop();
-//            curAnimation = idle;
-//        }
-//        else {
-//            moveLeft(false);
-//            curAnimation = walkLeft;
-//        }
-//    }
+    private boolean isPlayerNearby() {
+        distanceToPlayer = calculateDistanceToObject(elfPlayer);
+        if (distanceToPlayer <= MAX_CHARACTER_VISION) {
+            return true;
+        } else {
+            return false;
+        }
+    };
 }
