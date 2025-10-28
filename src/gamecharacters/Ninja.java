@@ -3,6 +3,7 @@ package gamecharacters;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
+import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
 
@@ -63,9 +64,9 @@ public class Ninja extends GameCharacter {
         idle.setSpeed(5);
     }
 
-    @Override
-    public void update(GameObjects objects) {
-        super.update(objects);
+
+    public void update(LinkedList<GameObject> objects) {
+        super.update((GameObjects) objects);
 
         // LAZY Instace creator, check if the spawnPoint is null and if yes, set the spawn point to the current x and y (spawn point)
         if (spawnPoint == null) {
