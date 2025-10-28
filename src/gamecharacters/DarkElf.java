@@ -38,7 +38,7 @@ public class DarkElf extends GameCharacter
 
     public void update(GameObjects objects)
     {
-        super.update(objects);
+        super.update((GameObjects) objects);
 
         int randomNumber = (int)(Math.random() * 50);
 

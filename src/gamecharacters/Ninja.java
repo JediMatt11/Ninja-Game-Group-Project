@@ -3,7 +3,6 @@ package gamecharacters;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
-import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
@@ -15,11 +14,9 @@ import java.util.Random;
 
 public class Ninja extends GameCharacter {
 
-    private final long MAX_CHARACTER_VISION = 5000;
     private long lastMoveTime = 0; // store when the last movement happened
-    private long moveDelay = 2000;
-    private double distanceToPlayer;
-    private Player elfPlayer;
+    private long moveDelay = 2000; // 2 seconds
+    private ElfPlayer elfPlayer;
     private Point spawnPoint;
     private Point leftPatrolBounds;
     private Point rightPatrolBounds;
@@ -67,24 +64,9 @@ public class Ninja extends GameCharacter {
         idle.setSpeed(5);
     }
 
-    @Override
-    public void update(GameObjects objects) {
-        super.update(objects);
 
-
-        // Code to grab the elf player instance from the object list
-        if (elfPlayer == null) {
-            for (GameObject obj : objects) {
-                if (obj instanceof ElfPlayer) {
-                    elfPlayer = (ElfPlayer) obj;
-                    //System.out.println("found the player!"); // Test debug statement
-                    break;
-                }
-            }
-
-            if (elfPlayer == null)
-                return;
-        }
+    public void update(LinkedList<GameObject> objects) {
+        super.update((GameObjects) objects);
 
         // LAZY Instace creator, check if the spawnPoint is null and if yes, set the spawn point to the current x and y (spawn point)
         if (spawnPoint == null) {
@@ -146,19 +128,33 @@ public class Ninja extends GameCharacter {
                 lastMoveTime = 0; // reset timer for next bound
             }
 
-
+//        int randomTime = (int) (Math.random() * 2000);
+//        moveDelay = randomTime;
+//
+//        long currentTime = System.currentTimeMillis();
+//
+//        // Only move again after 2 seconds have passed
+//        if (currentTime - lastMoveTime >= moveDelay) {
+//            int randomNumber = (int) (Math.random() * 50);
+//            moveChar(randomNumber);
+//            lastMoveTime = currentTime; // reset timer
         }
     }
 
 
-    private boolean isPlayerNearby(){
-        distanceToPlayer = calculateDistanceToObject(elfPlayer);
-        if (distanceToPlayer <= MAX_CHARACTER_VISION) {
-            return true;
-        }
-        else {
-            return false;
-        }
-    };
 
+//    public void moveChar(int randomNumber){
+//        if (randomNumber <= 20) {
+//            moveRight(false);
+//            curAnimation = walkRight;
+//        }
+//        else if (randomNumber > 20 && randomNumber < 30) {
+//            stop();
+//            curAnimation = idle;
+//        }
+//        else {
+//            moveLeft(false);
+//            curAnimation = walkLeft;
+//        }
+//    }
 }

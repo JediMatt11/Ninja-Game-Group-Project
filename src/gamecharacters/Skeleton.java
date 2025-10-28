@@ -34,9 +34,9 @@ public class Skeleton extends GameCharacter {
         idle = new Animation(spritesheet, scaleWidth, scaleHeight);
     }
 
-    @Override
-    public void update(GameObjects objects){
 
-        super.update(objects);
+    public void update(LinkedList<GameObject> objects){
+
+        super.update((GameObjects) objects);
     }
 }

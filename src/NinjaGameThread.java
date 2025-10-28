@@ -6,6 +6,7 @@ import gameframework.display.GameDisplay;
 import gameframework.gameobjects.GameObjectFactory;
 import gameobjects.NinjaGameObjectFactory;
 import inputhandlers.NinjaKeyboardHandler;
+import hud.BasicHUD;
 
 import java.awt.*;
 
@@ -47,6 +48,10 @@ public class NinjaGameThread extends GameThread
                 150, 150);
         GameThread.addPlayableCharacter(elfPlayer, true);
 
+        //set up HUD
+       /* BasicHUD basicHUD = new BasicHUD(display);
+        GameDisplay.setHUD(basicHUD);*/
+
         try
         {
             ninjaGameThread.gameRun();
@@ -56,5 +61,3 @@ public class NinjaGameThread extends GameThread
         }
     }
 }   
-
-// This is a test commit message from team Enemy AI

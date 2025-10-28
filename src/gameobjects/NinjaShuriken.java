@@ -1,10 +1,10 @@
 package gameobjects;
 
-import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.InanimateObject;
+import gameframework.gameobjects.GameObjects;
 
 import java.awt.*;
-import java.util.LinkedList;
+
 
 public class NinjaShuriken extends InanimateObject {
     Point ninjaPositon;
@@ -25,7 +25,8 @@ public class NinjaShuriken extends InanimateObject {
     }
 
     @Override
-    public void update(LinkedList<GameObject> objects) {
+    public void update(GameObjects objects)
+    {
         super.update(objects);
 
         if (atNinja){
