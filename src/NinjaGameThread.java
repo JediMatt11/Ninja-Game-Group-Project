@@ -6,6 +6,7 @@ import gameframework.display.GameDisplay;
 import gameframework.gameobjects.GameObjectFactory;
 import gameobjects.NinjaGameObjectFactory;
 import inputhandlers.NinjaKeyboardHandler;
+import hud.BasicHUD;
 
 import java.awt.*;
 
@@ -45,7 +46,11 @@ public class NinjaGameThread extends GameThread
         //guest player in the game :-) (for the time being)
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 300, 300,
                 150, 150);
-        GameThread.addPlayableCharacter(ninjaPlayer, true);
+        GameThread.addPlayableCharacter(elfPlayer, true);
+
+        //set up HUD
+       /* BasicHUD basicHUD = new BasicHUD(display);
+        GameDisplay.setHUD(basicHUD);*/
 
         try
         {
@@ -56,5 +61,3 @@ public class NinjaGameThread extends GameThread
         }
     }
 }   
-
-// This is a test commit message from team Enemy AI

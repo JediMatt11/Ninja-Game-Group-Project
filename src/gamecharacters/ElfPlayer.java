@@ -107,4 +107,25 @@ public class ElfPlayer extends Player
         return handled;
     }
 
+    @Override
+    public void specialActionA(boolean startingAction)
+    {
+        attackRight.setRunTimes(8);
+        attack();
+    }
+
+    @Override
+    public void specialActionB(boolean startingAction)
+    {
+        attackRight.setRunTimes(4);
+        attack();
+    }
+
+    @Override
+    public void specialActionC(boolean startingAction)
+    {
+        attackRight.setRunTimes(6);
+        attack();
+    }
+
 }
