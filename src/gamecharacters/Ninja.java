@@ -139,7 +139,7 @@ public class Ninja extends GameCharacter {
             }
 
             // If the random time delay (set above) has passed then it's time to get back to patrolling
-            // Set the atPatrolBound to false to break this loop and set the last move time to 0 for the next time we reach a bound
+            // Set the atPatrolBound too false to break this loop and set the last move time to 0 for the next time we reach a bound
             if (currentTime - lastMoveTime >= moveDelay) {
                 // Done idling, resume patrol
                 atPatrolBound = false;
