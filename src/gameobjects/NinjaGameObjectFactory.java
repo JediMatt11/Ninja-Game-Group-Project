@@ -4,6 +4,8 @@ import gamecharacters.*;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjectFactory;
 
+import static gameobjects.NinjaGameObjectType.LEVEL_BOSS;
+
 public class NinjaGameObjectFactory extends GameObjectFactory
 {
     public GameObject createGameObject(String objectStr)
@@ -25,6 +27,9 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                     break;
                 case NinjaGameObjectType.NINJA:
                     gameObject = new Ninja(subtype, posX, posY, 2, scaleWidth, scaleHeight);
+                    break;
+                case NinjaGameObjectType.SKELETON:
+                    gameObject = new Skeleton(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
                 case NinjaGameObjectType.PEASHOOTER_MINI_BOSS:
                     gameObject = new PeaShooterBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);

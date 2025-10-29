@@ -1,15 +1,12 @@
 import gamecharacters.ElfPlayer;
-import gamecharacters.LevelBoss;
-import gamecharacters.Ninja;
 import gamecharacters.NinjaPlayer;
-import gamecharacters.SamuraiBoss;
 import gameframework.GameLevel;
 import gameframework.GameThread;
 import gameframework.display.GameDisplay;
-import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObjectFactory;
 import gameobjects.NinjaGameObjectFactory;
 import inputhandlers.NinjaKeyboardHandler;
+import hud.BasicHUD;
 
 import java.awt.*;
 
@@ -17,7 +14,6 @@ public class NinjaGameThread extends GameThread
 {
     public static final int DISPLAY_WIDTH = 1920 /*1280*/;
     public static final int DISPLAY_HEIGHT = 1080 /*800*/;
-    private static Player LevelBoss;
 
     public NinjaGameThread(GameObjectFactory gameObjectFactory)
     {
@@ -30,7 +26,7 @@ public class NinjaGameThread extends GameThread
         GameDisplay.setDisplayResolution(DISPLAY_WIDTH, DISPLAY_HEIGHT);
         //define all game levels
         GameLevel level1 = new GameLevel("level1", 1, "FirstLevel_BG.png",
-                "", new Point(83, 655));
+                "", new Point(153, 655));
         GameThread.addLevel(level1);
 
         //create a specific game factory for the game
@@ -48,12 +44,13 @@ public class NinjaGameThread extends GameThread
         GameThread.addPlayableCharacter(ninjaPlayer, false);
 
         //guest player in the game :-) (for the time being)
-        ElfPlayer elfPlayer = new ElfPlayer("elf1", 200, 200,
+        ElfPlayer elfPlayer = new ElfPlayer("elf1", 300, 300,
                 150, 150);
         GameThread.addPlayableCharacter(elfPlayer, true);
 
-
-
+        //set up HUD
+       /* BasicHUD basicHUD = new BasicHUD(display);
+        GameDisplay.setHUD(basicHUD);*/
 
         try
         {
@@ -64,5 +61,3 @@ public class NinjaGameThread extends GameThread
         }
     }
 }   
-
-// This is a test commit message from team Enemy AI
