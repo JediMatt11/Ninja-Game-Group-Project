@@ -88,6 +88,9 @@ public class LevelBoss extends GameCharacter
         attackLeft = new Animation(attackLeftSheet, (int)(scaleWidth * 1.2), scaleHeight);
         attackLeft.setSpeed(4);
 
+
+        /*
+
 // ====== HEAVY ATTACK (Phase 2) ======
         Spritesheet heavyRightSheet = new Spritesheet("boss_attack/boss_heavy_right.png", 3, 1, 3);
         heavyAttackRight = new Animation(heavyRightSheet, (int)(scaleWidth * 1.3), scaleHeight);
@@ -118,7 +121,7 @@ public class LevelBoss extends GameCharacter
                 "boss_die/boss_die_left.png", 4, 1, 4, false);
         dieLeft = new Animation(dieLeftSheet, scaleWidth, scaleHeight);
         dieLeft.setSpeed(3);
-
+*/
     }
 
     public void update(GameObjects objects) {
@@ -140,7 +143,7 @@ public class LevelBoss extends GameCharacter
             } else if (frameCounter == 100) {
                 velX = 0;
                 curAnimation = idle;
-                performAttack();
+                //performAttack();
             }
 
             // Increment and reset the cycle
@@ -148,7 +151,7 @@ public class LevelBoss extends GameCharacter
             if (frameCounter == 120) frameCounter = 0;
 
             // Reduce cooldown between attacks
-            if (attackCooldown > 0) attackCooldown--;
+           // if (attackCooldown > 0) attackCooldown--;
         }
 
 
@@ -166,6 +169,8 @@ public class LevelBoss extends GameCharacter
         }
     }
 
+
+    /*
     // =============================
     // Attack logic by phase
     // =============================
@@ -212,6 +217,9 @@ public class LevelBoss extends GameCharacter
         attackCooldown = 150;
     }
 
+    
+     */
+
     @Override
     public boolean handleObjectCollision(GameObject go)
     {
@@ -222,14 +230,14 @@ public class LevelBoss extends GameCharacter
             case NinjaGameObjectType.PLAYER:
                 // When boss collides with player, trigger an attack
                 handleCollision(go);  // Resolve overlap (prevents clipping)
-                performAttack();      // Decide what kind of attack to do
+                //performAttack();      // Decide what kind of attack to do
                 break;
 
             case NinjaGameObjectType.PLAYER_ATTACK:
                 // If the boss is hit by a player attack, take damage
                 handleCollision(go);
                 takeDamage(25);       // You can adjust the damage value or read it from the attack
-                performAttack();      // Recalculate attack phase after taking damage
+                //performAttack();      // Recalculate attack phase after taking damage
                 break;
 
             default:
