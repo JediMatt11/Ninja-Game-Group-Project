@@ -26,7 +26,7 @@ public class ElfPlayer extends Player
         setCurHealth(400);
         curAnimation = idle;
         gravity = 10;
-        jumpImpulseX = 2;
+        jumpImpulseX = 4;
     }
 
     @Override
@@ -105,6 +105,27 @@ public class ElfPlayer extends Player
                 break;
         }
         return handled;
+    }
+
+    @Override
+    public void specialActionA(boolean startingAction)
+    {
+        attackRight.setRunTimes(8);
+        attack();
+    }
+
+    @Override
+    public void specialActionB(boolean startingAction)
+    {
+        attackRight.setRunTimes(4);
+        attack();
+    }
+
+    @Override
+    public void specialActionC(boolean startingAction)
+    {
+        attackRight.setRunTimes(6);
+        attack();
     }
 
 }
