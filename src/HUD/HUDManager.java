@@ -6,6 +6,8 @@ import java.util.ArrayList;
 
 public class HUDManager
 {
+    public final int HEART_VALUE = 100;
+
     private NinjaPlayer player;
 
     private ArrayList <Heart> hearts;
@@ -25,6 +27,7 @@ public class HUDManager
 
 
     }
+
     public void displayInteraction()
     {
         //This method will be used to display any dialog between players and npc
@@ -33,7 +36,7 @@ public class HUDManager
     public void initializeHearts()
     {
         //will be used to generate the amount of hearts a player has/ initially
-        int heartAmount = player.getTotalHealth()/100;
+        int heartAmount = player.getTotalHealth()/HEART_VALUE;
         Heart emptyHeart = new Heart(true);
         while (heartAmount > 0)
         {
@@ -42,7 +45,7 @@ public class HUDManager
         }
 
         //will be used to generate the amount of hearts that are full
-        int fullHeartAmount = player.getCurHealth()/100;
+        int fullHeartAmount = player.getCurHealth()/HEART_VALUE;
         while (fullHeartAmount > 0)
         {
             for (Heart heart: hearts)
