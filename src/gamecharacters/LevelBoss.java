@@ -44,7 +44,7 @@ public class LevelBoss extends GameCharacter
     public void initializeStatus()
     {
         // The boss should be stronger and slower than regular enemies
-        speed = 2;                 // slower but powerful
+        speed = 5;                 // slower but powerful
         setTotalHealth(1000);      // high HP for a boss
         setCurHealth(1000);
         gravity = 10;
@@ -58,7 +58,7 @@ public class LevelBoss extends GameCharacter
 
 // Idle animation (now using spritesheet)
 // Suppose your sheet has 4 frames in 1 row — adjust rows/cols/frames as needed
-        Spritesheet idleSheet = new Spritesheet("boss_idle/bossIldleSheet.png", 1, 2, 2, false);
+        Spritesheet idleSheet = new Spritesheet("boss_idle/bossIdleSheet.png", 1, 2, 2, false);
         idle = new Animation(idleSheet, scaleWidth, scaleHeight);
         idle.setSpeed(5);
 
@@ -121,29 +121,38 @@ public class LevelBoss extends GameCharacter
 
     }
 
-    public void update(GameObjects objects)
-    {
-        super.update(objects);
+    public void update(GameObjects objects) {
 
-        // Example: follow player X position (you can pass player reference later)
-        // For now, let's make it move left/right randomly for testing
-        int randomNumber = (int) (Math.random() * 100);
+            super.update((GameObjects) objects);
 
-        if (randomNumber < 40) {
-            velX = speed;
-            curAnimation = walkRight;
-        } else if (randomNumber < 80) {
-            velX = -speed;
-            curAnimation = walkLeft;
-        } else {
-            velX = 0;
-            curAnimation = idle;
-            performAttack();
+            // Movement & behavior cycle
+            if (frameCounter < 40) {
+                velX = speed;
+                curAnimation = walkRight;
+                //direction = Direction.RIGHT;
+            } else if (frameCounter < 80) {
+                velX = -speed;
+                curAnimation = walkLeft;
+                //direction = Direction.LEFT;
+            } else if (frameCounter < 100) {
+                velX = 0;
+                curAnimation = idle;
+            } else if (frameCounter == 100) {
+                velX = 0;
+                curAnimation = idle;
+                performAttack();
+            }
+
+            // Increment and reset the cycle
+            frameCounter++;
+            if (frameCounter == 120) frameCounter = 0;
+
+            // Reduce cooldown between attacks
+            if (attackCooldown > 0) attackCooldown--;
         }
 
-        // Countdown for attack cooldown
-        if (attackCooldown > 0) attackCooldown--;
-    }
+
+
 // this would be called when it hits a player
     public void takeDamage(int damage)
     {

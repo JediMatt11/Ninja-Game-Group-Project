@@ -5,6 +5,7 @@ import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObjects;
+import inputhandlers.NinjaKeyboardHandler;
 
 import java.awt.image.BufferedImage;
 
@@ -20,10 +21,12 @@ public class NinjaPlayer extends Player
     public void initializeStatus()
     {
         //initialize character attributes
-        speed = 2;
+        speed = 10;
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
+        gravity = 3;
+        jumpImpulseX = 5;
     }
 
     @Override
@@ -43,9 +46,20 @@ public class NinjaPlayer extends Player
         walkLeft.setSpeed(5);
         runLeft = walkLeft;
 
-        spritesheet = new Spritesheet("ninja_player_attack_right.png", 1, 1, 1);
+        spritesheet = new Spritesheet("ninja_player_attack_right.png", 2, 1, 2);
         attackRight = new Animation(spritesheet, scaleWidth, scaleHeight);
         attackRight.setSpeed(4);
+        attackRight.setRunTimes(4);
+
+        if(NinjaKeyboardHandler.getDirection() == 2)
+            spritesheet = new Spritesheet("ninja_player_jump_right.png", 1, 1, 1);
+        else if (NinjaKeyboardHandler.getDirection() == 1)
+            spritesheet = new Spritesheet("ninja_player_jump_left.png", 1, 1, 1);
+        else
+            spritesheet = new Spritesheet("ninja_player_jump.png", 1, 1, 1);
+        jump = new Animation(spritesheet, scaleWidth , scaleHeight);
+        jump.setSpeed(6);
+        jump.runOnlyOnce();
     }
 
     @Override
