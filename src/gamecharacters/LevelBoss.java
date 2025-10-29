@@ -204,9 +204,32 @@ public class LevelBoss extends GameCharacter
     }
 
     @Override
-    public boolean handleObjectCollision(GameObject object)
+    public boolean handleObjectCollision(GameObject go)
     {
-        return false;
+        boolean handled = true;
+
+        switch (go.getType())
+        {
+            case NinjaGameObjectType.PLAYER:
+                // When boss collides with player, trigger an attack
+                handleCollision(go);  // Resolve overlap (prevents clipping)
+                performAttack();      // Decide what kind of attack to do
+                break;
+
+            case NinjaGameObjectType.PLAYER_ATTACK:
+                // If the boss is hit by a player attack, take damage
+                handleCollision(go);
+                takeDamage(25);       // You can adjust the damage value or read it from the attack
+                performAttack();      // Recalculate attack phase after taking damage
+                break;
+
+            default:
+                // Let the superclass handle all other generic collisions
+                handled = super.handleObjectCollision(go);
+                break;
+        }
+
+        return handled;
     }
 
 // use the direction to face the correct way
