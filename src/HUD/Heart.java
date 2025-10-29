@@ -1,12 +1,15 @@
-package hud;
+package HUD;
 
-import gameframework.animations.Animation;
-import gameframework.animations.Spritesheet;
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.File;
 
 public class Heart
 {
-    private Animation fullHeart;
-    private Animation emptyHeart;
+    private File fullHeartSprite = new File("HUD/fullHeart.png");
+    private File emptyHeartSprite = new File("HUD/emptyHeart.png");
+    private BufferedImage fullHeart;
+    private BufferedImage emptyHeart;
 
     private boolean heartIsEmpty;
 
@@ -16,22 +19,30 @@ public class Heart
         this.heartIsEmpty = heartIsEmpty;
     }
 
+
     public Heart(boolean isEmpty)
     {
+        try
+        {
+            fullHeart = ImageIO.read(emptyHeartSprite);
+            emptyHeart = ImageIO.read(emptyHeartSprite);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
         this.heartIsEmpty = isEmpty;
     }
 
-    public void initializeSprite()
+    public BufferedImage getSpriteState()
     {
-        if (heartIsEmpty)
+        if (!heartIsEmpty)
         {
-            Spritesheet fullHeartSprite = new Spritesheet("HUD/emptyHeart.png", 1, 1, 1);
-            fullHeart = new Animation(fullHeartSprite, 16, 16);
+            return fullHeart;
         }
         else
         {
-            Spritesheet emptyHeartSprite = new Spritesheet("HUD/emptyHeart.png", 1, 1, 1);
-            emptyHeart = new Animation(emptyHeartSprite, 16, 16);
+            return emptyHeart;
         }
     }
 }

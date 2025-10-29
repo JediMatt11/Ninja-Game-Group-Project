@@ -1,4 +1,4 @@
-package hud;
+package HUD;
 
 import gamecharacters.NinjaPlayer;
 import gameframework.display.GameDisplay;
@@ -12,7 +12,6 @@ public class NinjaHUD extends HUDPanel
     public final int HEART_VALUE = 100;
 
     private NinjaPlayer player;
-
     private ArrayList <Heart> hearts;
 
 
@@ -30,11 +29,6 @@ public class NinjaHUD extends HUDPanel
 
 
 
-    }
-
-    public void displayInteraction()
-    {
-        //This method will be used to display any dialog between players and npc
     }
 
     public void initializeHearts()
@@ -63,6 +57,26 @@ public class NinjaHUD extends HUDPanel
     @Override
     public void displayContents(Graphics g)
     {
+        if (!isEnabled())
+            return;
+        //display hearts on screen
+        for (Heart heart: hearts)
+        {
+            g.drawImage(heart.getSpriteState(), convertToHUDCoords(10, 'X'), convertToHUDCoords(20, 'Y'), null);
+        }
 
+        /*
+        // Draw HUD frame
+        g.setColor(Color.WHITE);
+        g.drawRect(convertToHUDCoords(0, 'X'), convertToHUDCoords(0, 'Y'), 200, 80);
+
+        // Draw text
+        g.setFont(new Font("Arial", Font.BOLD, 14));
+        g.setColor(Color.GREEN);
+        g.drawString("HUD ACTIVE", convertToHUDCoords(10, 'X'), convertToHUDCoords(20, 'Y'));
+        g.setColor(Color.WHITE);
+        g.drawString("Score: " + score, convertToHUDCoords(10, 'X'), convertToHUDCoords(40, 'Y'));
+        g.drawString("Lives: " + lives, convertToHUDCoords(10, 'X'), convertToHUDCoords(60, 'Y'));
+         */
     }
 }
