@@ -22,9 +22,9 @@ public class NinjaHUD extends HUDPanel
             this.player = player;
     }
 
-    public NinjaHUD(int posX, int posY, int width, int height, GameDisplay gameDisplay, NinjaPlayer player)
+    public NinjaHUD(GameDisplay gameDisplay, NinjaPlayer player)
     {
-        super(posX,posY,width,height,gameDisplay);
+        super(100,100,200,100,gameDisplay);
         setPlayer(player);
 
 
@@ -60,6 +60,7 @@ public class NinjaHUD extends HUDPanel
         if (!isEnabled())
             return;
         //display hearts on screen
+
         for (Heart heart: hearts)
         {
             g.drawImage(heart.getSpriteState(), convertToHUDCoords(10, 'X'), convertToHUDCoords(20, 'Y'), null);
