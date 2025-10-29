@@ -1,10 +1,13 @@
-package HUD;
+package hud;
 
 import gamecharacters.NinjaPlayer;
+import gameframework.display.GameDisplay;
+import gameframework.display.HUDPanel;
 
+import java.awt.*;
 import java.util.ArrayList;
 
-public class HUDManager
+public class NinjaHUD extends HUDPanel
 {
     public final int HEART_VALUE = 100;
 
@@ -20,8 +23,9 @@ public class HUDManager
             this.player = player;
     }
 
-    public HUDManager(NinjaPlayer player)
+    public NinjaHUD(int posX, int posY, int width, int height, GameDisplay gameDisplay, NinjaPlayer player)
     {
+        super(posX,posY,width,height,gameDisplay);
         setPlayer(player);
 
 
@@ -54,5 +58,11 @@ public class HUDManager
                 fullHeartAmount --;
             }
         }
+    }
+
+    @Override
+    public void displayContents(Graphics g)
+    {
+
     }
 }

@@ -1,4 +1,4 @@
-package HUD;
+package hud;
 
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
