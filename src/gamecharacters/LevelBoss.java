@@ -44,7 +44,7 @@ public class LevelBoss extends GameCharacter
     public void initializeStatus()
     {
         // The boss should be stronger and slower than regular enemies
-        speed = 2;                 // slower but powerful
+        speed = 5;                 // slower but powerful
         setTotalHealth(1000);      // high HP for a boss
         setCurHealth(1000);
         gravity = 10;
