@@ -5,6 +5,7 @@ import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
+import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.Direction;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
@@ -244,9 +245,6 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         attackCooldown = 150;
     }
 
-    
-     /*
-
     @Override
     public boolean handleObjectCollision(GameObject go)
     {
@@ -257,15 +255,15 @@ The code for managing the delay between attacks (attackCooldown) is present but 
             case NinjaGameObjectType.PLAYER:
                 // When boss collides with player, trigger an attack
                 handleCollision(go);  // Resolve overlap (prevents clipping)
-                //performAttack();      // Decide what kind of attack to do
+                performAttack();      // Decide what kind of attack to do
                 break;
 
-            case NinjaGameObjectType.PLAYER_ATTACK:
+            /*case NinjaGameObjectType.PLAYER_ATTACK:
                 // If the boss is hit by a player attack, take damage
                 handleCollision(go);
                 takeDamage(25);       // You can adjust the damage value or read it from the attack
                 //performAttack();      // Recalculate attack phase after taking damage
-                break;
+                break;*/
 
             default:
                 // Let the superclass handle all other generic collisions
@@ -277,7 +275,5 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     }
 
 // use the direction to face the correct way
-
-*/
 
 }
