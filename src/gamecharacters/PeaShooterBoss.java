@@ -4,10 +4,10 @@ import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gameobjects.GameObject;
+import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
 
 import java.awt.image.BufferedImage;
-import java.util.LinkedList;
 
 public class PeaShooterBoss extends GameCharacter {
     public PeaShooterBoss(String name, int x, int y, int z, int scaleWidth, int scaleHeight) {
@@ -32,7 +32,7 @@ public class PeaShooterBoss extends GameCharacter {
         curAnimation = idle;
     }
 
-    public void update(LinkedList<GameObject> objects) {
+    public void update(GameObjects objects) {
         super.update(objects);
 
         // boss is stationary - no movement

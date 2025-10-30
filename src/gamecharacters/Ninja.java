@@ -3,9 +3,12 @@ package gamecharacters;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
+import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
+import gameframework.gameobjects.InanimateObject;
 import gameobjects.NinjaGameObjectType;
+import gameobjects.NinjaShuriken;
 
 import javax.swing.*;
 import java.awt.*;
@@ -14,9 +17,15 @@ import java.util.Random;
 
 public class Ninja extends GameCharacter {
 
+    private final long MAX_CHARACTER_VISION = 300;
     private long lastMoveTime = 0; // store when the last movement happened
-    private long moveDelay = 2000; // 2 seconds
-    private ElfPlayer elfPlayer;
+    private long moveDelay = 2000;
+    // Attack loop variables
+    private long attackDelay = 4000;
+    private long lastAttackTime = 0;
+    private long currentTime;
+    private double distanceToPlayer;
+    private Player elfPlayer;
     private Point spawnPoint;
     private Point leftPatrolBounds;
     private Point rightPatrolBounds;
@@ -25,8 +34,8 @@ public class Ninja extends GameCharacter {
     private Random rand = new Random();
 
     public Ninja(String name,
-                   int x, int y, int z,
-                   int scaleWidth, int scaleHeight)
+                 int x, int y, int z,
+                 int scaleWidth, int scaleHeight)
     {
         super(name, NinjaGameObjectType.NINJA,
                 x, y, scaleWidth, scaleHeight);
@@ -51,24 +60,51 @@ public class Ninja extends GameCharacter {
     @Override
     public void initializeAnimations() {
         Spritesheet spritesheetLeft = new Spritesheet("ninja_enemy_walk_left.png",
-                2, 1,2, false);
+                2, 1, 2, false);
         walkLeft = new Animation(spritesheetLeft, scaleWidth, scaleHeight);
         walkLeft.setSpeed(5);
+
         Spritesheet spritesheetRight = new Spritesheet("ninja_enemy_walk_right.png",
-                2, 1,2, false);
+                2, 1, 2, false);
         walkRight = new Animation(spritesheetRight, scaleWidth, scaleHeight);
         walkRight.setSpeed(5);
+
+        Spritesheet spritesheetAttackLeft = new Spritesheet("ninja_attack_left.png",
+                2, 1, 2, false);
+        attackLeft = new Animation(spritesheetAttackLeft, scaleWidth, scaleHeight);
+        attackLeft.setSpeed(5);
+
+        Spritesheet spritesheetAttackRight = new Spritesheet("ninja_attack_right.png",
+                2, 1, 2, false);
+        attackRight = new Animation(spritesheetAttackRight, scaleWidth, scaleHeight);
+        attackRight.setSpeed(5);
+
         Spritesheet spritesheetIdle = new Spritesheet("ninja_idle.png",
-                1, 1,1, false);
+                1, 1, 1, false);
         idle = new Animation(spritesheetIdle, scaleWidth, scaleHeight);
         idle.setSpeed(5);
     }
 
-
     public void update(GameObjects objects) {
-        super.update((GameObjects) objects);
+        super.update(objects);
+        // get the current system time
+        currentTime = System.currentTimeMillis();
 
-        // LAZY Instace creator, check if the spawnPoint is null and if yes, set the spawn point to the current x and y (spawn point)
+        // Code to grab the elf player instance from the object list
+        if (elfPlayer == null) {
+            for (GameObject obj : objects) {
+                if (obj instanceof ElfPlayer) {
+                    elfPlayer = (ElfPlayer) obj;
+                    //System.out.println("found the player!"); // Test debug statement
+                    break;
+                }
+            }
+
+            if (elfPlayer == null)
+                return;
+        }
+
+        // LAZY Instance creator, check if the spawnPoint is null and if yes, set the spawn point to the current x and y (spawn point)
         if (spawnPoint == null) {
             spawnPoint = new Point(getX(), getY());
             // Create the left and right patrol bound points, a deviation of the spawn point
@@ -78,83 +114,88 @@ public class Ninja extends GameCharacter {
             return;
         }
 
-        // while the ninja is not at a patrolBound, execute the following
-        if (!atPatrolBound) {
-            // If the ninja movingRight boolean is true (true by default) then set the movement to right
-            // and set the current animation to walking right animation
-            if (movingRight) {
-                moveRight(false);
-                curAnimation = walkRight;
+        if (!isPlayerNearby()) { // If the player is not nearby then it is time to patrol
+            // while the ninja is not at a patrolBound, execute the following
+            speed = 1;
+            if (!atPatrolBound) {
+                // If the ninja movingRight boolean is true (true by default) then set the movement to right
+                // and set the current animation to walking right animation
+                if (movingRight) {
+                    moveRight(false);
+                    curAnimation = walkRight;
 
-                // If we are at the patrol bounds heading right, then it's time to turn around...
-                // set the movingRight to false and the atPatrolBounds to true to break the loop
-                if (getX() >= rightPatrolBounds.x) {
-                    movingRight = false;
-                    atPatrolBound = true;
+                    // If we are at the patrol bounds heading right, then it's time to turn around...
+                    // set the movingRight to false and the atPatrolBounds to true to break the loop
+                    if (getX() >= rightPatrolBounds.x) {
+                        movingRight = false;
+                        atPatrolBound = true;
+                    }
+                    // If moving right is false, then we must be moving left...
+                    // set movement to moveLeft and current animation to walkLeft animation
+                } else {
+                    moveLeft(false);
+                    curAnimation = walkLeft;
+
+                    // If we are at the patrol bounds heading left, then it's time to turn around...
+                    // set the movingRight to true and the atPatrolBounds to true to break the loop
+                    if (getX() <= leftPatrolBounds.x) {
+                        movingRight = true;
+                        atPatrolBound = true;
+                    }
                 }
-            // If moving right is false, then we must be moving left...
-            // set movement to moveLeft and current animation to walkLeft animation
-            } else {
-                moveLeft(false);
-                curAnimation = walkLeft;
+            }
+            // If we get to the else block that means that we are at a patrol bounds
+            else { // atPatrolBound == true
 
-                // If we are at the patrol bounds heading left, then it's time to turn around...
-                // set the movingRight to true and the atPatrolBounds to true to break the loop
-                if (getX() <= leftPatrolBounds.x) {
-                    movingRight = true;
-                    atPatrolBound = true;
+                // For the very first frame we need to create a random amount of time to wait before we go forward
+                // We also stop the ninja and set the current animation to idle
+                if (lastMoveTime == 0) {
+                    moveDelay = rand.nextInt(2000);
+                    lastMoveTime = currentTime;
+                    stop();
+                    curAnimation = idle;
+                }
+
+                // If the random time delay (set above) has passed then it's time to get back to patrolling
+                // Set the atPatrolBound too false to break this loop and set the last move time to 0 for the next time we reach a bound
+                if (currentTime - lastMoveTime >= moveDelay) {
+                    // Done idling, resume patrol
+                    atPatrolBound = false;
+                    lastMoveTime = 0; // reset timer for next bound
                 }
             }
         }
-        // If we get to the else block that means that we are at a patrol bounds
-        else { // atPatrolBound == true
-            // get the current system time
-            long currentTime = System.currentTimeMillis();
+        else {
+            stop();
 
-            // For the very first frame we need to create a random amount of time to wait before we go forward
-            // We also stop the ninja and set the current animation to idle
-            if (lastMoveTime == 0) {
-                moveDelay = rand.nextInt(2000);
-                lastMoveTime = currentTime;
-                stop();
-                curAnimation = idle;
-            }
+            // Check the players directional x position by determining the horizontal difference
+            int dx = elfPlayer.getX() - getX();
 
-            // If the random time delay (set above) has passed then it's time to get back to patroling
-            // Set the atPatrolBound to false to break this loop and set the last move time to 0 for the next time we reach a bound
-            if (currentTime - lastMoveTime >= moveDelay) {
-                // Done idling, resume patrol
-                atPatrolBound = false;
-                lastMoveTime = 0; // reset timer for next bound
-            }
+            // If that difference is positive, then the player must be on the right side, otherwise the left side
+            if (dx > 0)
+                curAnimation = attackRight;
+            else
+                curAnimation = attackLeft;
 
-//        int randomTime = (int) (Math.random() * 2000);
-//        moveDelay = randomTime;
-//
-//        long currentTime = System.currentTimeMillis();
-//
-//        // Only move again after 2 seconds have passed
-//        if (currentTime - lastMoveTime >= moveDelay) {
-//            int randomNumber = (int) (Math.random() * 50);
-//            moveChar(randomNumber);
-//            lastMoveTime = currentTime; // reset timer
+//            if (currentTime - lastAttackTime >= attackDelay) {
+//                GameObject newShuriken = spawnShuriken();
+//                objects.add(newShuriken);
+//                lastAttackTime = currentTime;
+//            }
         }
     }
 
+    private GameObject spawnShuriken(){
+        return new NinjaShuriken("shuriken_static.png", getX(), getY(), 5, 30, 30, elfPlayer.getPosition());
+    }
 
 
-//    public void moveChar(int randomNumber){
-//        if (randomNumber <= 20) {
-//            moveRight(false);
-//            curAnimation = walkRight;
-//        }
-//        else if (randomNumber > 20 && randomNumber < 30) {
-//            stop();
-//            curAnimation = idle;
-//        }
-//        else {
-//            moveLeft(false);
-//            curAnimation = walkLeft;
-//        }
-//    }
+    private boolean isPlayerNearby() {
+        distanceToPlayer = calculateDistanceToObject(elfPlayer);
+        if (distanceToPlayer <= MAX_CHARACTER_VISION) {
+            return true;
+        } else {
+            return false;
+        }
+    };
 }
