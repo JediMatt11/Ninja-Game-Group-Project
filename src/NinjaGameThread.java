@@ -46,7 +46,7 @@ public class NinjaGameThread extends GameThread
         //guest player in the game :-) (for the time being)
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 300, 300,
                 150, 150);
-        GameThread.addPlayableCharacter(elfPlayer, true);
+        GameThread.addPlayableCharacter(ninjaPlayer, true);
 
         //set up HUD
        /* BasicHUD basicHUD = new BasicHUD(display);

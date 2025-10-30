@@ -25,7 +25,7 @@ public class NinjaPlayer extends Player
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
-        gravity = 3;
+        gravity = 0;
         jumpImpulseX = 5;
     }
 
