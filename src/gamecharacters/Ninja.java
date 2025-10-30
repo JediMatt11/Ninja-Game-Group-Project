@@ -17,7 +17,7 @@ import java.util.Random;
 
 public class Ninja extends GameCharacter {
 
-    private final long MAX_CHARACTER_VISION = 100;
+    private final long MAX_CHARACTER_VISION = 300;
     private long lastMoveTime = 0; // store when the last movement happened
     private long moveDelay = 2000;
     // Attack loop variables
@@ -69,6 +69,16 @@ public class Ninja extends GameCharacter {
         walkRight = new Animation(spritesheetRight, scaleWidth, scaleHeight);
         walkRight.setSpeed(5);
 
+        Spritesheet spritesheetAttackLeft = new Spritesheet("ninja_attack_left.png",
+                2, 1, 2, false);
+        attackLeft = new Animation(spritesheetAttackLeft, scaleWidth, scaleHeight);
+        attackLeft.setSpeed(5);
+
+        Spritesheet spritesheetAttackRight = new Spritesheet("ninja_attack_right.png",
+                2, 1, 2, false);
+        attackRight = new Animation(spritesheetAttackRight, scaleWidth, scaleHeight);
+        attackRight.setSpeed(5);
+
         Spritesheet spritesheetIdle = new Spritesheet("ninja_idle.png",
                 1, 1, 1, false);
         idle = new Animation(spritesheetIdle, scaleWidth, scaleHeight);
@@ -107,6 +117,7 @@ public class Ninja extends GameCharacter {
 
         if (!isPlayerNearby()) { // If the player is not nearby then it is time to patrol
             // while the ninja is not at a patrolBound, execute the following
+            speed = 1;
             if (!atPatrolBound) {
                 // If the ninja movingRight boolean is true (true by default) then set the movement to right
                 // and set the current animation to walking right animation
@@ -156,12 +167,22 @@ public class Ninja extends GameCharacter {
             }
         }
         else {
-            curAnimation = idle;
-            if (currentTime - lastAttackTime >= attackDelay) {
-                GameObject newShuriken = spawnShuriken();
-                objects.add(newShuriken);
-                lastAttackTime = currentTime;
-            }
+            stop();
+
+            // Check the players directional x position by determining the horizontal difference
+            int dx = elfPlayer.getX() - getX();
+
+            // If that difference is positive, then the player must be on the right side, otherwise the left side
+            if (dx > 0)
+                curAnimation = attackRight;
+            else
+                curAnimation = attackLeft;
+
+//            if (currentTime - lastAttackTime >= attackDelay) {
+//                GameObject newShuriken = spawnShuriken();
+//                objects.add(newShuriken);
+//                lastAttackTime = currentTime;
+//            }
         }
     }
 
