@@ -65,7 +65,7 @@ public class Ninja extends GameCharacter {
     }
 
 
-    public void update(LinkedList<GameObject> objects) {
+    public void update(GameObjects objects) {
         super.update((GameObjects) objects);
 
         // LAZY Instace creator, check if the spawnPoint is null and if yes, set the spawn point to the current x and y (spawn point)
