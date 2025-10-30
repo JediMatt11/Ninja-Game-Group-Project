@@ -6,7 +6,9 @@ import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
+import gameframework.gameobjects.InanimateObject;
 import gameobjects.NinjaGameObjectType;
+import gameobjects.NinjaShuriken;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,9 +17,13 @@ import java.util.Random;
 
 public class Ninja extends GameCharacter {
 
-    private final long MAX_CHARACTER_VISION = 5000;
+    private final long MAX_CHARACTER_VISION = 100;
     private long lastMoveTime = 0; // store when the last movement happened
     private long moveDelay = 2000;
+    // Attack loop variables
+    private long attackDelay = 4000;
+    private long lastAttackTime = 0;
+    private long currentTime;
     private double distanceToPlayer;
     private Player elfPlayer;
     private Point spawnPoint;
@@ -70,7 +76,10 @@ public class Ninja extends GameCharacter {
     }
 
     public void update(GameObjects objects) {
-        super.update((GameObjects) objects);
+        super.update(objects);
+
+        // get the current system time
+        currentTime = System.currentTimeMillis();
 
         // Code to grab the elf player instance from the object list
         if (elfPlayer == null) {
@@ -96,57 +105,70 @@ public class Ninja extends GameCharacter {
             return;
         }
 
-        // while the ninja is not at a patrolBound, execute the following
-        if (!atPatrolBound) {
-            // If the ninja movingRight boolean is true (true by default) then set the movement to right
-            // and set the current animation to walking right animation
-            if (movingRight) {
-                moveRight(false);
-                curAnimation = walkRight;
+        if (!isPlayerNearby()) { // If the player is not nearby then it is time to patrol
+            // while the ninja is not at a patrolBound, execute the following
+            if (!atPatrolBound) {
+                // If the ninja movingRight boolean is true (true by default) then set the movement to right
+                // and set the current animation to walking right animation
+                if (movingRight) {
+                    moveRight(false);
+                    curAnimation = walkRight;
 
-                // If we are at the patrol bounds heading right, then it's time to turn around...
-                // set the movingRight to false and the atPatrolBounds to true to break the loop
-                if (getX() >= rightPatrolBounds.x) {
-                    movingRight = false;
-                    atPatrolBound = true;
+                    // If we are at the patrol bounds heading right, then it's time to turn around...
+                    // set the movingRight to false and the atPatrolBounds to true to break the loop
+                    if (getX() >= rightPatrolBounds.x) {
+                        movingRight = false;
+                        atPatrolBound = true;
+                    }
+                    // If moving right is false, then we must be moving left...
+                    // set movement to moveLeft and current animation to walkLeft animation
+                } else {
+                    moveLeft(false);
+                    curAnimation = walkLeft;
+
+                    // If we are at the patrol bounds heading left, then it's time to turn around...
+                    // set the movingRight to true and the atPatrolBounds to true to break the loop
+                    if (getX() <= leftPatrolBounds.x) {
+                        movingRight = true;
+                        atPatrolBound = true;
+                    }
                 }
-                // If moving right is false, then we must be moving left...
-                // set movement to moveLeft and current animation to walkLeft animation
-            } else {
-                moveLeft(false);
-                curAnimation = walkLeft;
+            }
+            // If we get to the else block that means that we are at a patrol bounds
+            else { // atPatrolBound == true
 
-                // If we are at the patrol bounds heading left, then it's time to turn around...
-                // set the movingRight to true and the atPatrolBounds to true to break the loop
-                if (getX() <= leftPatrolBounds.x) {
-                    movingRight = true;
-                    atPatrolBound = true;
+                // For the very first frame we need to create a random amount of time to wait before we go forward
+                // We also stop the ninja and set the current animation to idle
+                if (lastMoveTime == 0) {
+                    moveDelay = rand.nextInt(2000);
+                    lastMoveTime = currentTime;
+                    stop();
+                    curAnimation = idle;
+                }
+
+                // If the random time delay (set above) has passed then it's time to get back to patrolling
+                // Set the atPatrolBound too false to break this loop and set the last move time to 0 for the next time we reach a bound
+                if (currentTime - lastMoveTime >= moveDelay) {
+                    // Done idling, resume patrol
+                    atPatrolBound = false;
+                    lastMoveTime = 0; // reset timer for next bound
                 }
             }
         }
-        // If we get to the else block that means that we are at a patrol bounds
-        else { // atPatrolBound == true
-            // get the current system time
-            long currentTime = System.currentTimeMillis();
-
-            // For the very first frame we need to create a random amount of time to wait before we go forward
-            // We also stop the ninja and set the current animation to idle
-            if (lastMoveTime == 0) {
-                moveDelay = rand.nextInt(2000);
-                lastMoveTime = currentTime;
-                stop();
-                curAnimation = idle;
-            }
-
-            // If the random time delay (set above) has passed then it's time to get back to patrolling
-            // Set the atPatrolBound too false to break this loop and set the last move time to 0 for the next time we reach a bound
-            if (currentTime - lastMoveTime >= moveDelay) {
-                // Done idling, resume patrol
-                atPatrolBound = false;
-                lastMoveTime = 0; // reset timer for next bound
+        else {
+            curAnimation = idle;
+            if (currentTime - lastAttackTime >= attackDelay) {
+                GameObject newShuriken = spawnShuriken();
+                objects.add(newShuriken);
+                lastAttackTime = currentTime;
             }
         }
     }
+
+    private GameObject spawnShuriken(){
+        return new NinjaShuriken("shuriken_static.png", getX(), getY(), 5, 30, 30, elfPlayer.getPosition());
+    }
+
 
     private boolean isPlayerNearby() {
         distanceToPlayer = calculateDistanceToObject(elfPlayer);

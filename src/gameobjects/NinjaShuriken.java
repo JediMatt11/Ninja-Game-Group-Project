@@ -1,5 +1,8 @@
 package gameobjects;
 
+import gameframework.animations.Animation;
+import gameframework.animations.Spritesheet;
+import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.InanimateObject;
 import gameframework.gameobjects.GameObjects;
 
@@ -21,6 +24,8 @@ public class NinjaShuriken extends InanimateObject {
     private long delay = 2000;
     private int vx;
     private int vy;
+    private Animation disappear;
+    private Animation staticView;
     private Random rand = new Random();
 
     public NinjaShuriken(String name, int x, int y, int z, int scaleWidth, int scaleHeight, Point targetPositon) {
@@ -29,6 +34,27 @@ public class NinjaShuriken extends InanimateObject {
         this.startPosition = new Point(x, y);
         requiresUpdating = true;
         initVelocityVectors();
+        initializeAnimations();
+    }
+
+    public void initializeAnimations(){
+        Spritesheet emptySpritesheet = new Spritesheet("shuriken_static.png",
+                1, 1, 1, false);
+        Animation empty = new Animation(emptySpritesheet, scaleWidth, scaleHeight); // ISSUE IS HOW IMAGE IS HANDLED WITHIN SPRITESHEET
+        empty.setSpeed(0);
+        disappear = empty;
+
+        Spritesheet staticSpritesheet = new Spritesheet("shuriken_static.png",
+                1, 1, 1, false);
+        Animation staticImage = new Animation(staticSpritesheet, scaleWidth, scaleHeight);
+        empty.setSpeed(0);
+        staticView = staticImage;
+        curAnimation = staticImage;
+    };
+
+    @Override
+    public boolean handleObjectCollision(GameObject object) {
+        return false;
     }
 
     @Override
@@ -93,7 +119,7 @@ public class NinjaShuriken extends InanimateObject {
             }
         }
         else {
-            //curAnimation = empty;
+            curAnimation = disappear;
         }
 
 
