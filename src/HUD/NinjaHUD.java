@@ -60,10 +60,11 @@ public class NinjaHUD extends HUDPanel
         if (!isEnabled())
             return;
         //display hearts on screen
-
+        initializeHearts();
         for (Heart heart: hearts)
         {
-            g.drawImage(heart.getSpriteState(), convertToHUDCoords(10, 'X'), convertToHUDCoords(20, 'Y'), null);
+            int xPosition = 10;
+            g.drawImage(heart.getSpriteState(), convertToHUDCoords(xPosition, 'X'), convertToHUDCoords(20, 'Y'), null);
         }
 
         /*

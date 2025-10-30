@@ -50,7 +50,7 @@ public class NinjaGameThread extends GameThread
         GameThread.addPlayableCharacter(elfPlayer, false);
 
         NinjaHUD HUD = new NinjaHUD(display,ninjaPlayer);
-        GameDisplay.activateHUD(true);
+        GameDisplay.setHUD(HUD);
 
         try
         {
