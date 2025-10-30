@@ -8,8 +8,6 @@ import gameframework.gameobjects.GameObjects;
 
 import gameobjects.NinjaGameObjectType;
 
-import java.util.LinkedList;
-
 public class Skeleton extends GameCharacter {
 
     private float x;
