@@ -184,8 +184,8 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
 
 
-// this would be called when it hits a player
-    public void takeDamage(int damage)
+// this would be called when it gets hit by a player
+    /*public void takeDamage(int damage)
     {
         setCurHealth(getCurHealth() - damage);
 
@@ -195,7 +195,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         if (getCurHealth() <= 0) {
             getDieRightAnimation();
         }
-    }
+    }*/
 
 
 
