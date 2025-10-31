@@ -3,6 +3,7 @@ package gamecharacters;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
+import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaObjectType;
 
 public class DarkElf extends GameCharacter
@@ -32,9 +33,9 @@ public class DarkElf extends GameCharacter
         walkLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
     }
 
-    public void update()
+    public void update(GameObjects objects)
     {
-        super.update();
+        super.update(objects);
 
         int randomNumber = (int)(Math.random() * 50);
 
