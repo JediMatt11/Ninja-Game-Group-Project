@@ -24,7 +24,7 @@ public class Heart
     {
         try
         {
-            fullHeart = ImageIO.read(emptyHeartSprite);
+            fullHeart = ImageIO.read(fullHeartSprite);
             emptyHeart = ImageIO.read(emptyHeartSprite);
         }
         catch (Exception e)

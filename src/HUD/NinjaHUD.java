@@ -20,6 +20,8 @@ public class NinjaHUD extends HUDPanel
     {
         if (player != null)
             this.player = player;
+
+        hearts = new ArrayList<>();
     }
 
     public NinjaHUD(GameDisplay gameDisplay, NinjaPlayer player)
@@ -27,7 +29,7 @@ public class NinjaHUD extends HUDPanel
         super(100,100,200,100,gameDisplay);
         setPlayer(player);
 
-
+        setTransparentBackground(true);
 
     }
 
@@ -63,22 +65,11 @@ public class NinjaHUD extends HUDPanel
         initializeHearts();
         for (Heart heart: hearts)
         {
-            int xPosition = 10;
-            g.drawImage(heart.getSpriteState(), convertToHUDCoords(xPosition, 'X'), convertToHUDCoords(20, 'Y'), null);
+            int xPos = 10;
+            g.drawImage(heart.getSpriteState(), convertToHUDCoords(xPos, 'X'),
+                    convertToHUDCoords(20, 'Y'), 16, 16, null);
+            xPos+=16;
         }
 
-        /*
-        // Draw HUD frame
-        g.setColor(Color.WHITE);
-        g.drawRect(convertToHUDCoords(0, 'X'), convertToHUDCoords(0, 'Y'), 200, 80);
-
-        // Draw text
-        g.setFont(new Font("Arial", Font.BOLD, 14));
-        g.setColor(Color.GREEN);
-        g.drawString("HUD ACTIVE", convertToHUDCoords(10, 'X'), convertToHUDCoords(20, 'Y'));
-        g.setColor(Color.WHITE);
-        g.drawString("Score: " + score, convertToHUDCoords(10, 'X'), convertToHUDCoords(40, 'Y'));
-        g.drawString("Lives: " + lives, convertToHUDCoords(10, 'X'), convertToHUDCoords(60, 'Y'));
-         */
     }
 }
