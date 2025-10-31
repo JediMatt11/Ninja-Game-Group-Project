@@ -1,13 +1,16 @@
 package gamecharacters;
 
+import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
+import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
 
 import java.util.LinkedList;
+import java.util.Objects;
 
 public class SamuraiBoss extends GameCharacter
 {
@@ -69,7 +72,6 @@ public class SamuraiBoss extends GameCharacter
     public void update(GameObjects objects)
     {
         super.update((GameObjects) objects);
-
         if(i<30)
         {
             velX = 3;
