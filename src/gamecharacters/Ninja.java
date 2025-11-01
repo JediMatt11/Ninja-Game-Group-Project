@@ -22,6 +22,7 @@ public class Ninja extends GameCharacter {
     private final int MAX_CHARACTER_SENSE = 600;
     private long lastMoveTime = 0; // store when the last movement happened
     private long moveDelay = 2000;
+    private long assualtTime = 750;
     // Attack loop variables
     private long attackDelay = 4000;
     private long lastAttackTime = 0;
@@ -111,12 +112,13 @@ public class Ninja extends GameCharacter {
             // Create the left and right patrol bound points, a deviation of the spawn point
             leftPatrolBounds = new Point(spawnPoint.x - 50, spawnPoint.y);
             rightPatrolBounds = new Point(spawnPoint.x + 50, spawnPoint.y);
-            // For the very first time this happens, skip the rest of the update
 
             // Set the awareness indicator to watch this object
 //            awarenessIndicator.setObjectToWatch(this);
 //            awarenessIndicator.setSuspicious();
-//            return;
+
+            // For the very first time this happens, skip the rest of the update
+            return;
         }
 
         if (!isPlayerNearby()) { // If the player is not nearby then it is time to patrol
@@ -176,12 +178,40 @@ public class Ninja extends GameCharacter {
             // Check the players directional x position by determining the horizontal difference
             int dx = elfPlayer.getX() - getX();
 
-            // If that difference is positive, then the player must be on the right side, otherwise the left side
-            if (dx > 0)
-                curAnimation = attackRight;
-            else
-                curAnimation = attackLeft;
+            // Start assault timer only once
+            if (lastMoveTime == 0) {
+                lastMoveTime = currentTime;
+            }
 
+            // If that difference is positive, then the player must be on the right side, otherwise the left side
+            if (dx > 0) {
+                // if we are in the starting assualt period (moving right), then rush towards the player
+                if (currentTime - lastMoveTime <= assualtTime) {
+                    moveRight(true);
+                    curAnimation = walkRight;
+                    //curAnimation = attackRight;
+                }
+                // if we are not in the assualt period then it's time to attack the player
+                else {
+                    stop();
+                    curAnimation = attackRight;
+                }
+            }
+            else {
+                // if we are in the starting assualt period (moving left), then rush towards the player
+                if (currentTime - lastMoveTime <= assualtTime) {
+                    moveLeft(true);
+                    curAnimation = walkLeft;
+                    //curAnimation = attackLeft;
+                }
+                // if we are not in the assualt period then it's time to attack the player
+                else {
+                    stop();
+                    curAnimation = attackLeft;
+                }
+            }
+
+            // Temporary attack code sequence
 //            if (currentTime - lastAttackTime >= attackDelay) {
 //                GameObject newShuriken = spawnShuriken();
 //                objects.add(newShuriken);
