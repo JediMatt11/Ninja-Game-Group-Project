@@ -1,0 +1,81 @@
+package gameobjects;
+
+import gameframework.animations.Animation;
+import gameframework.animations.Spritesheet;
+import gameframework.gameobjects.GameObject;
+import gameframework.gameobjects.GameObjects;
+import gameframework.gameobjects.InanimateObject;
+
+// Small indicator of an object or characters state... can show a "?" or a "!" depending on its settings
+public class AwarenessIndicator extends InanimateObject {
+    private GameObject objectToWatch;
+    private int bufferX;
+    private int bufferY;
+    private Animation empty;
+    private Animation suspicion;
+    private Animation alert;
+
+    public AwarenessIndicator(String name, int x, int y, int z, int scaleWidth, int scaleHeight, int offsetX, int offsetY) {
+        super(name, x, y, z, scaleWidth, scaleHeight);
+        requiresUpdating = true;
+        bufferX = offsetX;
+        bufferY = offsetY;
+        initializeAnimations();
+    }
+
+    // Sets the object for this tool to watch (appear above)
+    public void setObjectToWatch(GameObject object){
+        objectToWatch = object;
+    }
+
+    public void initializeAnimations(){
+        Spritesheet emptySpritesheet = new Spritesheet("empty.png",
+                1, 1, 1, false);
+        empty = new Animation(emptySpritesheet, scaleWidth, scaleHeight);
+        empty.setSpeed(0);
+        curAnimation = empty;
+
+        Spritesheet suspicionSpritesheet = new Spritesheet("suspicion_indicator.png",
+                1, 1, 1, false);
+        suspicion = new Animation(suspicionSpritesheet, scaleWidth, scaleHeight);
+        suspicion.setSpeed(0);
+
+        Spritesheet alertSpritesheet = new Spritesheet("alert_indicator.png",
+                1, 1, 1, false);
+        alert = new Animation(alertSpritesheet, scaleWidth, scaleHeight);
+        alert.setSpeed(0);
+    };
+
+    @Override
+    public boolean handleObjectCollision(GameObject object) {return false;}
+
+    @Override
+    public boolean isUnmovable() {return false;}
+
+    @Override
+    public boolean isInanimate() {return false;}
+
+    // Sets the indicator to "?"
+    public void setSuspicious(){
+        curAnimation = suspicion;
+    }
+
+    // Sets the indicator to "!"
+    public void setAlert(){
+        curAnimation = alert;
+    }
+
+    // Turns indicator off
+    public void setOff(){
+        curAnimation = empty;
+    }
+
+    @Override
+    public void update(GameObjects objects) {
+        super.update(objects);
+        // If object we are supposed to watch actually exists... set the position to the object's
+        // positon, plus any buffers
+        if (!(objectToWatch == null))
+            setPosition((objectToWatch.getX() + bufferX), (objectToWatch.getY() + bufferY));
+    }
+}

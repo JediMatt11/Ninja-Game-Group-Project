@@ -7,6 +7,7 @@ import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameframework.gameobjects.InanimateObject;
+import gameobjects.AwarenessIndicator;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaShuriken;
 
@@ -17,7 +18,8 @@ import java.util.Random;
 
 public class Ninja extends GameCharacter {
 
-    private final long MAX_CHARACTER_VISION = 300;
+    private final int MAX_CHARACTER_VISION = 300;
+    private final int MAX_CHARACTER_SENSE = 600;
     private long lastMoveTime = 0; // store when the last movement happened
     private long moveDelay = 2000;
     // Attack loop variables
@@ -32,6 +34,7 @@ public class Ninja extends GameCharacter {
     private boolean movingRight = true;
     private boolean atPatrolBound = false;
     private Random rand = new Random();
+    private AwarenessIndicator awarenessIndicator;
 
     public Ninja(String name,
                  int x, int y, int z,
@@ -39,14 +42,9 @@ public class Ninja extends GameCharacter {
     {
         super(name, NinjaGameObjectType.NINJA,
                 x, y, scaleWidth, scaleHeight);
+//        awarenessIndicator = new AwarenessIndicator("empty.png", getX(), getY(), 10, 50, 50, 20, 0);
+//        // awarenessIndicator must be added to the object list
     }
-
-//    public void establishCharacterPatrolBounds(Point spawnPoint){
-//        leftPatrolBounds.x = spawnPoint.x - 50;
-//        leftPatrolBounds.y = spawnPoint.y;
-//        rightPatrolBounds.x = spawnPoint.x + 50;
-//        rightPatrolBounds.y = spawnPoint.y;
-//    }
 
     @Override
     public void initializeStatus() {
@@ -114,7 +112,11 @@ public class Ninja extends GameCharacter {
             leftPatrolBounds = new Point(spawnPoint.x - 50, spawnPoint.y);
             rightPatrolBounds = new Point(spawnPoint.x + 50, spawnPoint.y);
             // For the very first time this happens, skip the rest of the update
-            return;
+
+            // Set the awareness indicator to watch this object
+//            awarenessIndicator.setObjectToWatch(this);
+//            awarenessIndicator.setSuspicious();
+//            return;
         }
 
         if (!isPlayerNearby()) { // If the player is not nearby then it is time to patrol
