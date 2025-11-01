@@ -15,18 +15,19 @@ public class AwarenessIndicator extends InanimateObject {
     private Animation suspicion;
     private Animation alert;
 
-    public AwarenessIndicator(String name, int x, int y, int z, int scaleWidth, int scaleHeight, int offsetX, int offsetY) {
+    public AwarenessIndicator(String name, int x, int y, int z, int scaleWidth, int scaleHeight, GameObject object, int offsetX, int offsetY) {
         super(name, x, y, z, scaleWidth, scaleHeight);
         requiresUpdating = true;
+        objectToWatch = object;
         bufferX = offsetX;
         bufferY = offsetY;
         initializeAnimations();
     }
 
     // Sets the object for this tool to watch (appear above)
-    public void setObjectToWatch(GameObject object){
-        objectToWatch = object;
-    }
+//    public void setObjectToWatch(GameObject object){
+//        objectToWatch = object;
+//    }
 
     public void initializeAnimations(){
         Spritesheet emptySpritesheet = new Spritesheet("empty.png",
