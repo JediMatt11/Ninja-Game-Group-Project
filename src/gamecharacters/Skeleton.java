@@ -8,11 +8,7 @@ import gameframework.gameobjects.GameObjects;
 
 import gameobjects.NinjaGameObjectType;
 
-import java.util.LinkedList;
-
 public class Skeleton extends GameCharacter {
-
-
 
     private float x;
     private float patrolMin, patrolMax;
@@ -33,7 +29,6 @@ public class Skeleton extends GameCharacter {
 
     @Override
     public void initializeStatus() {
-
         speed = 3;
         setCurHealth(150);
         setTotalHealth(150);
@@ -55,16 +50,12 @@ public class Skeleton extends GameCharacter {
 
     @Override
     public void update(GameObjects objects){
-
         super.update(objects);
         move(objects);
     }
 
     public void move(GameObjects objects){
-
         patrolMovement();
-
-
     }
 
     private void patrolMovement(){

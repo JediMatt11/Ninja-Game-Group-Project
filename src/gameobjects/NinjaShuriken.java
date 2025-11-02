@@ -121,8 +121,6 @@ public class NinjaShuriken extends InanimateObject {
         else {
             curAnimation = disappear;
         }
-
-
     }
 
     private void initVelocityVectors() {

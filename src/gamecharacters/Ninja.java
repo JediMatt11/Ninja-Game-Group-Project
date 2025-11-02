@@ -11,9 +11,7 @@ import gameobjects.AwarenessIndicator;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaShuriken;
 
-import javax.swing.*;
 import java.awt.*;
-import java.util.LinkedList;
 import java.util.Random;
 
 public class Ninja extends GameCharacter {
@@ -90,7 +88,6 @@ public class Ninja extends GameCharacter {
 
     public void update(GameObjects objects) {
         super.update(objects);
-
         // get the current system time
         currentTime = System.currentTimeMillis();
 
