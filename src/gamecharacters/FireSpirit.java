@@ -7,6 +7,7 @@ import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
+import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
 
 import java.awt.image.BufferedImage;
@@ -55,7 +56,7 @@ public class FireSpirit extends GameCharacter {
 
     }
 
-    public void update(LinkedList<GameObject> objects)
+    public void update(GameObjects objects)
     {
         super.update(objects);
 
@@ -93,4 +94,3 @@ public class FireSpirit extends GameCharacter {
 
 
 
-}
