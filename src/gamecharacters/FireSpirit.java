@@ -5,10 +5,12 @@ import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
+import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameobjects.NinjaGameObjectType;
 
 import java.awt.image.BufferedImage;
+import java.util.LinkedList;
 import java.util.Random;
 
 public class FireSpirit extends GameCharacter {
@@ -17,6 +19,7 @@ public class FireSpirit extends GameCharacter {
     private int dy = 1;
     private Random rand = new Random();
     private int changeTimer = 0;
+    private Player elfPlayer;
 
     public FireSpirit(String name,
                       int x, int y, int z,
@@ -52,19 +55,42 @@ public class FireSpirit extends GameCharacter {
 
     }
 
-    public void update(GameObject object) {
-        super.update(object);
+    public void update(LinkedList<GameObject> objects)
+    {
+        super.update(objects);
 
-        // to change direction
         changeTimer++;
-        if (changeTimer > 120) {
+        if (changeTimer > 60) { // Change direction every 60 frames
             dx = rand.nextBoolean() ? 1 : -1;
             dy = rand.nextBoolean() ? 1 : -1;
             changeTimer = 0;
         }
 
+        setPosition(getX() + dx * speed, getY() + dy * speed);
+
+        // Update animation based on when my little fire dude moves
+        if (dx > 0) {
+            curAnimation = walkRight;
+        } else if (dx < 0) {
+            curAnimation = walkLeft;
+        } else {
+            curAnimation = idle;
+        }
+    }
+
+    public void hometowardsPlayer() // start of the homing method, unfinished
+    {   if (elfPlayer != null) {
+
+        int dx = elfPlayer.getX() - getX();
+        int dy = elfPlayer.getY() - getY();
+    }
+
+
 
     }
+    }
+
+
 
 
 }
