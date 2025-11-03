@@ -4,6 +4,8 @@ import gameframework.GameThread;
 import gameframework.gamecharacters.Player;
 import gameframework.animations.Spritesheet;
 import gameframework.animations.Animation;
+import gameframework.gameobjects.GameObject;
+import gameobjects.NinjaGameObjectType;
 
 import java.awt.image.BufferedImage;
 
@@ -19,10 +21,12 @@ public class ElfPlayer extends Player
     public void initializeStatus()
     {
         //initialize character attributes
-        speed = 2;
+        speed = 3;
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
+        gravity = 10;
+        jumpImpulseX = 4;
     }
 
     @Override
@@ -45,6 +49,14 @@ public class ElfPlayer extends Player
         spritesheet = new Spritesheet("elf_attack_right.png", 3, 2, 5);
         attackRight = new Animation(spritesheet, (int)(scaleWidth * 1.2), scaleHeight);
         attackRight.setSpeed(4);
+        //attackRight.runOnlyOnce();
+        attackRight.setRunTimes(3);
+
+        //just temporarily make jump animation the walk right animation
+        spritesheet = new Spritesheet("elf_jump.png", 3, 2, 5);
+        jump = new Animation(spritesheet, (int)(scaleWidth * 1.2) , (int)(scaleHeight * 1.2));
+        jump.setSpeed(6);
+        jump.runOnlyOnce();
 
     }
 
@@ -74,6 +86,46 @@ public class ElfPlayer extends Player
     public Animation getRunDownAnimation()
     {
         return getRunUpAnimation();
+    }
+
+    @Override
+    public boolean handleObjectCollision(GameObject go)
+    {
+        //Handle here any objects that require some specific action by the
+        //elf character when collision occurs
+        boolean handled = true;
+
+        switch (go.getType())
+        {
+            case NinjaGameObjectType.DARK_ELF:
+                handleCollision(go);
+                break;
+            default:
+                handled = super.handleObjectCollision(go);
+                break;
+        }
+        return handled;
+    }
+
+    @Override
+    public void specialActionA(boolean startingAction)
+    {
+        attackRight.setRunTimes(8);
+        attack();
+    }
+
+    @Override
+    public void specialActionB(boolean startingAction)
+    {
+        attackRight.setRunTimes(4);
+        attack();
+    }
+
+    @Override
+    public void specialActionC(boolean startingAction)
+    {
+        attackRight.setRunTimes(6);
+        attack();
     }
 
 }

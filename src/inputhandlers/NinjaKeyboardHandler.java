@@ -5,6 +5,7 @@ import java.awt.event.KeyEvent;
 
 public class NinjaKeyboardHandler extends KeyboardHandler
 {
+    private static int direction = 0;
     @Override
     public void keyPressed(KeyEvent ke)
     {
@@ -20,15 +21,23 @@ public class NinjaKeyboardHandler extends KeyboardHandler
              */
             case KeyEvent.VK_D:
                 keyPressedActionHandler(HANDLER_MOVE_RIGHT, ke, keyHeldId);
+                direction = 2;
                 break;
             case KeyEvent.VK_A:
                 keyPressedActionHandler(HANDLER_MOVE_LEFT, ke, keyHeldId);
+                direction = 1;
                 break;
             case KeyEvent.VK_S:
                 keyPressedActionHandler(HANDLER_MOVE_DOWN, ke, keyHeldId);
                 break;
             case KeyEvent.VK_W:
                 keyPressedActionHandler(HANDLER_MOVE_UP, ke, keyHeldId);
+                break;
+            case KeyEvent.VK_E:
+                keyPressedActionHandler(HANDLER_RANGED_ATTACK_RIGHT, ke, keyHeldId);
+                break;
+            case KeyEvent.VK_SPACE:
+                keyPressedActionHandler(HANDLER_JUMP, ke, keyHeldId);
                 break;
             /*******/
             default:
@@ -46,9 +55,11 @@ public class NinjaKeyboardHandler extends KeyboardHandler
         {
             case KeyEvent.VK_D:
                 keyReleasedActionHandler(HANDLER_MOVE_RIGHT);
+                direction = 0;
                 break;
             case KeyEvent.VK_A:
                 keyReleasedActionHandler(HANDLER_MOVE_LEFT);
+                direction = 0;
                 break;
             case KeyEvent.VK_S:
                 keyReleasedActionHandler(HANDLER_MOVE_DOWN);
@@ -56,9 +67,20 @@ public class NinjaKeyboardHandler extends KeyboardHandler
             case KeyEvent.VK_W:
                 keyReleasedActionHandler(HANDLER_MOVE_UP);
                 break;
+            case KeyEvent.VK_E:
+                keyReleasedActionHandler(HANDLER_RANGED_ATTACK_RIGHT);
+                break;
+            case KeyEvent.VK_SPACE:
+                keyReleasedActionHandler(HANDLER_JUMP);
+                break;
             default:
                 super.keyReleased(ke);
         }
+    }
+
+    public static int getDirection(){
+        // 0 = no direction, 1 = left, 2 = right
+        return direction;
     }
 
 }
