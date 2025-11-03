@@ -11,8 +11,8 @@ import gameframework.gameobjects.GameObjects;
  * 2. Chase behavior when the player is detected within a certain range.
  * 3. Switching between patrol and chase based on distance or other conditions.
  *
- * This interface allows the game to treat all pathing enemies uniformly, regardless of
- * their specific movement implementations.
+ * This interface lays out the basic navigation methods an enemy can use
+ * to control their movement and reaction to a player being detected
  */
 public interface EnemyPathing {
 
