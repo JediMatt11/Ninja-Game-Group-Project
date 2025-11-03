@@ -14,8 +14,8 @@ public class Axe extends Weapon {
     private HitBox axeHitbox;
 
 
-    public Axe(String name, int damage, int range, int speed, int x, int y, int width, int height) {
-        super("Axe", damage, range, speed,x,y);
+    public Axe(String name, int damage, int range, int speed, int x, int y, int z, int width, int height) {
+        super("Axe", damage, range, speed,x,y,z,width,height);
         axeHitbox = new HitBox(x,y,width,height);
     }
 
