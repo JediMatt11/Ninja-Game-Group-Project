@@ -7,7 +7,7 @@ import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameframework.inputhandlers.MouseHandler;
-import gameobjects.NinjaPlayerKuni;
+import gameobjects.NinjaPlayerKunai;
 import inputhandlers.NinjaKeyboardHandler;
 
 import java.awt.image.BufferedImage;
@@ -122,10 +122,10 @@ public class NinjaPlayer extends Player
         //Test to see if we get the target cords
         System.out.println(MouseHandler.targetX + " " + MouseHandler.targetY);
 
-        //spawn kuni (we need to pass the players pos here)
+        //spawn kunai (we need to pass the players pos here)
         /*if (currentTime - lastAttackTime >= attackDelay) {
-            GameObject newShuriken = spawnShuriken();
-            objects.add(newShuriken);
+            GameObject newKunai = spawnKunai();
+            objects.add(newKunai);
             lastAttackTime = currentTime;
         }*/
 
@@ -134,6 +134,6 @@ public class NinjaPlayer extends Player
     }
 
     private GameObject spawnKunai(){
-        return new NinjaPlayerKuni("Kunai.png", getX(), getY(), 5, 30, 30, ninjaPlayer.getPosition());
+        return new NinjaPlayerKunai("Kunai.png", getX(), getY(), 5, 30, 30, ninjaPlayer.getPosition());
     }
 }

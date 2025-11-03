@@ -11,7 +11,7 @@ import java.util.Random;
 
 import static java.lang.Math.sqrt;
 
-public class NinjaPlayerKuni extends InanimateObject {
+public class NinjaPlayerKunai extends InanimateObject {
     Point targetPositon;
     Point startPosition;
     private int speed = 2;
@@ -23,7 +23,7 @@ public class NinjaPlayerKuni extends InanimateObject {
     private Animation staticView;
     private Random rand = new Random();
 
-    public NinjaPlayerKuni(String name, int x, int y, int z, int scaleWidth, int scaleHeight, Point startPosition) {
+    public NinjaPlayerKunai(String name, int x, int y, int z, int scaleWidth, int scaleHeight, Point startPosition) {
         super(name, x, y, z, scaleWidth, scaleHeight);
         targetPositon.x = NinjaMouseHandler.targetX;
         targetPositon.y = NinjaMouseHandler.targetY;
