@@ -27,7 +27,7 @@ public abstract class GroundPathingEnemy extends GameCharacter implements EnemyP
      * Constructor for ground pathing enemies.
      *
      * @param name   name of the enemy
-     * @param type   type ID (from your game object type system)
+     * @param type   type ID (NinjaGameObjectType)
      * @param x      initial X position
      * @param y      initial Y position
      * @param width  enemy width (used for collisions)
@@ -48,7 +48,7 @@ public abstract class GroundPathingEnemy extends GameCharacter implements EnemyP
      * @return true if there is ground ahead, false if a cliff is detected
      */
     protected boolean hasFloorAhead(GameObjects objects) {
-        // Check a few pixels ahead of the enemy's feet based on movement direction
+        // Check a few pixels ahead of the enemy's feet based on movement direction from roughly half the width of the enemy’s body
         int checkX = movingRight ? getX() + scaleWidth / 2 + 4 : getX() - 4;
         int checkY = getY() + scaleHeight + 4;
 
@@ -119,7 +119,7 @@ public abstract class GroundPathingEnemy extends GameCharacter implements EnemyP
 
         if (player != null) {
             double dx = player.getX() - getX(); // Horizontal distance to player
-            double dy = player.getY() - getY(); // Vertical distance (unused here, but can be used for jump logic)
+            double dy = player.getY() - getY(); // Vertical distance (unused here, but can be used for jump logic later)
             double distance = Math.sqrt(dx*dx + dy*dy);
 
             // Start chasing if player is within detection range
