@@ -1,13 +1,11 @@
-package HUD;
+package hud;
 
-import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
-import java.io.File;
+
+import gameframework.GameThread;
 
 public class Heart
 {
-    private File fullHeartSprite = new File("HUD/fullHeart.png");
-    private File emptyHeartSprite = new File("HUD/emptyHeart.png");
     private BufferedImage fullHeart;
     private BufferedImage emptyHeart;
 
@@ -19,18 +17,11 @@ public class Heart
         this.heartIsEmpty = heartIsEmpty;
     }
 
-
     public Heart(boolean isEmpty)
     {
-        try
-        {
-            fullHeart = ImageIO.read(fullHeartSprite);
-            emptyHeart = ImageIO.read(emptyHeartSprite);
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+        fullHeart = GameThread.resourceManager.loadImageResource("hud/fullHeart.png","");
+        emptyHeart = GameThread.resourceManager.loadImageResource("hud/emptyHeart.png","");
+
         this.heartIsEmpty = isEmpty;
     }
 

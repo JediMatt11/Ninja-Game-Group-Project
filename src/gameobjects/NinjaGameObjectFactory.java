@@ -19,7 +19,7 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                     gameObject = new DarkElf(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
                 case NinjaGameObjectType.SAMURAI_MINI_BOSS:
-                    gameObject = new SamuraiBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
+                   // gameObject = new SamuraiBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
             }
         }

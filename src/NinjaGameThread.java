@@ -1,4 +1,4 @@
-import HUD.NinjaHUD;
+import hud.NinjaHUD;
 import gamecharacters.ElfPlayer;
 import gamecharacters.NinjaPlayer;
 import gamecharacters.SamuraiBoss;
@@ -49,7 +49,8 @@ public class NinjaGameThread extends GameThread
                 150, 150);
         GameThread.addPlayableCharacter(elfPlayer, false);
 
-        NinjaHUD HUD = new NinjaHUD(display,ninjaPlayer);
+        //creates the hus of the game
+        NinjaHUD HUD = new NinjaHUD(50,70,500,500,display,ninjaPlayer);
         GameDisplay.setHUD(HUD);
 
         try

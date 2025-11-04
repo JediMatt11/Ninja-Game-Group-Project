@@ -1,4 +1,4 @@
-package HUD;
+package hud;
 
 import gamecharacters.NinjaPlayer;
 import gameframework.display.GameDisplay;
@@ -10,6 +10,7 @@ import java.util.ArrayList;
 public class NinjaHUD extends HUDPanel
 {
     public final int HEART_VALUE = 100;
+    public final int scale = 80;
 
     private NinjaPlayer player;
     private ArrayList <Heart> hearts;
@@ -22,12 +23,15 @@ public class NinjaHUD extends HUDPanel
             this.player = player;
 
         hearts = new ArrayList<>();
+        initializeHearts();
     }
 
-    public NinjaHUD(GameDisplay gameDisplay, NinjaPlayer player)
+    public NinjaHUD(int posX, int posY, int width, int height,
+                    GameDisplay gameDisplay, NinjaPlayer player)
     {
-        super(100,100,200,100,gameDisplay);
+        super(posX,posY,width,height,gameDisplay);
         setPlayer(player);
+        enable(true);
 
         setTransparentBackground(true);
 
@@ -61,15 +65,18 @@ public class NinjaHUD extends HUDPanel
     {
         if (!isEnabled())
             return;
+        //display item box on screen
+        ItemBox box = new ItemBox();
+        g.drawImage(box.emptyBox,convertToHUDCoords(0,'X'),
+                convertToHUDCoords(0, 'Y'),scale,scale,null);
+
         //display hearts on screen
-        initializeHearts();
+        int xPos = scale;
         for (Heart heart: hearts)
         {
-            int xPos = 10;
             g.drawImage(heart.getSpriteState(), convertToHUDCoords(xPos, 'X'),
-                    convertToHUDCoords(20, 'Y'), 16, 16, null);
-            xPos+=16;
+                    convertToHUDCoords(0, 'Y'), scale, scale, null);
+            xPos+=scale;
         }
-
     }
 }
