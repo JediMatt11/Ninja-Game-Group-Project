@@ -4,7 +4,10 @@ import gameframework.GameLevel;
 import gameframework.GameThread;
 import gameframework.display.GameDisplay;
 import gameframework.gameobjects.GameObjectFactory;
+import gameframework.weapons.Weapon;
+import gameframework.weapons.WeaponFactory;
 import gameobjects.NinjaGameObjectFactory;
+import gameweapons.ShurikenFactory;
 import inputhandlers.NinjaKeyboardHandler;
 import hud.BasicHUD;
 
@@ -33,6 +36,10 @@ public class NinjaGameThread extends GameThread
         NinjaGameObjectFactory ninjaGameObjectFactory =
                 new NinjaGameObjectFactory();
 
+
+
+
+
         /* set up any required optimizations here*/
 
         // Setup object area optimization, keep objects in different areas of the screen in separate lists
@@ -57,6 +64,13 @@ public class NinjaGameThread extends GameThread
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 300, 300,
                 150, 150);
         GameThread.addPlayableCharacter(elfPlayer, true);
+
+        //add shuriken weapon to elfplayer
+        WeaponFactory shurikenFactory = new ShurikenFactory();
+        Weapon shuriken = shurikenFactory.createWeapon(elfPlayer);
+
+
+
 
         //set up HUD
         BasicHUD basicHUD = new BasicHUD(display);

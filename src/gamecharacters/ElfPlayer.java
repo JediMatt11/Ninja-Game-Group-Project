@@ -27,6 +27,7 @@ public class ElfPlayer extends Player
         curAnimation = idle;
         gravity = 10;
         jumpImpulseX = 4;
+
     }
 
     @Override
