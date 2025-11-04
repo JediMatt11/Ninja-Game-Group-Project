@@ -21,11 +21,11 @@ public class ElfPlayer extends Player
     public void initializeStatus()
     {
         //initialize character attributes
-        speed = 3;
+        speed = 10;
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
-        gravity = 10;
+        gravity = 0;
         jumpImpulseX = 4;
     }
 
