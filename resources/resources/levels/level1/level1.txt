@@ -674,7 +674,6 @@
 < 2525 807 3 gold-coin 40 47 >
 < 2392 807 3 gold-coin 40 47 >
 < 2580 807 3 gold-coin 40 47 >
-< 430 730 3 gold-coin 40 47 >
 < 1335 890 3 gold-coin 40 47 >
 < 1440 875 3 gold-coin 40 47 >
 < 1540 822 3 gold-coin 40 47 >
