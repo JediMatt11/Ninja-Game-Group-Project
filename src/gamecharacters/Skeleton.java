@@ -6,9 +6,12 @@ import gameframework.gamecharacters.GameCharacter;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 
+import gameobjects.AwarenessIndicator;
 import gameobjects.NinjaGameObjectType;
+import gameobjects.SkeletonBone;
 
 public class Skeleton extends GameCharacter {
+
 
     private float x;
     private float patrolMin, patrolMax;
@@ -16,19 +19,31 @@ public class Skeleton extends GameCharacter {
     private int idleDuration = 60;
     private boolean movingRight;
     private int behavior;
+    private GameObjects gameObjects;
+    private NinjaPlayer ninjaPlayer;
+    private ElfPlayer elfPlayer;
+    private AwarenessIndicator awarenessIndicator;
+    private int i = 0;
 
-    private Enum enemyBehavior(int behavior){
+    private int distanceToPlayer;
+    private int MAX_CHARACTER_VISION = 300;
+
+    private Enum enemyBehavior(int behavior) {
 
         final int patrol = 1;
         behavior += behavior;
         return null;
     }
+
     public Skeleton(String name, int x, int y, int z, int scaleWidth, int scaleHeight) {
         super(name, NinjaGameObjectType.SKELETON, x, y, scaleWidth, scaleHeight);
+
+        // awarenessIndicator = new AwarenessIndicator(name, x, y, z, scaleWidth, scaleHeight, objects, x, y);
     }
 
     @Override
     public void initializeStatus() {
+
         speed = 3;
         setCurHealth(150);
         setTotalHealth(150);
@@ -46,50 +61,75 @@ public class Skeleton extends GameCharacter {
         walkRight = new Animation(spritesheet2, scaleWidth, scaleHeight);
         Spritesheet spritesheet3 = new Spritesheet("skeleton_dab.png", 2, 1, 2, false);
         jump = new Animation(spritesheet3, scaleWidth, scaleHeight);
+        idle.setSpeed(2);
     }
 
     @Override
-    public void update(GameObjects objects){
+    public void update(GameObjects objects) {
+
         super.update(objects);
-        move(objects);
-    }
 
-    public void move(GameObjects objects){
-        patrolMovement();
-    }
+        if(elfPlayer == null){
 
-    private void patrolMovement(){
+            for(GameObject objs : objects){
 
-        if (x <= patrolMin){
+                if(objs instanceof ElfPlayer){
 
-            movingRight = true;
-            idleTimer = 0;
-            return;
-        }
-        else if (x >= patrolMax){
+                    elfPlayer = (ElfPlayer) objs;
+                    break;
+                }
+            }
 
-            movingRight = false;
-            moveRight(false);
-            curAnimation = idle;
-            idleTimer = 0;
+            if(elfPlayer == null);
             return;
         }
 
-        if(movingRight){
 
-            x += speed;
-            moveRight(true);
+        if (i < 60) {
+
+            velX = 3;
             curAnimation = walkRight;
-        }
 
-        else{
+            if(collidesWith(objects.get(13)))
+                i = 61;
 
-            x -= speed;
-            moveLeft(true);
+        } else if (i < 120) {
+
+            velX = -3;
             curAnimation = walkLeft;
+
+            if(collidesWith(objects.get(13)))
+                i = 0;
         }
+        if(isPlayerNearby()) {
+            curAnimation = jump;
+            velX = 0;
+            spawnBone();
+        }
+
+        i++;
+        if (i == 120)
+            i = 0;
+
+
+
     }
 
-    @Override
-    public boolean handleObjectCollision(GameObject object){return true;}
+    public void attack(){
+
+    }
+
+    private GameObject spawnBone() {
+
+        return new SkeletonBone("bone", getX(), getY(), getZ(), scaleWidth, scaleHeight);
+    }
+
+    private boolean isPlayerNearby() {
+        distanceToPlayer = (int) calculateDistanceToObject(elfPlayer);
+        if (distanceToPlayer <= MAX_CHARACTER_VISION) {
+            return true;
+        } else {
+            return false;
+        }
+    };
 }
