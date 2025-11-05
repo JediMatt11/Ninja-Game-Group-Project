@@ -23,7 +23,7 @@ public class LevelBoss extends GameCharacter
     private int attackCooldown = 0; // frames until next attack allowed
     private int attackPhase = 1;// 1 = normal, 2 = enraged, etc.
 
-    private int attackpower =25;
+    private int attackPower =25;
 
     private int frameCounter = 0;
 
@@ -202,6 +202,35 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     // have it do 25 is phase 1 and so on uping by 75
     // and it changes the attack power to that number
 
+
+
+    /**
+     * Adjusts the boss's attack power based on its current phase.
+     * Phase 1: 25 damage
+     * Phase 2: 100 damage
+     * Phase 3: 175 damage
+     */
+    public void doDamage() {
+        double healthPercent = (double) getCurHealth() / getTotalHealth();
+
+        // Determine the attack phase from remaining health
+        if (healthPercent > 0.6) {
+            attackPhase = 1;
+            attackPower = 25;
+        } else if (healthPercent > 0.3) {
+            attackPhase = 2;
+            attackPower = 50;
+        } else {
+            attackPhase = 3;
+            attackPower = 75;
+        }
+
+        System.out.println("Boss attack phase: " + attackPhase + " | Attack power set to: " + attackPower);
+    }
+
+
+
+
     // =============================
     // Attack logic by phase
     // =============================
@@ -231,18 +260,21 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     }
 // add this to master
     private void basicAttack() {
+        doDamage(); // updates attackPower based on current phase
         curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
         System.out.println("Boss uses BASIC attack!");
         attackCooldown = 90;
     }
 
     private void heavyAttack() {
+        doDamage(); // updates attackPower based on current phase
         curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
         System.out.println("Boss uses HEAVY attack!");
         attackCooldown = 120;
     }
 
     private void specialAttack() {
+        doDamage(); // updates attackPower based on current phase
         curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
         System.out.println("Boss uses SPECIAL attack!");
         attackCooldown = 150;
