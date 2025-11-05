@@ -17,8 +17,12 @@ public class PeaShooterBoss extends GameCharacter {
     private static final long SWITCH_DELAY = 3000; // 3 seconds
 
     // position tracking
-    private int currentPosition = 0; // 0=right, 1=up, 2=left
-    private static final int NUM_POSITIONS = 3;
+    private int currentPosition = 0; // 0=right, 1=upright, 2=up, 3=upleft, 4=left
+    private static final int NUM_POSITIONS = 5;
+
+    // diagonal animations
+    private Animation attackUpRight;
+    private Animation attackUpLeft;
 
     public PeaShooterBoss(String name, int x, int y, int z, int scaleWidth, int scaleHeight) {
         super(name, NinjaGameObjectType.PEASHOOTER_MINI_BOSS, x, y, scaleWidth, scaleHeight);
@@ -46,9 +50,17 @@ public class PeaShooterBoss extends GameCharacter {
         spritesheet = new Spritesheet("peashooter_attack/peashooter_right.png", 1, 1, 1);
         attackRight = new Animation(spritesheet, scaleWidth, scaleHeight);
 
+        // upright (diagonal)
+        spritesheet = new Spritesheet("peashooter_attack/peashooter_upright.png", 1, 1, 1);
+        attackUpRight = new Animation(spritesheet, scaleWidth, scaleHeight);
+
         // up
         spritesheet = new Spritesheet("peashooter_attack/peashooter_up.png", 1, 1, 1);
         attackUp = new Animation(spritesheet, scaleWidth, scaleHeight);
+
+        // upleft (diagonal)
+        spritesheet = new Spritesheet("peashooter_attack/peashooter_upleft.png", 1, 1, 1);
+        attackUpLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
 
         // left
         spritesheet = new Spritesheet("peashooter_attack/peashooter_left.png", 1, 1, 1);
@@ -85,15 +97,23 @@ public class PeaShooterBoss extends GameCharacter {
         switch (currentPosition) {
             case 0: // Right
                 curAnimation = attackRight;
-                // System.out.println("PeaShooterBoss is facing RIGHT");
+                //System.out.println("PeaShooterBoss is facing RIGHT");
                 break;
-            case 1: // Up
+            case 1: // UpRight
+                curAnimation = attackUpRight;
+                //System.out.println("PeaShooterBoss is facing UPRIGHT");
+                break;
+            case 2: // Up
                 curAnimation = attackUp;
-                // System.out.println("PeaShooterBoss is facing UP");
+                //System.out.println("PeaShooterBoss is facing UP");
                 break;
-            case 2: // Left
+            case 3: // UpLeft
+                curAnimation = attackUpLeft;
+                //System.out.println("PeaShooterBoss is facing UPLEFT");
+                break;
+            case 4: // Left
                 curAnimation = attackLeft;
-                // System.out.println("PeaShooterBoss is facing LEFT");
+                //System.out.println("PeaShooterBoss is facing LEFT");
                 break;
         }
     }
