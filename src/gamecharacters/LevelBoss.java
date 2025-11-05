@@ -49,7 +49,7 @@ public class LevelBoss extends GameCharacter
         speed = 5;                 // slower but powerful
         setTotalHealth(1000);      // high HP for a boss
         setCurHealth(1000);
-        gravity = 10;
+        gravity = 0;
 
         curAnimation = idle;       // start idle
     }
@@ -93,6 +93,16 @@ public class LevelBoss extends GameCharacter
                 "boss_attack/boss_attack_left_sheet.png", 1, 2, 2, false);
         attackLeft = new Animation(attackLeftSheet, (int)(scaleWidth * 1.2), scaleHeight);
         attackLeft.setSpeed(4);
+
+        Spritesheet specialLeftSheet = new Spritesheet(
+                "boss_attack/bossShoot.png", 5, 1, 5, false);
+        specialAttackLeft = new Animation(specialLeftSheet, (int)(scaleWidth * 1.4), scaleHeight);
+        specialAttackLeft.setSpeed(100);
+
+        Spritesheet specialRightSheet = new Spritesheet(
+                "boss_attack/bossShootRight.png", 5, 1, 5, false);
+        specialAttackRight = new Animation(specialRightSheet, (int)(scaleWidth * 1.4), scaleHeight);
+        specialAttackRight.setSpeed(100);
 
 /*
 
@@ -171,7 +181,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
             } else if (frameCounter == 100) {
                 velX = 0;
                 curAnimation = idle;
-                //performAttack();
+                performAttack();
             }
 
             // Increment and reset the cycle
@@ -179,7 +189,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
             if (frameCounter == 120) frameCounter = 0;
 
             // Reduce cooldown between attacks
-           // if (attackCooldown > 0) attackCooldown--;
+            if (attackCooldown > 0) attackCooldown--;
         }
 
 
@@ -204,7 +214,8 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     // =============================
     private void performAttack() {
         if (attackCooldown > 0) return;
-
+        System.out.println("attacked");
+        double rng = Math.random();
         double healthPercent = (double) getCurHealth() / getTotalHealth();
         if (healthPercent > 0.6) {
             attackPhase = 1;
@@ -216,8 +227,11 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
         switch (attackPhase) {
             case 1:
-                if (Math.random() < 0.3) basicAttack();
-                break;
+                if (rng < 0.9) {
+                    specialAttack();
+                    System.out.println("works");
+                }
+                    break;
             case 2:
                 if (Math.random() < 0.5) heavyAttack();
                 break;
@@ -240,7 +254,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     }
 
     private void specialAttack() {
-        curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
+        curAnimation = (direction == Direction.LEFT) ? specialAttackLeft : specialAttackRight;
         System.out.println("Boss uses SPECIAL attack!");
         attackCooldown = 150;
     }
