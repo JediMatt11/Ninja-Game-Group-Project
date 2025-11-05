@@ -1,5 +1,6 @@
 package gamecharacters;
 
+import gameframework.GameData;
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
@@ -15,6 +16,9 @@ import java.awt.image.BufferedImage;
 public class NinjaPlayer extends Player
 {
     private Player ninjaPlayer;
+    private long currentTime;
+    private long lastAttackTime = 0;
+    private long attackDelay = 4000;
     public NinjaPlayer(String name, int x, int y,
                      int scaleWidth, int scaleHeight)
     {
@@ -98,14 +102,15 @@ public class NinjaPlayer extends Player
     {
         super.update(gameObjects);
         // get the current system time
-        //currentTime = System.currentTimeMillis();
+        currentTime = System.currentTimeMillis();
 
-        // Code to grab the elf player instance from the object list
+        // Code to grab the ninja player instance from the object list
         if (ninjaPlayer == null) {
             for (GameObject obj : gameObjects) {
                 if (obj instanceof NinjaPlayer) {
                     ninjaPlayer = (NinjaPlayer) obj;
-                    //System.out.println("found the player!"); // Test debug statement
+//                    System.out.println("\nfound the player!\n"); // Test debug statement
+//                    System.out.println(ninjaPlayer.getPosition());
                     break;
                 }
             }
@@ -122,18 +127,25 @@ public class NinjaPlayer extends Player
         //Test to see if we get the target cords
         System.out.println(MouseHandler.targetX + " " + MouseHandler.targetY);
 
-        //spawn kunai (we need to pass the players pos here)
-        /*if (currentTime - lastAttackTime >= attackDelay) {
+        //spawn kunai
+        if (currentTime - lastAttackTime >= attackDelay) {
             GameObject newKunai = spawnKunai();
-            objects.add(newKunai);
+            GameThread.data.addObjectWhenSafe(newKunai);
             lastAttackTime = currentTime;
-        }*/
+        }
 
-//        attackRight.setRunTimes(8);
-//        attack();
+        attackRight.setRunTimes(8);
+        attack();
     }
 
     private GameObject spawnKunai(){
-        return new NinjaPlayerKunai("Kunai.png", getX(), getY(), 5, 30, 30, ninjaPlayer.getPosition());
+        return new NinjaPlayerKunai("kunai.png", getX(), getY() , 5, 30, 30, ninjaPlayer.getPosition());
     }
+
+   /* public void setPosition(int x, int y)
+    {
+        if (x < getX() - 300)
+            x = x;
+        super.setPosition(x, y);
+    }*/
 }
