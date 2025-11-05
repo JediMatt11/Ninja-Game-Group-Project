@@ -22,7 +22,6 @@ public class PeaProjectile extends GameObject {
     }
 
     private void initializeAnimation() {
-        // Load the green pea sprite
         BufferedImage peaImg = GameThread.resourceManager.loadImageResource("spritesheets/peashooter_attack/pea_projectile.png", "");
         Animation projectileAnimation = new Animation(peaImg, "pea_projectile", scaleWidth, scaleHeight);
         curAnimation = projectileAnimation;
@@ -30,23 +29,18 @@ public class PeaProjectile extends GameObject {
 
     @Override
     public void update(GameObjects objects) {
-        // move projectile using setPosition
         setPosition(getX() + velX, getY() + velY);
 
         boolean hasCollided = false;
 
-        // iterate through all game objects
         for (GameObject other : objects) {
             if (other == this) continue;
 
-            // check if hit player
             if (other instanceof Ninja) {
                 if (getBounds().intersects(other.getBounds())) {
-                    // damage player using GameCharacter's setCurHealth method
                     GameCharacter player = (GameCharacter) other;
                     int currentHealth = player.getCurHealth();
                     player.setCurHealth(currentHealth - damage);
-                    // remove projectile on player hit - use thread-safe removal
                     GameThread.data.removeObjectWhenSafe(this);
                     return;
                 }
@@ -54,7 +48,6 @@ public class PeaProjectile extends GameObject {
 
             // check collision with walls/solid objects (inanimate objects)
             if (other.isInanimate() && getBounds().intersects(other.getBounds())) {
-                // determine bounce direction based on overlap
                 Rectangle myBounds = getBounds();
                 Rectangle otherBounds = other.getBounds();
                 
@@ -63,17 +56,16 @@ public class PeaProjectile extends GameObject {
                 int overlapY = Math.min(myBounds.y + myBounds.height, otherBounds.y + otherBounds.height) 
                              - Math.max(myBounds.y, otherBounds.y);
 
-                // bounce off the surface with smaller overlap
                 if (overlapX < overlapY) {
-                    velX = -velX; // horizontal bounce
-                    setPosition(getX() + velX * 2, getY()); // push out of collision
+                    velX = -velX; 
+                    setPosition(getX() + velX * 2, getY()); 
                 } else {
-                    velY = -velY; // vertical bounce
-                    setPosition(getX(), getY() + velY * 2); // push out of collision
+                    velY = -velY; 
+                    setPosition(getX(), getY() + velY * 2); 
                 }
                 
                 hasCollided = true;
-                break; // only handle one collision per frame
+                break; 
             }
         }
 
@@ -81,7 +73,6 @@ public class PeaProjectile extends GameObject {
         if (hasCollided) {
             bouncesLeft--;
             if (bouncesLeft <= 0) {
-                // use thread-safe removal
                 GameThread.data.removeObjectWhenSafe(this);
                 return;
             }
@@ -95,8 +86,6 @@ public class PeaProjectile extends GameObject {
 
     @Override
     public boolean handleObjectCollision(GameObject other) {
-        // Collision handling is done in the update method
-        // Return true to indicate collision was handled
         return true;
     }
 }

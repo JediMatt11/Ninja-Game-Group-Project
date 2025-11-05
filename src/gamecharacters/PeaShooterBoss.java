@@ -1,7 +1,6 @@
 package gamecharacters;
 
 
-
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
@@ -15,17 +14,17 @@ import java.awt.image.BufferedImage;
 import java.util.LinkedList;
 
 public class PeaShooterBoss extends GameCharacter {
-    // timer variables for position switching
+    
     private long lastSwitchTime;
-    private static final long SWITCH_DELAY = 3000; // 3 seconds
+    private static final long SWITCH_DELAY = 3000; 
 
     // shooting
     private long lastShootTime;
-    private static final long SHOOT_DELAY = 1000; // 1 second between shots
-    private static final float PROJECTILE_SPEED = 6.0f;
+    private static final long SHOOT_DELAY = 1000 ; 
+    private static final float PROJECTILE_SPEED = 6.0f ;
 
     // position tracking
-    private int currentPosition = 0; // 0=right, 1=upright, 2=up, 3=upleft, 4=left
+    private int currentPosition = 0; 
     private static final int NUM_POSITIONS = 5;
 
     // diagonal animations
@@ -81,11 +80,9 @@ public class PeaShooterBoss extends GameCharacter {
     public void update(GameObjects objects) {
         super.update(objects);
 
-        // boss is stationary - no movement
         velX = 0;
         velY = 0;
 
-        // check if time to switch positions
         long currentTime = System.currentTimeMillis();
         if (currentTime - lastSwitchTime >= SWITCH_DELAY) {
             switchPositions();
@@ -102,13 +99,12 @@ public class PeaShooterBoss extends GameCharacter {
     private void shoot() {
         // Get the active player
         gameframework.gamecharacters.Player player = gameframework.gamecharacters.Player.getActivePlayer();
-        if (player == null) return; // no player to shoot at
+        if (player == null) return; 
         
-        // Calculate projectile spawn position (center of boss)
-        int px = getX() + (scaleWidth / 2) - 6; // center horizontally (projectile is 12px wide)
-        int py = getY() + (scaleHeight / 2) - 6; // center vertically (projectile is 12px tall)
         
-        // Calculate direction vector to player (use getBounds to get size)
+        int px = getX() + (scaleWidth / 2) - 6; 
+        int py = getY() + (scaleHeight / 2) - 6; 
+        
         int playerCenterX = player.getX() + (player.getBounds().width / 2);
         int playerCenterY = player.getY() + (player.getBounds().height / 2);
         
@@ -126,35 +122,32 @@ public class PeaShooterBoss extends GameCharacter {
         updateAnimationTowardsPlayer(dx, dy);
 
         PeaProjectile p = new PeaProjectile("pea", px, py, getZ(), 12, 12, vx, vy);
-        // use thread-safe addition to avoid ConcurrentModificationException
         GameThread.data.addObjectWhenSafe(p);
     }
     
     private void updateAnimationTowardsPlayer(float dx, float dy) {
-        // Determine which animation to use based on angle to player
         double angle = Math.atan2(dy, dx);
         double degrees = Math.toDegrees(angle);
         
-        // Normalize to 0-360
         if (degrees < 0) degrees += 360;
         
         // Choose animation based on angle (8 directions, but we only have 5)
         if (degrees >= 337.5 || degrees < 22.5) {
-            curAnimation = attackRight; // Right (0°)
+            curAnimation = attackRight; 
         } else if (degrees >= 22.5 && degrees < 67.5) {
-            curAnimation = attackUpRight; // UpRight (45°)
+            curAnimation = attackUpRight; 
         } else if (degrees >= 67.5 && degrees < 112.5) {
-            curAnimation = attackUp; // Up (90°)
+            curAnimation = attackUp;
         } else if (degrees >= 112.5 && degrees < 157.5) {
-            curAnimation = attackUpLeft; // UpLeft (135°)
+            curAnimation = attackUpLeft; 
         } else if (degrees >= 157.5 && degrees < 202.5) {
-            curAnimation = attackLeft; // Left (180°)
+            curAnimation = attackLeft; 
         } else if (degrees >= 202.5 && degrees < 247.5) {
-            curAnimation = attackUpLeft; // DownLeft (225°) - reuse UpLeft
+            curAnimation = attackUpLeft; 
         } else if (degrees >= 247.5 && degrees < 292.5) {
-            curAnimation = attackUp; // Down (270°) - reuse Up
+            curAnimation = attackUp; 
         } else {
-            curAnimation = attackUpRight; // DownRight (315°) - reuse UpRight
+            curAnimation = attackUpRight; 
         }
     }
 
@@ -169,23 +162,19 @@ public class PeaShooterBoss extends GameCharacter {
         switch (currentPosition) {
             case 0: // Right
                 curAnimation = attackRight;
-                //System.out.println("PeaShooterBoss is facing RIGHT");
                 break;
             case 1: // UpRight
                 curAnimation = attackUpRight;
-                //System.out.println("PeaShooterBoss is facing UPRIGHT");
+                
                 break;
             case 2: // Up
                 curAnimation = attackUp;
-                //System.out.println("PeaShooterBoss is facing UP");
                 break;
             case 3: // UpLeft
                 curAnimation = attackUpLeft;
-                //System.out.println("PeaShooterBoss is facing UPLEFT");
                 break;
             case 4: // Left
                 curAnimation = attackLeft;
-                //System.out.println("PeaShooterBoss is facing LEFT");
                 break;
         }
     }
