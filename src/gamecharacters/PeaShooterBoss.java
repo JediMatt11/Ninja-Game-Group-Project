@@ -1,5 +1,7 @@
 package gamecharacters;
 
+
+
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
@@ -7,6 +9,7 @@ import gameframework.gamecharacters.GameCharacter;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
+import gameobjects.PeaProjectile;
 
 import java.awt.image.BufferedImage;
 import java.util.LinkedList;
@@ -15,6 +18,11 @@ public class PeaShooterBoss extends GameCharacter {
     // timer variables for position switching
     private long lastSwitchTime;
     private static final long SWITCH_DELAY = 3000; // 3 seconds
+
+    // shooting
+    private long lastShootTime;
+    private static final long SHOOT_DELAY = 1000; // 1 second between shots
+    private static final float PROJECTILE_SPEED = 6.0f;
 
     // position tracking
     private int currentPosition = 0; // 0=right, 1=upright, 2=up, 3=upleft, 4=left
@@ -28,6 +36,7 @@ public class PeaShooterBoss extends GameCharacter {
         super(name, NinjaGameObjectType.PEASHOOTER_MINI_BOSS, x, y, scaleWidth, scaleHeight);
         System.out.println("PeaShooterBoss created at position: " + x + ", " + y);
         lastSwitchTime = System.currentTimeMillis();
+        lastShootTime = System.currentTimeMillis();
     }
 
     @Override
@@ -84,6 +93,69 @@ public class PeaShooterBoss extends GameCharacter {
         }
 
         // projectile shooting
+        if (currentTime - lastShootTime >= SHOOT_DELAY) {
+            shoot();
+            lastShootTime = currentTime;
+        }
+    }
+
+    private void shoot() {
+        // Get the active player
+        gameframework.gamecharacters.Player player = gameframework.gamecharacters.Player.getActivePlayer();
+        if (player == null) return; // no player to shoot at
+        
+        // Calculate projectile spawn position (center of boss)
+        int px = getX() + (scaleWidth / 2) - 6; // center horizontally (projectile is 12px wide)
+        int py = getY() + (scaleHeight / 2) - 6; // center vertically (projectile is 12px tall)
+        
+        // Calculate direction vector to player (use getBounds to get size)
+        int playerCenterX = player.getX() + (player.getBounds().width / 2);
+        int playerCenterY = player.getY() + (player.getBounds().height / 2);
+        
+        float dx = (float)(playerCenterX - (getX() + scaleWidth / 2));
+        float dy = (float)(playerCenterY - (getY() + scaleHeight / 2));
+        
+        // Normalize the direction vector
+        float distance = (float) Math.sqrt(dx * dx + dy * dy);
+        if (distance == 0) return; // player is at same position
+        
+        float vx = (dx / distance) * PROJECTILE_SPEED;
+        float vy = (dy / distance) * PROJECTILE_SPEED;
+        
+        // Update animation to face the player
+        updateAnimationTowardsPlayer(dx, dy);
+
+        PeaProjectile p = new PeaProjectile("pea", px, py, getZ(), 12, 12, vx, vy);
+        // use thread-safe addition to avoid ConcurrentModificationException
+        GameThread.data.addObjectWhenSafe(p);
+    }
+    
+    private void updateAnimationTowardsPlayer(float dx, float dy) {
+        // Determine which animation to use based on angle to player
+        double angle = Math.atan2(dy, dx);
+        double degrees = Math.toDegrees(angle);
+        
+        // Normalize to 0-360
+        if (degrees < 0) degrees += 360;
+        
+        // Choose animation based on angle (8 directions, but we only have 5)
+        if (degrees >= 337.5 || degrees < 22.5) {
+            curAnimation = attackRight; // Right (0°)
+        } else if (degrees >= 22.5 && degrees < 67.5) {
+            curAnimation = attackUpRight; // UpRight (45°)
+        } else if (degrees >= 67.5 && degrees < 112.5) {
+            curAnimation = attackUp; // Up (90°)
+        } else if (degrees >= 112.5 && degrees < 157.5) {
+            curAnimation = attackUpLeft; // UpLeft (135°)
+        } else if (degrees >= 157.5 && degrees < 202.5) {
+            curAnimation = attackLeft; // Left (180°)
+        } else if (degrees >= 202.5 && degrees < 247.5) {
+            curAnimation = attackUpLeft; // DownLeft (225°) - reuse UpLeft
+        } else if (degrees >= 247.5 && degrees < 292.5) {
+            curAnimation = attackUp; // Down (270°) - reuse Up
+        } else {
+            curAnimation = attackUpRight; // DownRight (315°) - reuse UpRight
+        }
     }
 
     private void switchPositions() {
