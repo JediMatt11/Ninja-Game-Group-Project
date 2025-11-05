@@ -23,6 +23,8 @@ public class LevelBoss extends GameCharacter
     private int attackCooldown = 0; // frames until next attack allowed
     private int attackPhase = 1;// 1 = normal, 2 = enraged, etc.
 
+    private int attackpower =25;
+
     private int frameCounter = 0;
 
 
@@ -49,7 +51,7 @@ public class LevelBoss extends GameCharacter
         speed = 5;                 // slower but powerful
         setTotalHealth(1000);      // high HP for a boss
         setCurHealth(1000);
-        gravity = 0;
+        gravity = 10;
 
         curAnimation = idle;       // start idle
     }
@@ -67,13 +69,13 @@ public class LevelBoss extends GameCharacter
 
 // Walk right animation (temporarily we can reuse attack sprite if needed)
 // walking right is 3
-        Spritesheet walkRightSheet = new Spritesheet("boss_walking/boss_walking_right_sheet.png", 1, 2, 2, false);
+        Spritesheet walkRightSheet = new Spritesheet("boss_walking/boss_walking_right_sheet.png", 4, 1, 4, false);
         walkRight = new Animation(walkRightSheet, scaleWidth, scaleHeight);
         walkRight.setSpeed(5);
         runRight = walkRight;
 // Walk left animation
 // walking left is 2
-        Spritesheet walkLeftSheet = new Spritesheet("boss_walking/boss_walking_left_sheet.png", 1, 2, 2, false);
+        Spritesheet walkLeftSheet = new Spritesheet("boss_walking/boss_walking_left_sheet.png", 4, 1, 4, false);
         walkLeft = new Animation(walkLeftSheet, scaleWidth, scaleHeight);
         walkLeft.setSpeed(5);
         runLeft = walkLeft;
@@ -85,24 +87,14 @@ public class LevelBoss extends GameCharacter
 
         // ====== BASIC ATTACKS ======
         Spritesheet attackRightSheet = new Spritesheet(
-                "boss_attack/boss_atack_right_sheet.png", 1, 2, 2);
+                "boss_attack/boss_atack_right_sheet.png", 1, 3, 3);
         attackRight = new Animation(attackRightSheet, (int)(scaleWidth * 1.2), scaleHeight);
         attackRight.setSpeed(4);
 
         Spritesheet attackLeftSheet = new Spritesheet(
-                "boss_attack/boss_attack_left_sheet.png", 1, 2, 2, false);
+                "boss_attack/boss_attack_left_sheet.png", 1, 3, 3, false);
         attackLeft = new Animation(attackLeftSheet, (int)(scaleWidth * 1.2), scaleHeight);
         attackLeft.setSpeed(4);
-
-        Spritesheet specialLeftSheet = new Spritesheet(
-                "boss_attack/bossShoot.png", 5, 1, 5, false);
-        specialAttackLeft = new Animation(specialLeftSheet, (int)(scaleWidth * 1.4), scaleHeight);
-        specialAttackLeft.setSpeed(100);
-
-        Spritesheet specialRightSheet = new Spritesheet(
-                "boss_attack/bossShootRight.png", 5, 1, 5, false);
-        specialAttackRight = new Animation(specialRightSheet, (int)(scaleWidth * 1.4), scaleHeight);
-        specialAttackRight.setSpeed(100);
 
 /*
 
@@ -189,13 +181,12 @@ The code for managing the delay between attacks (attackCooldown) is present but 
             if (frameCounter == 120) frameCounter = 0;
 
             // Reduce cooldown between attacks
-            if (attackCooldown > 0) attackCooldown--;
+           // if (attackCooldown > 0) attackCooldown--;
         }
 
 
-
 // this would be called when it gets hit by a player
-    /*public void takeDamage(int damage)
+    public void takeDamage(int damage)
     {
         setCurHealth(getCurHealth() - damage);
 
@@ -205,17 +196,18 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         if (getCurHealth() <= 0) {
             getDieRightAnimation();
         }
-    }*/
-
-
+    }
+//Do a do dameg method that looks at the bosses attack phases and make the attack power to a certain number have this called by the diffentic methods
+// have a int attack power have 25 but the default attack power.
+    // have it do 25 is phase 1 and so on uping by 75
+    // and it changes the attack power to that number
 
     // =============================
     // Attack logic by phase
     // =============================
     private void performAttack() {
         if (attackCooldown > 0) return;
-        System.out.println("attacked");
-        double rng = Math.random();
+
         double healthPercent = (double) getCurHealth() / getTotalHealth();
         if (healthPercent > 0.6) {
             attackPhase = 1;
@@ -227,11 +219,8 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
         switch (attackPhase) {
             case 1:
-                if (rng < 0.9) {
-                    specialAttack();
-                    System.out.println("works");
-                }
-                    break;
+                if (Math.random() < 0.3) basicAttack();
+                break;
             case 2:
                 if (Math.random() < 0.5) heavyAttack();
                 break;
@@ -254,7 +243,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     }
 
     private void specialAttack() {
-        curAnimation = (direction == Direction.LEFT) ? specialAttackLeft : specialAttackRight;
+        curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
         System.out.println("Boss uses SPECIAL attack!");
         attackCooldown = 150;
     }
@@ -269,7 +258,8 @@ The code for managing the delay between attacks (attackCooldown) is present but 
             case NinjaGameObjectType.PLAYER:
                 // When boss collides with player, trigger an attack
                 handleCollision(go);  // Resolve overlap (prevents clipping)
-                performAttack();      // Decide what kind of attack to do
+                performAttack();
+                takeDamage(25);         // Decide what kind of attack to do
                 break;
 
             /*case NinjaGameObjectType.PLAYER_ATTACK:
