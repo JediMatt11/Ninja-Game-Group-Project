@@ -1,5 +1,7 @@
 package gamecharacters;
 
+import gameframework.GameData;
+import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
@@ -194,6 +196,11 @@ public class Ninja extends GameCharacter {
                 else {
                     stop();
                     curAnimation = attackRight;
+//                    if (currentTime - lastAttackTime >= attackDelay) {
+//                        GameObject newShuriken = spawnShuriken();
+//                        GameThread.data.addObjectWhenSafe(newShuriken);
+//                        lastAttackTime = currentTime;
+//                    }
                 }
             }
             // If it's not on the right side (positive) then it must be on the left (negative)
@@ -208,15 +215,14 @@ public class Ninja extends GameCharacter {
                 else {
                     stop();
                     curAnimation = attackLeft;
+//                    if (currentTime - lastAttackTime >= attackDelay) {
+//                        GameObject newShuriken = spawnShuriken();
+//                        GameThread.data.addObjectWhenSafe(newShuriken);
+//                        lastAttackTime = currentTime;
+//                    }
                 }
             }
 
-            // Temporary attack code sequence
-//            if (currentTime - lastAttackTime >= attackDelay) {
-//                GameObject newShuriken = spawnShuriken();
-//                objects.add(newShuriken);
-//                lastAttackTime = currentTime;
-//            }
         }
     }
 
