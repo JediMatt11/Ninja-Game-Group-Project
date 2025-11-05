@@ -9,7 +9,7 @@ public class ShurikenFactory implements WeaponFactory {
     @Override
     public Weapon createWeapon(GameCharacter weaponHolder) {
 
-        Shuriken shuriken = new Shuriken("shuriken", weaponHolder);
+        Shuriken shuriken = new Shuriken("shuriken_static.png", weaponHolder);
 
         return shuriken;
     }
