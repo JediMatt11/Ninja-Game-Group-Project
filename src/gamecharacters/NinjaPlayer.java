@@ -4,11 +4,17 @@ import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.Player;
+import gameframework.gameobjects.GameObject;
+import gameframework.gameobjects.GameObjects;
+import gameframework.inputhandlers.MouseHandler;
+import gameobjects.NinjaPlayerKunai;
+import inputhandlers.NinjaKeyboardHandler;
 
 import java.awt.image.BufferedImage;
 
 public class NinjaPlayer extends Player
 {
+    private Player ninjaPlayer;
     public NinjaPlayer(String name, int x, int y,
                      int scaleWidth, int scaleHeight)
     {
@@ -19,10 +25,12 @@ public class NinjaPlayer extends Player
     public void initializeStatus()
     {
         //initialize character attributes
-        speed = 5;
+        speed = 8;
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
+        gravity = 8;
+        jumpImpulseX = 8;
     }
 
     @Override
@@ -42,9 +50,20 @@ public class NinjaPlayer extends Player
         walkLeft.setSpeed(5);
         runLeft = walkLeft;
 
-        spritesheet = new Spritesheet("ninja_player_attack_right.png", 1, 1, 1);
+        spritesheet = new Spritesheet("ninja_player_attack_right.png", 2, 1, 2);
         attackRight = new Animation(spritesheet, scaleWidth, scaleHeight);
         attackRight.setSpeed(4);
+        attackRight.setRunTimes(4);
+
+        if(NinjaKeyboardHandler.getDirection() == 2)
+            spritesheet = new Spritesheet("ninja_player_jump_right.png", 1, 1, 1);
+        else if (NinjaKeyboardHandler.getDirection() == 1)
+            spritesheet = new Spritesheet("ninja_player_jump_left.png", 1, 1, 1);
+        else
+            spritesheet = new Spritesheet("ninja_player_jump.png", 1, 1, 1);
+        jump = new Animation(spritesheet, scaleWidth , scaleHeight);
+        jump.setSpeed(6);
+        jump.runOnlyOnce();
     }
 
     @Override
@@ -73,5 +92,48 @@ public class NinjaPlayer extends Player
     public Animation getRunDownAnimation()
     {
         return getRunUpAnimation();
+    }
+
+    public void update(GameObjects gameObjects)
+    {
+        super.update(gameObjects);
+        // get the current system time
+        //currentTime = System.currentTimeMillis();
+
+        // Code to grab the elf player instance from the object list
+        if (ninjaPlayer == null) {
+            for (GameObject obj : gameObjects) {
+                if (obj instanceof NinjaPlayer) {
+                    ninjaPlayer = (NinjaPlayer) obj;
+                    //System.out.println("found the player!"); // Test debug statement
+                    break;
+                }
+            }
+
+            if (ninjaPlayer == null)
+                return;
+        }
+    }
+
+    //handle left click attack
+    @Override
+    public void specialActionA(boolean startingAction)
+    {
+        //Test to see if we get the target cords
+        System.out.println(MouseHandler.targetX + " " + MouseHandler.targetY);
+
+        //spawn kunai (we need to pass the players pos here)
+        /*if (currentTime - lastAttackTime >= attackDelay) {
+            GameObject newKunai = spawnKunai();
+            objects.add(newKunai);
+            lastAttackTime = currentTime;
+        }*/
+
+//        attackRight.setRunTimes(8);
+//        attack();
+    }
+
+    private GameObject spawnKunai(){
+        return new NinjaPlayerKunai("Kunai.png", getX(), getY(), 5, 30, 30, ninjaPlayer.getPosition());
     }
 }

@@ -1,13 +1,13 @@
 import hud.NinjaHUD;
 import gamecharacters.ElfPlayer;
 import gamecharacters.NinjaPlayer;
-import gamecharacters.SamuraiBoss;
 import gameframework.GameLevel;
 import gameframework.GameThread;
 import gameframework.display.GameDisplay;
 import gameframework.gameobjects.GameObjectFactory;
 import gameobjects.NinjaGameObjectFactory;
 import inputhandlers.NinjaKeyboardHandler;
+import hud.BasicHUD;
 
 import java.awt.*;
 
@@ -27,12 +27,20 @@ public class NinjaGameThread extends GameThread
         GameDisplay.setDisplayResolution(DISPLAY_WIDTH, DISPLAY_HEIGHT);
         //define all game levels
         GameLevel level1 = new GameLevel("level1", 1, "FirstLevel_BG.png",
-                "", new Point(83, 655));
+                "", new Point(153, 655));
         GameThread.addLevel(level1);
 
         //create a specific game factory for the game
         NinjaGameObjectFactory ninjaGameObjectFactory =
                 new NinjaGameObjectFactory();
+
+        /* set up any required optimizations here*/
+
+        // Setup object area optimization, keep objects in different areas of the screen in separate lists
+        // to optimize all kinds of object interactions (like collisions, etc)
+        GameThread.AREA_GRID_COLS = 6;
+        GameThread.AREA_GRID_ROWS = 1;
+        /********/
 
         //create the game thread and start the engine
         NinjaGameThread ninjaGameThread = new NinjaGameThread(ninjaGameObjectFactory);
@@ -45,13 +53,17 @@ public class NinjaGameThread extends GameThread
         GameThread.addPlayableCharacter(ninjaPlayer, true);
 
         //guest player in the game :-) (for the time being)
-        ElfPlayer elfPlayer = new ElfPlayer("elf1", 200, 200,
+        ElfPlayer elfPlayer = new ElfPlayer("elf1", 300, 300,
                 150, 150);
         GameThread.addPlayableCharacter(elfPlayer, false);
 
         //creates the hus of the game
         NinjaHUD HUD = new NinjaHUD(50,70,500,500,display,ninjaPlayer);
         GameDisplay.setHUD(HUD);
+
+        //set up HUD
+        BasicHUD basicHUD = new BasicHUD(display);
+        GameDisplay.setHUD(basicHUD);
 
         try
         {
@@ -62,5 +74,3 @@ public class NinjaGameThread extends GameThread
         }
     }
 }   
-
-// This is a test commit message from team Enemy AI
