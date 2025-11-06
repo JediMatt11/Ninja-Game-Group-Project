@@ -68,6 +68,10 @@ public class NinjaGameThread extends GameThread
         //add shuriken weapon to elfplayer
         WeaponFactory shurikenFactory = new ShurikenFactory();
         Weapon shuriken = shurikenFactory.createWeapon(elfPlayer);
+        GameThread.data.addObject(shuriken);
+
+
+
 
 
 

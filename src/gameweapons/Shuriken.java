@@ -1,37 +1,27 @@
 package gameweapons;
 
-import gameframework.GameThread;
-import gameframework.animations.Animation;
-import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.HitBox;
 import gameframework.gameobjects.GameObjects;
 import gameframework.weapons.Weapon;
 
-import java.awt.image.BufferedImage;
-
 public class Shuriken extends Weapon {
+
     private int x;
     private int y;
     private int width;
     private int height;
-    private int damage;
-    private int speed;
-    private int range;
-    private HitBox shurikenHitbox;
 
 
     public Shuriken(String name, GameCharacter weaponHolder) {
-        super(name, weaponHolder, 10,20,20);
-        width = 20;
-        height = 20;
-        shurikenHitbox = new HitBox(weaponHolder.getX(), weaponHolder.getY(), width,height);
+        super(name, weaponHolder, 10,100,100);
 
-        initializeWeaponAnimation();
-
+        this.setX(weaponHolder.getX());
+        this.setY(weaponHolder.getY());
+        this.setWidth(100);
+        this.setHeight(100);
 
     }
-
 
 
     @Override
@@ -42,14 +32,39 @@ public class Shuriken extends Weapon {
     }
 
 
-    //create weapon animation
-    @Override
-    public void initializeWeaponAnimation() {
 
-
-      /*  Spritesheet spritesheet = new Spritesheet("shuriken_static.png", 1, 1, 1, false);
-        weaponIdle = new Animation(spritesheet, width, height);*/
+    public int getX() {
+        return x;
     }
 
+    @Override
+    public void setX(int x) {
+        this.x = x;
+    }
 
+    @Override
+    public int getY() {
+        return y;
+    }
+
+    @Override
+    public void setY(int y) {
+        this.y = y;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public void setWidth(int width) {
+        this.width = width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public void setHeight(int height) {
+        this.height = height;
+    }
 }
