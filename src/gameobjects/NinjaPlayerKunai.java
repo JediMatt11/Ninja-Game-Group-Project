@@ -4,7 +4,7 @@ import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gameobjects.GameObjects;
 import gameframework.gameobjects.InanimateObject;
-import inputhandlers.NinjaMouseHandler;
+import gameframework.inputhandlers.MouseHandler;
 
 import java.awt.*;
 import java.util.Random;
@@ -25,27 +25,28 @@ public class NinjaPlayerKunai extends InanimateObject {
 
     public NinjaPlayerKunai(String name, int x, int y, int z, int scaleWidth, int scaleHeight, Point startPosition) {
         super(name, x, y, z, scaleWidth, scaleHeight);
-        targetPositon.x = NinjaMouseHandler.targetX;
-        targetPositon.y = NinjaMouseHandler.targetY;
+//        startPosition = new Point();
         this.startPosition = startPosition;
+        //System.out.println("\n" + MouseHandler.targetX + " " + MouseHandler.targetY + "\n");
+        targetPositon = new Point(MouseHandler.targetX, MouseHandler.targetY);
         requiresUpdating = true;
         initVelocityVectors();
-        initializeAnimations();
+//        initializeAnimations();
     }
 
     public void initializeAnimations(){
-        Spritesheet emptySpritesheet = new Spritesheet("Kunai.png",
-                1, 1, 1, false);
-        Animation empty = new Animation(emptySpritesheet, scaleWidth, scaleHeight); // ISSUE IS HOW IMAGE IS HANDLED WITHIN SPRITESHEET
-        empty.setSpeed(0);
-        disappear = empty;
-
-        Spritesheet staticSpritesheet = new Spritesheet("Kunai.png",
-                1, 1, 1, false);
-        Animation staticImage = new Animation(staticSpritesheet, scaleWidth, scaleHeight);
-        empty.setSpeed(0);
-        staticView = staticImage;
-        curAnimation = staticImage;
+//        Spritesheet emptySpritesheet = new Spritesheet("kunai.png",
+//                1, 1, 1, false);
+//        Animation empty = new Animation(emptySpritesheet, scaleWidth, scaleHeight); // ISSUE IS HOW IMAGE IS HANDLED WITHIN SPRITESHEET
+//        empty.setSpeed(0);
+//        disappear = empty;
+//
+//        Spritesheet staticSpritesheet = new Spritesheet("kunai.png",
+//                1, 1, 1, false);
+//        Animation staticImage = new Animation(staticSpritesheet, scaleWidth, scaleHeight);
+//        empty.setSpeed(0);
+//        staticView = staticImage;
+//        curAnimation = staticImage;
     };
 
     @Override
@@ -58,12 +59,7 @@ public class NinjaPlayerKunai extends InanimateObject {
     {
         super.update(objects);
 
-        // get the current system time
-        long currentTime = System.currentTimeMillis();
-        // If the initial delay has passed, then hone for a random amount of time
-        if (currentTime - lastRecordedTime > delay){ // Check if we have passed the initial delay
-
-        }
+        setPosition(getX() + vx, getY() + vy);
     }
 
     private void initVelocityVectors() {
