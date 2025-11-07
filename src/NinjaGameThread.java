@@ -1,13 +1,11 @@
+import hud.NinjaHUD;
 import gamecharacters.ElfPlayer;
 import gamecharacters.NinjaPlayer;
 import gameframework.GameLevel;
 import gameframework.GameThread;
 import gameframework.display.GameDisplay;
 import gameframework.gameobjects.GameObjectFactory;
-import gameframework.weapons.Weapon;
-import gameframework.weapons.WeaponFactory;
 import gameobjects.NinjaGameObjectFactory;
-import gameweapons.ShurikenFactory;
 import inputhandlers.NinjaKeyboardHandler;
 import hud.BasicHUD;
 
@@ -36,9 +34,6 @@ public class NinjaGameThread extends GameThread
         NinjaGameObjectFactory ninjaGameObjectFactory =
                 new NinjaGameObjectFactory();
 
-
-
-
         /* set up any required optimizations here*/
 
         // Setup object area optimization, keep objects in different areas of the screen in separate lists
@@ -55,29 +50,16 @@ public class NinjaGameThread extends GameThread
         //create all playable characters for the game
         NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
                 130, 130);
-        GameThread.addPlayableCharacter(ninjaPlayer, false);
-
-
+        GameThread.addPlayableCharacter(ninjaPlayer, true);
 
         //guest player in the game :-) (for the time being)
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 300, 300,
                 150, 150);
-        GameThread.addPlayableCharacter(elfPlayer, true);
+        GameThread.addPlayableCharacter(elfPlayer, false);
 
-        //add shuriken weapon to elfplayer
-        WeaponFactory shurikenFactory = new ShurikenFactory();
-        Weapon shuriken = shurikenFactory.createWeapon(elfPlayer);
-        GameThread.data.addObject(shuriken);
-
-
-
-
-
-
-
-        //set up HUD
-        BasicHUD basicHUD = new BasicHUD(display);
-        GameDisplay.setHUD(basicHUD);
+        //creates the hud of the game
+        NinjaHUD HUD = new NinjaHUD(50,70,500,500,display,ninjaPlayer);
+        GameDisplay.setHUD(HUD);
 
         try
         {

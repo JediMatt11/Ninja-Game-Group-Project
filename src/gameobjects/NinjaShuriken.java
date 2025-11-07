@@ -40,7 +40,7 @@ public class NinjaShuriken extends InanimateObject {
     public void initializeAnimations(){
         Spritesheet emptySpritesheet = new Spritesheet("shuriken_static.png",
                 1, 1, 1, false);
-        Animation empty = new Animation(emptySpritesheet, scaleWidth, scaleHeight); // ISSUE IS HOW IMAGE IS HANDLED WITHIN SPRITESHEET
+        Animation empty = new Animation(emptySpritesheet, scaleWidth, scaleHeight);
         empty.setSpeed(0);
         disappear = empty;
 

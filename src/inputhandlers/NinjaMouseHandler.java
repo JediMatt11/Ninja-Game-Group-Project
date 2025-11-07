@@ -1,6 +1,17 @@
 package inputhandlers;
 
-public class NinjaMouseHandler {
+import gameframework.GameData;
+import gameframework.display.GameDisplay;
+import gameframework.inputhandlers.MouseHandler;
+
+import java.awt.event.MouseEvent;
+
+public class NinjaMouseHandler extends MouseHandler {
+    public NinjaMouseHandler(GameDisplay display, GameData data) {
+        super(display, data);
+    }
+    public static int targetX;
+    public static int targetY;
     //pseudocode for now
     /*
     when left click{
@@ -15,4 +26,12 @@ public class NinjaMouseHandler {
         have kuni travel in that direction until it hits a wall, boss, or enemy
     }
      */
+
+
+    public void getTargetX(MouseEvent me){
+        targetX = me.getX() + display.getCameraPosition().x;
+    }
+    public void getTargetY(MouseEvent me){
+        targetY = me.getY() + display.getCameraPosition().y;
+    }
 }
