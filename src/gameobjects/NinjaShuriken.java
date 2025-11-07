@@ -19,12 +19,12 @@ public class NinjaShuriken extends InanimateObject {
     private boolean atTarget = false;
     private boolean hone = false;
     private boolean honePeriodExhausted = false;
-    private int speed = 3;
+    private int speed = 6;
     private long lastRecordedTime = 0;
     private long delay = 2000;
     private int TTL;
-    private int vx;
-    private int vy;
+    private double vx;
+    private double vy;
     private Animation disappear;
     private Animation staticView;
     private Random rand = new Random();
@@ -102,34 +102,28 @@ public class NinjaShuriken extends InanimateObject {
             int currentY = getY();
 
             if (hone){ // Hone or travel towards the target every update when hone is true
+                // Calculate the direction vector by getting the length to the target in X and length to the target in Y
                 int dx = targetPositon.x - startPosition.x;
                 int dy = targetPositon.y - startPosition.y;
 
-                // --- TEMPORARY FIX FOR STRAIGHT MOVEMENT ---
-                // vx is set to 'speed' if we need to go right, or '-speed' if we need to go left.
-                if (dx > 0) {
-                    vx = speed; // Move right by 2 pixels per frame
-                } else if (dx < 0) {
-                    vx = -speed; // Move left by 2 pixels per frame
-                } else {
-                    vx = 0;
-                }
 
-                // vy is set to 'speed' if we need to go down, or '-speed' if we need to go up.
-                if (dy > 0) {
-                    vy = speed; // Move down by 2 pixels per frame
-                } else if (dy < 0) {
-                    vy = -speed; // Move up by 2 pixels per frame
-                } else {
-                    vy = 0;
-                }
+                // Use the pythagorean theorem to determine the length of the hypotenuse (the distance between the start and the end point)
+                double len = (sqrt(dx*dx + dy*dy));
 
-                setPosition(getX() + vx, getY() + vy);
+//        // Normalize each point... Converts the vector into a unit that has a length of exactly one
+                // NORMALIZATION NOT WORKING
+                double nx = dx / len;
+                double ny = dy / len;
+
+                // Multiply a speed and get a projectile that moves in a constant way
+                vx = nx * speed;
+                vy = ny * speed;
+              setPosition(getX() + (int)vx, getY() + (int)vy);
             }
             else{ // Regular projectile action (move in a straight line)
                 // Apply the changes to the shuriken projectile in an iterative way
 
-                setPosition(currentX + vx, currentY + vy);
+                setPosition(currentX + (int)vx, currentY + (int)vy);
             }
         }
         else {
@@ -138,53 +132,49 @@ public class NinjaShuriken extends InanimateObject {
     }
 
 
-    private void initVelocityVectors() {
-        int dx = targetPositon.x - startPosition.x;
-        int dy = targetPositon.y - startPosition.y;
-
-        // --- TEMPORARY FIX FOR STRAIGHT MOVEMENT ---
-        // vx is set to 'speed' if we need to go right, or '-speed' if we need to go left.
-        if (dx > 0) {
-            vx = speed; // Move right by 2 pixels per frame
-        } else if (dx < 0) {
-            vx = -speed; // Move left by 2 pixels per frame
-        } else {
-            vx = 0;
-        }
-
-        // vy is set to 'speed' if we need to go down, or '-speed' if we need to go up.
-        if (dy > 0) {
-            vy = speed; // Move down by 2 pixels per frame
-        } else if (dy < 0) {
-            vy = -speed; // Move up by 2 pixels per frame
-        } else {
-            vy = 0;
-        }
-
-        // Note: The total distance traveled will be slightly faster diagonally (hypotenuse)
-        // but this verifies the movement system.
-    };
-
 //    private void initVelocityVectors() {
-//        // Calculate the direction vector by getting the length to the target in X and length to the target in Y
 //        int dx = targetPositon.x - startPosition.x;
 //        int dy = targetPositon.y - startPosition.y;
 //
+//        // --- TEMPORARY FIX FOR STRAIGHT MOVEMENT ---
+//        // vx is set to 'speed' if we need to go right, or '-speed' if we need to go left.
+//        if (dx > 0) {
+//            vx = speed; // Move right by 2 pixels per frame
+//        } else if (dx < 0) {
+//            vx = -speed; // Move left by 2 pixels per frame
+//        } else {
+//            vx = 0;
+//        }
 //
-//        // Use the pythagorean theorem to determine the length of the hypotenuse (the distance between the start and the end point)
-//        double len = (sqrt(dx*dx + dy*dy));
+//        // vy is set to 'speed' if we need to go down, or '-speed' if we need to go up.
+//        if (dy > 0) {
+//            vy = speed; // Move down by 2 pixels per frame
+//        } else if (dy < 0) {
+//            vy = -speed; // Move up by 2 pixels per frame
+//        } else {
+//            vy = 0;
+//        }
 //
-////        // Normalize each point... Converts the vector into a unit that has a length of exactly one
-//          // NORMALIZATION NOT WORKING
-////        double nx = dx / len;
-////        double ny = dy / len;
-//
-////        // Multiply a speed and get a projectile that moves in a constant way
-////        vx = nx * speed;
-////        vy = ny * speed;
-//
-//        // Temporary Patch
-//        vx = dx * speed;
-//        vy = dy * speed;
+//        // Note: The total distance traveled will be slightly faster diagonally (hypotenuse)
+//        // but this verifies the movement system.
 //    };
+
+    private void initVelocityVectors() {
+        // Calculate the direction vector by getting the length to the target in X and length to the target in Y
+        int dx = targetPositon.x - startPosition.x;
+        int dy = targetPositon.y - startPosition.y;
+
+
+        // Use the pythagorean theorem to determine the length of the hypotenuse (the distance between the start and the end point)
+        double len = (sqrt(dx*dx + dy*dy));
+
+//        // Normalize each point... Converts the vector into a unit that has a length of exactly one
+          // NORMALIZATION NOT WORKING
+        double nx = dx / len;
+        double ny = dy / len;
+
+        // Multiply a speed and get a projectile that moves in a constant way
+        vx = nx * speed;
+        vy = ny * speed;
+    };
 }

@@ -23,7 +23,7 @@ public class Ninja extends GameCharacter {
     private long assualtTime = 500;
     private boolean assualtExhausted = false;
     // Attack loop variables
-    private long attackDelay = 400;
+    private long attackDelay = 750;
     private long lastAttackTime = 0;
     private long currentTime;
     private double distanceToPlayer;
