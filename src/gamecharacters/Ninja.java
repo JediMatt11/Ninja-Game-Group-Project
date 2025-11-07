@@ -16,14 +16,14 @@ import java.util.Random;
 
 public class Ninja extends GameCharacter {
 
-    private final int MAX_CHARACTER_VISION = 300;
-    private final int MAX_CHARACTER_SENSE = 600;
+    private final int MAX_CHARACTER_VISION = 500;
+    private final int MAX_CHARACTER_SENSE = 1000;
     private long lastMoveTime = 0; // store when the last movement happened
     private long moveDelay = 2000;
     private long assualtTime = 500;
     private boolean assualtExhausted = false;
     // Attack loop variables
-    private long attackDelay = 750;
+    private long attackDelay = 600;
     private long lastAttackTime = 0;
     private long currentTime;
     private double distanceToPlayer;
@@ -187,7 +187,7 @@ public class Ninja extends GameCharacter {
 
             // If that difference is positive, then the player must be on the right side
             if (dx > 0) {
-                // if we are in the starting assualt period (moving right), then rush towards the player
+                // if we are in the starting assualt period (moving right) && the ninjas assualt period is not exhausted, then rush towards the player
                 if ((currentTime - lastAttackTime <= assualtTime) && (!assualtExhausted)) {
                     moveRight(true);
                     curAnimation = walkRight;
@@ -196,7 +196,7 @@ public class Ninja extends GameCharacter {
                 // if we are not in the assualt period then it's time to attack the player
                 else {
                     stop();
-                    assualtExhausted = true;
+                    assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
                     curAnimation = attackRight;
                     if (currentTime - lastAttackTime >= attackDelay) {
                         GameObject newShuriken = spawnShuriken();
@@ -207,7 +207,7 @@ public class Ninja extends GameCharacter {
             }
             // If it's not on the right side (positive) then it must be on the left (negative)
             else {
-                // if we are in the starting assualt period (moving left), then rush towards the player
+                // if we are in the starting assualt period (moving left) && the ninjas assualt period is not exhausted, then rush towards the player
                 if ((currentTime - lastAttackTime <= assualtTime) && (!assualtExhausted)) {
                     moveLeft(true);
                     curAnimation = walkLeft;
@@ -216,7 +216,7 @@ public class Ninja extends GameCharacter {
                 // if we are not in the assualt period then it's time to attack the player
                 else {
                     stop();
-                    assualtExhausted = true;
+                    assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
                     curAnimation = attackLeft;
                     if (currentTime - lastAttackTime >= attackDelay) {
                         GameObject newShuriken = spawnShuriken();
@@ -230,7 +230,7 @@ public class Ninja extends GameCharacter {
     }
 
     private GameObject spawnShuriken(){
-        return new NinjaShuriken("shuriken_static.png", getX(), getY(), 5, 30, 30, elfPlayer.getPosition(), 1000);
+        return new NinjaShuriken("shuriken_static.png", getX(), getY(), 5, 30, 30, elfPlayer.getPosition(), 3500);
     }
 
 

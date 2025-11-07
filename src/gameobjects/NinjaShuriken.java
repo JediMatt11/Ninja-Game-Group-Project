@@ -1,5 +1,6 @@
 package gameobjects;
 
+import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gameobjects.GameObject;
@@ -13,16 +14,21 @@ import static java.lang.Math.sqrt;
 
 
 public class NinjaShuriken extends InanimateObject {
+    private final int TARGET_Y_BUFFER = 100;
+    private final int TARGET_X_BUFFER = 100;
+    private final int SPAWN_X_BUFFER = 50;
+    private final int SPAWN_Y_BUFFER = 25;
     Point targetPositon;
     Point startPosition;
     private boolean atNinja = true;
     private boolean atTarget = false;
     private boolean hone = false;
     private boolean honePeriodExhausted = false;
-    private int speed = 6;
+    private int speed = 8;
     private long lastRecordedTime = 0;
-    private long delay = 2000;
-    private int TTL;
+    private long honeDelay = 2000;
+    private long ttlStartTime = 0;
+    private int ttlDelay;
     private double vx;
     private double vy;
     private Animation disappear;
@@ -32,9 +38,18 @@ public class NinjaShuriken extends InanimateObject {
     public NinjaShuriken(String name, int x, int y, int z, int scaleWidth, int scaleHeight, Point targetPositon, int TTL) {
         super(name, x, y, z, scaleWidth, scaleHeight);
         this.targetPositon = targetPositon;
-        this.startPosition = new Point(x, y);
+        this.startPosition = new Point(x, y + SPAWN_Y_BUFFER); // Adds a buffer amount so that it can more accurately advance the target
         requiresUpdating = true;
-        this.TTL = TTL;
+        this.ttlDelay = TTL;
+        this.ttlStartTime = System.currentTimeMillis();
+
+        // Make buffer adjustments to the target and spawn points
+//        this.startPosition.x =- SPAWN_X_BUFFER;
+//        this.startPosition.y =- SPAWN_Y_BUFFER;
+//        this.targetPositon.x =- TARGET_X_BUFFER;
+//        this.targetPositon.y =- TARGET_Y_BUFFER;
+
+
         initVelocityVectors();
         initializeAnimations();
     }
@@ -77,13 +92,13 @@ public class NinjaShuriken extends InanimateObject {
         // get the current system time
         long currentTime = System.currentTimeMillis();
         // If the initial delay has passed, then hone for a random amount of time
-        if (currentTime - lastRecordedTime > delay){ // Check if we have passed the initial delay
+        if (currentTime - lastRecordedTime > honeDelay){ // Check if we have passed the initial delay
             if (!honePeriodExhausted) { // Check if the shuriken hone period has already been used
                 // if it has not been used yet, then it's time to use it...
                 hone = true;
                 lastRecordedTime = currentTime;
                 // RESET the delay so that the hone period has a different delay number than the original
-                delay = rand.nextInt(1000, 2000);
+                honeDelay = rand.nextInt(1000, 2000);
                 honePeriodExhausted = true; // then set the hone period used flag to true so that we cannot use it again
             }
             else { // If we get here it means it's time to shutoff the honing, because the random hone period has ended
@@ -92,7 +107,7 @@ public class NinjaShuriken extends InanimateObject {
         }
 
         if (atNinja){
-            setPosition(getX(), getY());
+            setPosition(startPosition.x, startPosition.y);
             atNinja = false;
         }
 
@@ -128,6 +143,13 @@ public class NinjaShuriken extends InanimateObject {
         }
         else {
             curAnimation = disappear;
+        }
+
+        // Check if the TTL (Time To Live) has run out
+        if (currentTime > ttlStartTime + ttlDelay) {
+            // If it has then, it is time to delete the object
+            GameThread.data.removeObjectWhenSafe(this);
+            return;
         }
     }
 
