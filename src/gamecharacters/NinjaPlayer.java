@@ -18,7 +18,7 @@ public class NinjaPlayer extends Player
     private Player ninjaPlayer;
     private long currentTime;
     private long lastAttackTime = 0;
-    private long attackDelay = 4000;
+    private long attackDelay = 100;
     public NinjaPlayer(String name, int x, int y,
                      int scaleWidth, int scaleHeight)
     {
@@ -132,14 +132,13 @@ public class NinjaPlayer extends Player
             GameObject newKunai = spawnKunai();
             GameThread.data.addObjectWhenSafe(newKunai);
             lastAttackTime = currentTime;
+            attackRight.setRunTimes(1);
+            attack();
         }
-
-        attackRight.setRunTimes(8);
-        attack();
     }
 
     private GameObject spawnKunai(){
-        return new NinjaPlayerKunai("kunai.png", getX(), getY() , 5, 30, 30, ninjaPlayer.getPosition());
+        return new NinjaPlayerKunai("kunai.png", getX(), getY() , 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition());
     }
 
    /* public void setPosition(int x, int y)
