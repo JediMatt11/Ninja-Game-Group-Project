@@ -156,31 +156,33 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
     public void update(GameObjects objects) {
 
-            super.update(objects);
+        super.update(objects);
 
-            // Movement & behavior cycle
-            if (frameCounter < 40) {
-                velX = speed;
-                curAnimation = walkRight;
-                //direction = Direction.RIGHT;
-            } else if (frameCounter < 80) {
-                velX = -speed;
-                curAnimation = walkLeft;
-                //direction = Direction.LEFT;
-            } else if (frameCounter < 100) {
-                velX = 0;
-                curAnimation = idle;
-            } else if (frameCounter == 100) {
-                velX = 0;
-                curAnimation = idle;
-                performAttack();
-            }
+        // Movement & behavior cycle
+        if (frameCounter < 40) {
+            velX = speed;
+            curAnimation = walkRight;
+            //direction = Direction.RIGHT;
+        } else if (frameCounter < 60) {
+            velX = -speed;
+            curAnimation = walkLeft;
+            //direction = Direction.LEFT;
+        } else if (frameCounter >= 80 && frameCounter < 120) {
+            velX = 0;
+            curAnimation = idle;
+            performAttack();
+        }
+
+
 
             // Increment and reset the cycle
             frameCounter++;
             if (frameCounter == 120) frameCounter = 0;
 
-            // Reduce cooldown between attacks
+        //System.out.println("Frame: " + frameCounter + " | Current animation: " + curAnimation.getName());
+
+
+        // Reduce cooldown between attacks
            // if (attackCooldown > 0) attackCooldown--;
         }
 
@@ -190,10 +192,16 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     {
         setCurHealth(getCurHealth() - damage);
 
-        // Optional: play a hurt animation
-        System.out.println(getName() + " took " + damage + " damage! Health now: " + getCurHealth());
+        if(getCurHealth()==0) {
+            System.out.println("BOSS is DEAD");
+        }
+        else {
+            // Optional: play a hurt animation
+            System.out.println(getName() + " took " + damage + " damage! Health now: " + getCurHealth());
+        }
 
         if (getCurHealth() <= 0) {
+            // call die here
             getDieRightAnimation();
         }
     }
@@ -235,7 +243,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     // Attack logic by phase
     // =============================
     private void performAttack() {
-        if (attackCooldown > 0) return;
+       // if (attackCooldown > 0) return;
 
         double healthPercent = (double) getCurHealth() / getTotalHealth();
         if (healthPercent > 0.6) {
