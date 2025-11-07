@@ -302,12 +302,12 @@ The code for managing the delay between attacks (attackCooldown) is present but 
                 takeDamage(25);         // Decide what kind of attack to do
                 break;
 
-            /*case NinjaGameObjectType.PLAYER_ATTACK:
+            case NinjaGameObjectType.INANIMATE:
                 // If the boss is hit by a player attack, take damage
                 handleCollision(go);
                 takeDamage(25);       // You can adjust the damage value or read it from the attack
-                //performAttack();      // Recalculate attack phase after taking damage
-                break;*/
+                performAttack();      // Recalculate attack phase after taking damage
+                break;
 
             default:
                 // Let the superclass handle all other generic collisions
