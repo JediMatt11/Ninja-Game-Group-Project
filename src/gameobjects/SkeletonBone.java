@@ -52,7 +52,8 @@ public class SkeletonBone extends InanimateObject {
         Spritesheet spritesheet = new Spritesheet(resource, 1, 4, 4, false);
         boneThrow = new Animation(spritesheet, scaleWidth, scaleHeight);
 
-        changeActiveAnimation(boneThrow);
+        // Causes Compile Error
+        //changeActiveAnimation(boneThrow);
 
         if(elfPlayer == null){
 
@@ -64,12 +65,12 @@ public class SkeletonBone extends InanimateObject {
             if(elfPlayer == null)
                 return;
         }
-
-        if(isPlayerNearby()){
-
-            curAnimation = boneThrow;
-            setPosition(elfPlayer.getX(), elfPlayer.getY());
-        }
+// This Causes Null Pointer When Running
+//        if(isPlayerNearby()){
+//
+//            curAnimation = boneThrow;
+//            setPosition(elfPlayer.getX(), elfPlayer.getY());
+//        }
     }
 
     private boolean isPlayerNearby() {

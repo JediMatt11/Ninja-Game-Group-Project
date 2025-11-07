@@ -19,23 +19,24 @@ public class NinjaShuriken extends InanimateObject {
     private boolean atTarget = false;
     private boolean hone = false;
     private boolean honePeriodExhausted = false;
-    private int speed = 2;
+    private int speed = 3;
     private long lastRecordedTime = 0;
     private long delay = 2000;
+    private int TTL;
     private int vx;
     private int vy;
     private Animation disappear;
     private Animation staticView;
     private Random rand = new Random();
 
-    public NinjaShuriken(String name, int x, int y, int z, int scaleWidth, int scaleHeight, Point targetPositon) {
+    public NinjaShuriken(String name, int x, int y, int z, int scaleWidth, int scaleHeight, Point targetPositon, int TTL) {
         super(name, x, y, z, scaleWidth, scaleHeight);
         this.targetPositon = targetPositon;
         this.startPosition = new Point(x, y);
+        requiresUpdating = true;
+        this.TTL = TTL;
         initVelocityVectors();
         initializeAnimations();
-
-        requiresUpdating = true;
     }
 
     public void initializeAnimations(){
@@ -64,10 +65,9 @@ public class NinjaShuriken extends InanimateObject {
     }
 
     @Override
-        public void update(GameObjects objects) {
-        super.update(objects);
-
-        System.out.println(getName() + " is updating! Pos: " + getX() + ", " + getY());
+        public void update(GameObjects objects)
+        {
+            super.update(objects);
 
         // If the projectile is at the target position then it is time to break the projectile motion loop
         if (getPosition() == targetPositon){
@@ -77,26 +77,26 @@ public class NinjaShuriken extends InanimateObject {
         // get the current system time
         long currentTime = System.currentTimeMillis();
         // If the initial delay has passed, then hone for a random amount of time
-//        if (currentTime - lastRecordedTime > delay){ // Check if we have passed the initial delay
-//            if (!honePeriodExhausted) { // Check if the shuriken hone period has already been used
-//                // if it has not been used yet, then it's time to use it...
-//                hone = true;
-//                lastRecordedTime = currentTime;
-//                // RESET the delay so that the hone period has a different delay number than the original
-//                delay = rand.nextInt(1000, 2000);
-//                honePeriodExhausted = true; // then set the hone period used flag to true so that we cannot use it again
-//            }
-//            else { // If we get here it means it's time to shutoff the honing, because the random hone period has ended
-//                hone = false;
-//            }
-//        }
+        if (currentTime - lastRecordedTime > delay){ // Check if we have passed the initial delay
+            if (!honePeriodExhausted) { // Check if the shuriken hone period has already been used
+                // if it has not been used yet, then it's time to use it...
+                hone = true;
+                lastRecordedTime = currentTime;
+                // RESET the delay so that the hone period has a different delay number than the original
+                delay = rand.nextInt(1000, 2000);
+                honePeriodExhausted = true; // then set the hone period used flag to true so that we cannot use it again
+            }
+            else { // If we get here it means it's time to shutoff the honing, because the random hone period has ended
+                hone = false;
+            }
+        }
 
-//        if (atNinja){
-//            setPosition(getX(), getY());
-//            atNinja = false;
-//        }
+        if (atNinja){
+            setPosition(getX(), getY());
+            atNinja = false;
+        }
 
-        if (true){
+        if (!atTarget){
 
             int currentX = getX();
             int currentY = getY();
@@ -128,8 +128,6 @@ public class NinjaShuriken extends InanimateObject {
             }
             else{ // Regular projectile action (move in a straight line)
                 // Apply the changes to the shuriken projectile in an iterative way
-
-                System.out.println("The bullet is traveling");
 
                 setPosition(currentX + vx, currentY + vy);
             }
@@ -163,7 +161,6 @@ public class NinjaShuriken extends InanimateObject {
             vy = 0;
         }
 
-        System.out.println("Velocity X: " + vx + " Velocity Y: " + vy);
         // Note: The total distance traveled will be slightly faster diagonally (hypotenuse)
         // but this verifies the movement system.
     };
