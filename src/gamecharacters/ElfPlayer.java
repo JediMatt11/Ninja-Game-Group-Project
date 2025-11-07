@@ -5,6 +5,7 @@ import gameframework.gamecharacters.Player;
 import gameframework.animations.Spritesheet;
 import gameframework.animations.Animation;
 import gameframework.gameobjects.GameObject;
+import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
 
 import java.awt.image.BufferedImage;
@@ -21,7 +22,7 @@ public class ElfPlayer extends Player
     public void initializeStatus()
     {
         //initialize character attributes
-        speed = 3;
+        speed = 4;
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
@@ -127,5 +128,20 @@ public class ElfPlayer extends Player
         attackRight.setRunTimes(6);
         attack();
     }
+
+    /* Temporary used for debugging*/
+    public void setPosition(int x, int y)
+    {
+        super.setPosition(x,y);
+    }
+
+    public boolean latch(GameObject platformObject)
+    {
+        return super.latch(platformObject);
+    }
+
+
+
+    /******/
 
 }
