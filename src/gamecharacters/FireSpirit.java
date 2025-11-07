@@ -10,6 +10,8 @@ import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
 
+
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.util.LinkedList;
 import java.util.Random;
@@ -18,8 +20,11 @@ public class FireSpirit extends GameCharacter {
 
     private int dx = 1;
     private int dy = 1;
-    private Random rand = new Random();
-    private int changeTimer = 0;
+    private Point spawnPoint;
+    private Point leftPatrol;
+    private Point rightPatrol;
+    private boolean movingRight = true;
+
     private Player elfPlayer;
 
     public FireSpirit(String name,
@@ -59,28 +64,32 @@ public class FireSpirit extends GameCharacter {
     public void update(GameObjects objects)
     {
         super.update(objects);
-
-        changeTimer++;
-        if (changeTimer > 60) { // Change direction every 60 frames
-            dx = rand.nextBoolean() ? 1 : -1;
-            dy = rand.nextBoolean() ? 1 : -1;
-            changeTimer = 0;
+        if(spawnPoint == null) {
+            spawnPoint = new Point(getX(), getY());
+            leftPatrol = new Point(spawnPoint.x - 100, spawnPoint.y);
+            rightPatrol = new Point(spawnPoint.x + 100, spawnPoint.y);
+            movingRight = true;
         }
-
-        setPosition(getX() + dx * speed, getY() + dy * speed);
-
-        // Update animation based on when my little fire dude moves
-        if (dx > 0) {
-            curAnimation = walkRight;
-        } else if (dx < 0) {
-            curAnimation = walkLeft;
+        if(movingRight) {
+            setX(getX() + speed);
+            if(getX() >= rightPatrol.x) {
+                movingRight = false;
+                curAnimation = walkLeft;
+            }
         } else {
-            curAnimation = idle;
+            setX(getX() - speed);
+            if(getX() <= leftPatrol.x) {
+                movingRight = true;
+                curAnimation = walkRight;
+            }
         }
+
+
     }
 
     public void hometowardsPlayer() // start of the homing method, unfinished
-    {   if (elfPlayer != null) {
+    {   if (elfPlayer != null)
+    {
 
         int dx = elfPlayer.getX() - getX();
         int dy = elfPlayer.getY() - getY();
@@ -89,7 +98,7 @@ public class FireSpirit extends GameCharacter {
 
 
     }
-    }
+}
 
 
 
