@@ -185,7 +185,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
 
 // this would be called when it gets hit by a player
-    /*public void takeDamage(int damage)
+    public void takeDamage(int damage)
     {
         setCurHealth(getCurHealth() - damage);
 
@@ -195,7 +195,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         if (getCurHealth() <= 0) {
             getDieRightAnimation();
         }
-    }*/
+    }
 
 
 
@@ -258,12 +258,12 @@ The code for managing the delay between attacks (attackCooldown) is present but 
                 performAttack();      // Decide what kind of attack to do
                 break;
 
-            /*case NinjaGameObjectType.PLAYER_ATTACK:
+            case NinjaGameObjectType.INANIMATE:
                 // If the boss is hit by a player attack, take damage
                 handleCollision(go);
                 takeDamage(25);       // You can adjust the damage value or read it from the attack
-                //performAttack();      // Recalculate attack phase after taking damage
-                break;*/
+                performAttack();      // Recalculate attack phase after taking damage
+                break;
 
             default:
                 // Let the superclass handle all other generic collisions

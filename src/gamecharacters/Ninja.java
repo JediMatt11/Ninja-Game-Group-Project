@@ -6,7 +6,6 @@ import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
-import gameframework.gameobjects.InanimateObject;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaShuriken;
 
