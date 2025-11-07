@@ -74,12 +74,12 @@ public class Ninja extends GameCharacter {
         Spritesheet spritesheetAttackLeft = new Spritesheet("ninja_attack_left.png",
                 2, 1, 2, false);
         attackLeft = new Animation(spritesheetAttackLeft, scaleWidth, scaleHeight);
-        attackLeft.setSpeed(5);
+        attackLeft.setSpeed(13);
 
         Spritesheet spritesheetAttackRight = new Spritesheet("ninja_attack_right.png",
                 2, 1, 2, false);
         attackRight = new Animation(spritesheetAttackRight, scaleWidth, scaleHeight);
-        attackRight.setSpeed(5);
+        attackRight.setSpeed(13);
 
         Spritesheet spritesheetIdle = new Spritesheet("ninja_idle.png",
                 1, 1, 1, false);

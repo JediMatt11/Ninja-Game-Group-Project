@@ -104,7 +104,7 @@ public class Skeleton extends GameCharacter {
         if(isPlayerNearby()) {
             curAnimation = jump;
             velX = 0;
-            spawnBone();
+            //spawnBone(); // CAUSES NULL POINTER
         }
 
         i++;

@@ -14,7 +14,7 @@ import static java.lang.Math.sqrt;
 
 
 public class NinjaShuriken extends InanimateObject {
-    private final int TARGET_Y_BUFFER = 100;
+    private final int TARGET_Y_BUFFER = 75;
     private final int TARGET_X_BUFFER = 100;
     private final int SPAWN_X_BUFFER = 50;
     private final int SPAWN_Y_BUFFER = 25;
@@ -44,10 +44,8 @@ public class NinjaShuriken extends InanimateObject {
         this.ttlStartTime = System.currentTimeMillis();
 
         // Make buffer adjustments to the target and spawn points
-//        this.startPosition.x =- SPAWN_X_BUFFER;
-//        this.startPosition.y =- SPAWN_Y_BUFFER;
 //        this.targetPositon.x =- TARGET_X_BUFFER;
-//        this.targetPositon.y =- TARGET_Y_BUFFER;
+        this.targetPositon.y = this.targetPositon.y + TARGET_Y_BUFFER;
 
 
         initVelocityVectors();
