@@ -39,7 +39,6 @@ public class NinjaGameThread extends GameThread
 
 
 
-
         /* set up any required optimizations here*/
 
         // Setup object area optimization, keep objects in different areas of the screen in separate lists
