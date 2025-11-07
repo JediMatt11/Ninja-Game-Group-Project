@@ -59,10 +59,10 @@ public class NinjaShuriken extends InanimateObject {
         empty.setSpeed(0);
         disappear = empty;
 
-        Spritesheet staticSpritesheet = new Spritesheet("shuriken_static.png",
-                1, 1, 1, false);
+        Spritesheet staticSpritesheet = new Spritesheet("ninja_star_normal_throwing.png",
+                2, 1, 2, false);
         Animation staticImage = new Animation(staticSpritesheet, scaleWidth, scaleHeight);
-        empty.setSpeed(0);
+        empty.setSpeed(1);
         staticView = staticImage;
         curAnimation = staticImage;
     };
