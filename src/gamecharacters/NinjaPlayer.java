@@ -30,7 +30,6 @@ public class NinjaPlayer extends Player
         setCurHealth(400);
         curAnimation = idle;
         gravity = 8;
-        jumpImpulseX = 8;
     }
 
     @Override
