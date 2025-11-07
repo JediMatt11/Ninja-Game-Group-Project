@@ -6,6 +6,8 @@ import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
+import gameframework.gameobjects.InanimateObject;
+import gameobjects.AwarenessIndicator;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaShuriken;
 
@@ -14,9 +16,11 @@ import java.util.Random;
 
 public class Ninja extends GameCharacter {
 
-    private final long MAX_CHARACTER_VISION = 300;
+    private final int MAX_CHARACTER_VISION = 300;
+    private final int MAX_CHARACTER_SENSE = 600;
     private long lastMoveTime = 0; // store when the last movement happened
     private long moveDelay = 2000;
+    private long assualtTime = 500;
     // Attack loop variables
     private long attackDelay = 4000;
     private long lastAttackTime = 0;
@@ -29,6 +33,7 @@ public class Ninja extends GameCharacter {
     private boolean movingRight = true;
     private boolean atPatrolBound = false;
     private Random rand = new Random();
+    private AwarenessIndicator awarenessIndicator;
 
     public Ninja(String name,
                  int x, int y, int z,
@@ -36,14 +41,11 @@ public class Ninja extends GameCharacter {
     {
         super(name, NinjaGameObjectType.NINJA,
                 x, y, scaleWidth, scaleHeight);
-    }
 
-//    public void establishCharacterPatrolBounds(Point spawnPoint){
-//        leftPatrolBounds.x = spawnPoint.x - 50;
-//        leftPatrolBounds.y = spawnPoint.y;
-//        rightPatrolBounds.x = spawnPoint.x + 50;
-//        rightPatrolBounds.y = spawnPoint.y;
-//    }
+        // To instantiate the awareness indicator class
+//        awarenessIndicator = new AwarenessIndicator("empty.png", getX(), getY(), 10, 50, 50, 20, 0);
+//        // awarenessIndicator must be added to the object list
+    }
 
     @Override
     public void initializeStatus() {
@@ -51,6 +53,8 @@ public class Ninja extends GameCharacter {
         speed = 1;
         setTotalHealth(200);
         setCurHealth(200);
+        //gravity = 10;
+        //jumpImpulseX = 4;
         curAnimation = idle;
     }
 
@@ -107,13 +111,15 @@ public class Ninja extends GameCharacter {
             // Create the left and right patrol bound points, a deviation of the spawn point
             leftPatrolBounds = new Point(spawnPoint.x - 50, spawnPoint.y);
             rightPatrolBounds = new Point(spawnPoint.x + 50, spawnPoint.y);
+
             // For the very first time this happens, skip the rest of the update
             return;
         }
 
         if (!isPlayerNearby()) { // If the player is not nearby then it is time to patrol
-            // while the ninja is not at a patrolBound, execute the following
             speed = 1;
+            lastAttackTime = 0; // reset timer for attack phase
+            // while the ninja is not at a patrolBound, execute the following
             if (!atPatrolBound) {
                 // If the ninja movingRight boolean is true (true by default) then set the movement to right
                 // and set the current animation to walking right animation
@@ -121,14 +127,14 @@ public class Ninja extends GameCharacter {
                     moveRight(false);
                     curAnimation = walkRight;
 
-                    // If we are at the patrol bounds heading right, then it's time to turn around...
+                    // If we are at the patrol bounds heading right, then it's time to sit for a while...
                     // set the movingRight to false and the atPatrolBounds to true to break the loop
                     if (getX() >= rightPatrolBounds.x) {
                         movingRight = false;
                         atPatrolBound = true;
                     }
-                    // If moving right is false, then we must be moving left...
-                    // set movement to moveLeft and current animation to walkLeft animation
+                // If moving right is false, then we must be moving left...
+                // set movement to moveLeft and current animation to walkLeft animation
                 } else {
                     moveLeft(false);
                     curAnimation = walkLeft;
@@ -162,18 +168,50 @@ public class Ninja extends GameCharacter {
                 }
             }
         }
+        // The player is nearby, it's time to attack!
         else {
+            // Stop the ninja from patrolling, set speed higher so it can catch the player
             stop();
+            setSpeed(2);
 
             // Check the players directional x position by determining the horizontal difference
             int dx = elfPlayer.getX() - getX();
 
-            // If that difference is positive, then the player must be on the right side, otherwise the left side
-            if (dx > 0)
-                curAnimation = attackRight;
-            else
-                curAnimation = attackLeft;
+            // Check if the attack timer is properly set (it equals 0)
+            if (lastAttackTime == 0) {
+                lastAttackTime = currentTime;
+            }
 
+            // If that difference is positive, then the player must be on the right side
+            if (dx > 0) {
+                // if we are in the starting assualt period (moving right), then rush towards the player
+                if (currentTime - lastAttackTime <= assualtTime) {
+                    moveRight(true);
+                    curAnimation = walkRight;
+                    //curAnimation = attackRight;
+                }
+                // if we are not in the assualt period then it's time to attack the player
+                else {
+                    stop();
+                    curAnimation = attackRight;
+                }
+            }
+            // If it's not on the right side (positive) then it must be on the left (negative)
+            else {
+                // if we are in the starting assualt period (moving left), then rush towards the player
+                if (currentTime - lastAttackTime <= assualtTime) {
+                    moveLeft(true);
+                    curAnimation = walkLeft;
+                    //curAnimation = attackLeft;
+                }
+                // if we are not in the assualt period then it's time to attack the player
+                else {
+                    stop();
+                    curAnimation = attackLeft;
+                }
+            }
+
+            // Temporary attack code sequence
 //            if (currentTime - lastAttackTime >= attackDelay) {
 //                GameObject newShuriken = spawnShuriken();
 //                objects.add(newShuriken);
