@@ -8,6 +8,7 @@ import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameframework.inputhandlers.MouseHandler;
+import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaPlayerKunai;
 import inputhandlers.NinjaKeyboardHandler;
 
@@ -148,4 +149,23 @@ public class NinjaPlayer extends Player
             x = x;
         super.setPosition(x, y);
     }*/
+
+    @Override
+    public boolean handleObjectCollision(GameObject go)
+    {
+        //Handle here any objects that require some specific action by the
+        //elf character when collision occurs
+        boolean handled = true;
+
+//        switch (go.getType())
+//        {
+//            case NinjaGameObjectType.DARK_ELF:
+//                handleCollision(go);
+//                break;
+//            default:
+//                handled = super.handleObjectCollision(go);
+//                break;
+//        }
+        return handled;
+    }
 }
