@@ -22,7 +22,7 @@ public class ElfPlayer extends Player
     public void initializeStatus()
     {
         //initialize character attributes
-        speed = 4;
+        speed = 5;
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
@@ -132,14 +132,10 @@ public class ElfPlayer extends Player
     {
         super.setPosition(x,y);
     }
-
     public boolean latch(GameObject platformObject)
     {
         return super.latch(platformObject);
     }
-
-
-
     /******/
 
 }
