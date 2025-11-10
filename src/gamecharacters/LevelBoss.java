@@ -87,9 +87,6 @@ public class LevelBoss extends GameCharacter
         runLeft.setSpeed(6);
 
 // Attack animations
-
-
-
         // ====== BASIC ATTACKS ======
         Spritesheet attackRightSheet = new Spritesheet(
                 "boss_attack/boss_atack_right_sheet.png", 1, 3, 3);
@@ -113,9 +110,6 @@ public class LevelBoss extends GameCharacter
 
 /*
 
-
-
-
 // ====== HEAVY ATTACK (Phase 2) ======
         Spritesheet heavyRightSheet = new Spritesheet("boss_attack/boss_heavy_right.png", 3, 1, 3);
         heavyAttackRight = new Animation(heavyRightSheet, (int)(scaleWidth * 1.3), scaleHeight);
@@ -124,29 +118,6 @@ public class LevelBoss extends GameCharacter
         Spritesheet heavyLeftSheet = new Spritesheet("boss_attack/boss_heavy_left.png", 3, 1, 3, false);
         heavyAttackLeft = new Animation(heavyLeftSheet, (int)(scaleWidth * 1.3), scaleHeight);
         heavyAttackLeft.setSpeed(3);
-
-        // ====== SPECIAL ATTACK (Phase 3) ======
-        Spritesheet specialRightSheet = new Spritesheet(
-                "boss_attack/boss_special_right.png", 4, 1, 4);
-        specialAttackRight = new Animation(specialRightSheet, (int)(scaleWidth * 1.4), scaleHeight);
-        specialAttackRight.setSpeed(2);
-
-        Spritesheet specialLeftSheet = new Spritesheet(
-                "boss_attack/boss_special_left.png", 4, 1, 4, false);
-        specialAttackLeft = new Animation(specialLeftSheet, (int)(scaleWidth * 1.4), scaleHeight);
-        specialAttackLeft.setSpeed(2);
-
-        // ====== DIE (Death animation) ======
-        Spritesheet dieRightSheet = new Spritesheet(
-                "boss_die/boss_die_right.png", 4, 1, 4);
-        dieRight = new Animation(dieRightSheet, scaleWidth, scaleHeight);
-        dieRight.setSpeed(3);
-
-        Spritesheet dieLeftSheet = new Spritesheet(
-                "boss_die/boss_die_left.png", 4, 1, 4, false);
-        dieLeft = new Animation(dieLeftSheet, scaleWidth, scaleHeight);
-        dieLeft.setSpeed(3);
-
 
         The movement & behavior cycle
 
@@ -180,18 +151,18 @@ The code for managing the delay between attacks (attackCooldown) is present but 
             super.update(objects);
 
             // Movement & behavior cycle
-            if (frameCounter < 40) {
+            if (frameCounter < 20) {
                 velX = speed;
                 curAnimation = walkRight;
-                //direction = Direction.RIGHT;
-            } else if (frameCounter < 80) {
+                direction = Direction.RIGHT;
+            } else if (frameCounter < 40) {
                 velX = -speed;
                 curAnimation = walkLeft;
-                //direction = Direction.LEFT;
-            } else if (frameCounter < 100) {
+                direction = Direction.LEFT;
+            } else if (frameCounter < 60) {
                 velX = 0;
                 curAnimation = idle;
-            } else if (frameCounter == 100) {
+            } else if (frameCounter == 80) {
                 velX = 0;
                 curAnimation = idle;
                 performAttack();
@@ -217,7 +188,10 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
         if (getCurHealth() <= 0) {
             isDead = true;
-            curAnimation = idleDying;
+            velX = 0;                    // stop movement immediately
+            curAnimation = idleDying;    // show death animation
+            System.out.println(getName() + " has died!");
+
         }
     }
 
@@ -243,7 +217,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
             case 1:
                 if (rng < 0.9) {
                     basicAttack();
-                    System.out.println("works");
+                    //System.out.println("works");
                 }
                     break;
             case 2:
@@ -256,9 +230,24 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     }
 // add this to master
     private void basicAttack() {
-        curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
-        System.out.println("Boss uses BASIC attack!");
+        // Randomly choose attack direction (50/50)
+        boolean attackLeftSide = Math.random() < 0.5;
+
+        if (attackLeftSide) {
+            curAnimation = attackLeft;
+            System.out.println("Boss uses BASIC attack LEFT!");
+        } else {
+            curAnimation = attackRight;
+            System.out.println("Boss uses BASIC attack RIGHT!");
+        }
+
+        // Optional: set direction for consistency (helps later logic)
+        direction = attackLeftSide ? Direction.LEFT : Direction.RIGHT;
+
+        // Attack cooldown — adjust to control frequency
         attackCooldown = 40;
+
+
     }
 
     private void heavyAttack() {
@@ -282,7 +271,8 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         {
             case NinjaGameObjectType.PLAYER:
                 // When boss collides with player, trigger an attack
-                handleCollision(go);  // Resolve overlap (prevents clipping)
+                handleCollision(go);
+                takeDamage(25);// Resolve overlap (prevents clipping)
                 performAttack();      // Decide what kind of attack to do
                 break;
 
