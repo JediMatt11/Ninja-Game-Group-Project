@@ -35,9 +35,9 @@ public class NinjaShuriken extends InanimateObject {
     private Animation staticView;
     private Random rand = new Random();
 
-    public NinjaShuriken(String name, int x, int y, int z, int scaleWidth, int scaleHeight, Point targetPositon, int TTL) {
+    public NinjaShuriken(String name, int x, int y, int z, int scaleWidth, int scaleHeight, Point targetPosition, int TTL) {
         super(name, x, y, z, scaleWidth, scaleHeight);
-        this.targetPositon = targetPositon;
+        this.targetPositon = targetPosition;
         this.startPosition = new Point(x, y + SPAWN_Y_BUFFER); // Adds a buffer amount so that it can more accurately advance the target
         requiresUpdating = true;
         this.ttlDelay = TTL;

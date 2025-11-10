@@ -1,5 +1,6 @@
 package gamecharacters;
 
+import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
@@ -13,27 +14,17 @@ import gameobjects.SkeletonBone;
 public class Skeleton extends GameCharacter {
 
 
-    private float x;
-    private float patrolMin, patrolMax;
-    private int idleTimer = 0;
-    private int idleDuration = 60;
-    private boolean movingRight;
-    private int behavior;
-    private GameObjects gameObjects;
-    private NinjaPlayer ninjaPlayer;
+
     private ElfPlayer elfPlayer;
-    private AwarenessIndicator awarenessIndicator;
+    private long lastAttackTime = 0;
+    private long assualtTime = 2500;
+    private boolean assualtExhausted = false;
+    private long currentTime;
+    private long attackDelay = 1200;
     private int i = 0;
 
     private int distanceToPlayer;
-    private int MAX_CHARACTER_VISION = 300;
-
-    private Enum enemyBehavior(int behavior) {
-
-        final int patrol = 1;
-        behavior += behavior;
-        return null;
-    }
+    private int MAX_CHARACTER_VISION = 1000;
 
     public Skeleton(String name, int x, int y, int z, int scaleWidth, int scaleHeight) {
         super(name, NinjaGameObjectType.SKELETON, x, y, scaleWidth, scaleHeight);
@@ -68,6 +59,7 @@ public class Skeleton extends GameCharacter {
     public void update(GameObjects objects) {
 
         super.update(objects);
+        currentTime = System.currentTimeMillis();
 
         if(elfPlayer == null){
 
@@ -102,9 +94,60 @@ public class Skeleton extends GameCharacter {
                 i = 0;
         }
         if(isPlayerNearby()) {
-            curAnimation = jump;
-            velX = 0;
-            //spawnBone(); // CAUSES NULL POINTER
+                // Stop the ninja from patrolling, set speed higher so it can catch the player
+                stop();
+                setSpeed(2);
+
+                // Check the players directional x position by determining the horizontal difference
+                int dx = elfPlayer.getX() - getX();
+
+                // Check if the attack timer is properly set (it equals 0)
+                if (lastAttackTime == 0) {
+                    lastAttackTime = currentTime;
+                }
+
+                // If that difference is positive, then the player must be on the right side
+                if (dx > 0) {
+                    // if we are in the starting assualt period (moving right) && the ninjas assualt period is not exhausted, then rush towards the player
+                    if ((currentTime - lastAttackTime <= assualtTime) && (!assualtExhausted)) {
+                        moveRight(true);
+                        curAnimation = walkRight;
+                        //curAnimation = attackRight;
+                    }
+                    // if we are not in the assualt period then it's time to attack the player
+                    else {
+                        stop();
+                        assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
+                        curAnimation = jump;
+                        if (currentTime - lastAttackTime >= attackDelay) {
+                            GameObject newBone = spawnBone();
+                            GameThread.data.addObjectWhenSafe(newBone);
+                            lastAttackTime = currentTime;
+                        }
+                    }
+                }
+                // If it's not on the right side (positive) then it must be on the left (negative)
+                else {
+                    // if we are in the starting assualt period (moving left) && the ninjas assualt period is not exhausted, then rush towards the player
+                    if ((currentTime - lastAttackTime <= assualtTime) && (!assualtExhausted)) {
+                        moveLeft(true);
+                        curAnimation = walkLeft;
+                        //curAnimation = attackLeft;
+                    }
+                    // if we are not in the assualt period then it's time to attack the player
+                    else {
+                        stop();
+                        assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
+                        curAnimation = jump;
+                        if (currentTime - lastAttackTime >= attackDelay) {
+                            GameObject newBone = spawnBone();
+                            GameThread.data.addObjectWhenSafe(newBone);
+                            lastAttackTime = currentTime;
+                        }
+                    }
+                }
+
+
         }
 
         i++;
@@ -115,14 +158,10 @@ public class Skeleton extends GameCharacter {
 
     }
 
-    public void attack(){
-
+    private GameObject spawnBone(){
+        return new SkeletonBone("bone_static.png", getX(), getY(), 20, 150, 150, elfPlayer.getPosition(), 3500);
     }
 
-    private GameObject spawnBone() {
-
-        return new SkeletonBone("bone", getX(), getY(), getZ(), scaleWidth, scaleHeight);
-    }
 
     private boolean isPlayerNearby() {
         distanceToPlayer = (int) calculateDistanceToObject(elfPlayer);
