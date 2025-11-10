@@ -283,8 +283,9 @@ The code for managing the delay between attacks (attackCooldown) is present but 
             case NinjaGameObjectType.NINJA_PLAYER_KUNAI:
                 // If the boss is hit by a player attack, take damage
                 handleCollision(go);
+                System.out.println("Boss hit by kunai!");
                 takeDamage(10);       // You can adjust the damage value or read it from the attack
-                //performAttack();      // Recalculate attack phase after taking damage
+                performAttack();      // Recalculate attack phase after taking damage
                 break;
 
             default:
