@@ -13,6 +13,7 @@ public class ThrownWeapon extends InanimateObject {
         super(name, x, y, z, scaleWidth, scaleHeight);
         this.thrownByPlayer = thrownByPlayer;
         this.owner = owner;
+        setGravity(0);
     }
 
     public boolean wasThrownByPlayer() {

@@ -1,6 +1,5 @@
 package gamecharacters;
 
-import gameframework.GameData;
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
@@ -18,7 +17,7 @@ public class NinjaPlayer extends Player
     private Player ninjaPlayer;
     private long currentTime;
     private long lastAttackTime = 0;
-    private long attackDelay = 100;
+    private long attackDelay = 500;
     public NinjaPlayer(String name, int x, int y,
                      int scaleWidth, int scaleHeight)
     {

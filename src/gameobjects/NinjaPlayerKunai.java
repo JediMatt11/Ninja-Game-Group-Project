@@ -4,7 +4,6 @@ import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
-import gameframework.gameobjects.InanimateObject;
 import gameframework.inputhandlers.MouseHandler;
 
 import java.awt.*;
