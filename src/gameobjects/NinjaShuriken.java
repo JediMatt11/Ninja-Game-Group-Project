@@ -43,6 +43,8 @@ public class NinjaShuriken extends InanimateObject {
         this.ttlDelay = TTL;
         this.ttlStartTime = System.currentTimeMillis();
 
+        setGravity(0);
+
         // Make buffer adjustments to the target and spawn points
 //        this.targetPositon.x =- TARGET_X_BUFFER;
         this.targetPositon.y = this.targetPositon.y + TARGET_Y_BUFFER;

@@ -52,7 +52,7 @@ public class Ninja extends GameCharacter {
         speed = 1;
         setTotalHealth(200);
         setCurHealth(200);
-        //gravity = 10;
+        gravity = 0;
         //jumpImpulseX = 4;
         curAnimation = idle;
     }
