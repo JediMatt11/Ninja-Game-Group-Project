@@ -23,6 +23,7 @@ public class FireSpirit extends GameCharacter {
     private Point rightPatrol;
     private boolean movingRight = true;
 
+
     private Player elfPlayer;
 
     public FireSpirit(String name,
@@ -30,7 +31,6 @@ public class FireSpirit extends GameCharacter {
                       int scaleWidth, int scaleHeight) {
         super(name, NinjaGameObjectType.FIRE_SPIRIT,
                 x, y, scaleWidth, scaleHeight);
-        System.out.println("FireSpirit constructed: " + getName() + " at (" + getX() + "," + getY() + ")");
     }
 
     @Override
@@ -38,53 +38,70 @@ public class FireSpirit extends GameCharacter {
         speed = 2;
         setTotalHealth(100);
         setCurHealth(100);
-        curAnimation = idle;
+        curAnimation = walkLeft;
 
     }
 
     @Override
     public void initializeAnimations() {
+
         Spritesheet spritesheet = new Spritesheet("fire_idle.png", 1, 2, 2, false);
         idle = new Animation(spritesheet, scaleWidth, scaleHeight);
+        idle.setSpeed(8);
+
 
         Spritesheet spritesheet1 = new Spritesheet("fire_right.png", 2, 1, 2,false);
         walkRight = new Animation(spritesheet1, scaleWidth, scaleHeight);
-        walkRight.setSpeed(3);
+        walkRight.setSpeed(10);
         runRight = walkRight;
+
 
         Spritesheet spritesheet2 = new Spritesheet("fire_left.png", 2, 1, 2,false);
         walkLeft = new Animation(spritesheet2, scaleWidth, scaleHeight);
-        walkLeft.setSpeed(3);
+        walkLeft.setSpeed(10);
         runLeft = walkLeft;
 
     }
 
-    @Override
     public void update(GameObjects objects)
     {
-        System.out.println("FireSpirit.update called for " + getName() + " at (" + getX() + "," + getY() + ")");
         super.update(objects);
+
+
         if(spawnPoint == null) {
             spawnPoint = new Point(getX(), getY());
             leftPatrol = new Point(spawnPoint.x - 100, spawnPoint.y);
             rightPatrol = new Point(spawnPoint.x + 100, spawnPoint.y);
             movingRight = true;
+            velX = speed;
         }
-        if(movingRight) {
-            setX(getX() + speed);
-            if(getX() >= rightPatrol.x) {
+
+
+        if (spawnPoint == null) {
+            return;
+        }
+
+
+
+        if (movingRight) {
+
+            velX = speed;
+            curAnimation = walkRight;
+
+
+            if (getX() >= rightPatrol.x) {
                 movingRight = false;
-                curAnimation = walkLeft;
             }
         } else {
-            setX(getX() - speed);
-            if(getX() <= leftPatrol.x) {
+
+            velX = -speed;
+            curAnimation = walkLeft;
+
+
+            if (getX() <= leftPatrol.x) {
                 movingRight = true;
-                curAnimation = walkRight;
             }
         }
-
-
     }
 
     public void hometowardsPlayer() // start of the homing method, unfinished
