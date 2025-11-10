@@ -1,0 +1,15 @@
+package hud;
+
+import gameframework.GameThread;
+
+import java.awt.image.BufferedImage;
+
+public class ItemBox
+{
+    public BufferedImage emptyBox;
+
+    public ItemBox()
+    {
+        emptyBox = GameThread.resourceManager.loadImageResource("hud/itemBox.png","");
+    }
+}
