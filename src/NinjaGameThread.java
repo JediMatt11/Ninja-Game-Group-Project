@@ -1,3 +1,4 @@
+import gamecharacters.FireSpirit;
 import hud.NinjaHUD;
 import gamecharacters.ElfPlayer;
 import gamecharacters.NinjaPlayer;
@@ -56,6 +57,10 @@ public class NinjaGameThread extends GameThread
         NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
                 130, 130);
         GameThread.addPlayableCharacter(ninjaPlayer, false);
+
+        FireSpirit testFire = new FireSpirit("fire_test", 400, 300, 2, 80, 80);
+        GameThread.data.addObjectWhenSafe(testFire);
+        System.out.println("Manually spawned FireSpirit test_fire to verify construction.");
 
 
 
