@@ -55,7 +55,7 @@ public class NinjaGameThread extends GameThread
         //create all playable characters for the game
         NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
                 130, 130);
-        GameThread.addPlayableCharacter(ninjaPlayer, true);
+        GameThread.addPlayableCharacter(ninjaPlayer, false);
 
 
 
