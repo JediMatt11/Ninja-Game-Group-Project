@@ -26,8 +26,6 @@ public class ElfPlayer extends Player
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
-        gravity = 0;
-        jumpImpulseX = 4;
     }
 
     @Override
@@ -134,14 +132,10 @@ public class ElfPlayer extends Player
     {
         super.setPosition(x,y);
     }
-
     public boolean latch(GameObject platformObject)
     {
         return super.latch(platformObject);
     }
-
-
-
     /******/
 
 }
