@@ -10,6 +10,9 @@ import gameframework.gameobjects.Direction;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
+
+import gameobjects.NinjaPlayerKunai;
+
 import java.awt.image.BufferedImage;
 
 // work on take damage method
@@ -275,13 +278,14 @@ The code for managing the delay between attacks (attackCooldown) is present but 
                 takeDamage(25);// Resolve overlap (prevents clipping)
                 performAttack();      // Decide what kind of attack to do
                 break;
+// have it takeDamage with the star
 
-            /*case NinjaGameObjectType.PLAYER_ATTACK:
+            case NinjaGameObjectType.NINJA_PLAYER_KUNAI:
                 // If the boss is hit by a player attack, take damage
                 handleCollision(go);
-                takeDamage(25);       // You can adjust the damage value or read it from the attack
+                takeDamage(10);       // You can adjust the damage value or read it from the attack
                 //performAttack();      // Recalculate attack phase after taking damage
-                break;*/
+                break;
 
             default:
                 // Let the superclass handle all other generic collisions
