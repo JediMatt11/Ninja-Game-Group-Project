@@ -21,9 +21,6 @@ public class NinjaHUD extends HUDPanel
     {
         if (player != null)
             this.player = player;
-
-        hearts = new ArrayList<>();
-        initializeHearts();
     }
 
     public NinjaHUD(int posX, int posY, int width, int height,
@@ -35,11 +32,13 @@ public class NinjaHUD extends HUDPanel
 
         setTransparentBackground(true);
 
+        hearts = new ArrayList<>();
+        initializeHearts();
     }
 
-    public void initializeHearts()
+    private void initializeHearts()
     {
-        //will be used to generate the amount of hearts a player has/ initially
+        //will be used to generate the amount of hearts a player has initially
         int heartAmount = player.getTotalHealth()/HEART_VALUE;
         Heart emptyHeart = new Heart(true);
         while (heartAmount > 0)
@@ -63,6 +62,7 @@ public class NinjaHUD extends HUDPanel
     @Override
     public void displayContents(Graphics g)
     {
+
         if (!isEnabled())
             return;
         //display item box on screen
