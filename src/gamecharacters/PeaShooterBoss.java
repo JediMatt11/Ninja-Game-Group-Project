@@ -22,6 +22,7 @@ public class PeaShooterBoss extends GameCharacter {
     private long lastShootTime;
     private static final long SHOOT_DELAY = 1000 ; 
     private static final float PROJECTILE_SPEED = 6.0f ;
+    private static final float TRACKING_RANGE = 400.0f; // Max distance to track player
 
     // position tracking
     private int currentPosition = 0; 
@@ -84,16 +85,13 @@ public class PeaShooterBoss extends GameCharacter {
         velY = 0;
 
         long currentTime = System.currentTimeMillis();
-        if (currentTime - lastSwitchTime >= SWITCH_DELAY) {
-            switchPositions();
-            lastSwitchTime = currentTime;
-        }
+        shoot();
 
         // projectile shooting
-        if (currentTime - lastShootTime >= SHOOT_DELAY) {
-            shoot();
-            lastShootTime = currentTime;
-        }
+//        if (currentTime - lastShootTime >= SHOOT_DELAY) {
+//            shoot();
+//            lastShootTime = currentTime;
+//        }
     }
 
     private void shoot() {
@@ -111,18 +109,22 @@ public class PeaShooterBoss extends GameCharacter {
         float dx = (float)(playerCenterX - (getX() + scaleWidth / 2));
         float dy = (float)(playerCenterY - (getY() + scaleHeight / 2));
         
-        // Normalize the direction vector
+        // Calculate distance to player
         float distance = (float) Math.sqrt(dx * dx + dy * dy);
         if (distance == 0) return; // player is at same position
         
+        // Check if player is within tracking range
+        if (distance > TRACKING_RANGE) {
+            // Player is out of range, return to idle animation
+            curAnimation = attackRight;
+            return;
+        }
+
         float vx = (dx / distance) * PROJECTILE_SPEED;
         float vy = (dy / distance) * PROJECTILE_SPEED;
         
         // Update animation to face the player
         updateAnimationTowardsPlayer(dx, dy);
-
-        PeaProjectile p = new PeaProjectile("pea", px, py, getZ(), 12, 12, vx, vy);
-        GameThread.data.addObjectWhenSafe(p);
     }
     
     private void updateAnimationTowardsPlayer(float dx, float dy) {
