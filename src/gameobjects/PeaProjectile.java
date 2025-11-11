@@ -15,7 +15,7 @@ public class PeaProjectile extends GameObject {
     private int damage = 20;
 
     public PeaProjectile(String name, int x, int y, int z, int width, int height, float velX, float velY) {
-        super(name, NinjaGameObjectType.PROJECTILE, x, y, z, width, height);
+        super(name, NinjaGameObjectType.PEA_PROJECTILE, x, y, z, width, height);
         this.velX = (int) velX;
         this.velY = (int) velY;
         initializeAnimation();
