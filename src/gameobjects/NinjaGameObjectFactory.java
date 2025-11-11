@@ -32,8 +32,8 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                 case NinjaGameObjectType.PEASHOOTER_MINI_BOSS:
                     gameObject = new PeaShooterBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
-                case NinjaGameObjectType.THROWN_WEAPON:
-                    gameObject = new ThrownWeapon(subtype, posX, posY, 2, scaleWidth, scaleHeight, thrownByPlayer, owner);
+               // case NinjaGameObjectType.THROWN_WEAPON:
+                    //gameObject = new ThrownWeapon(subtype, posX, posY, 2, scaleWidth, scaleHeight, thrownByPlayer, owner);
             }
         }
         return gameObject;
