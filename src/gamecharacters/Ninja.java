@@ -246,7 +246,7 @@ public class Ninja extends GameCharacter {
     }
 
     private GameObject spawnShuriken(){
-        return new NinjaShuriken("shuriken_static.png", getX(), getY(), 5, 50, 50, elfPlayer.getPosition(), 3500);
+        return new NinjaShuriken("shuriken_static.png", getX(), getY(), 5, 50, 50, elfPlayer, 3500);
     }
 
 
