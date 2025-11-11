@@ -42,8 +42,6 @@ public class Ninja extends GameCharacter {
     {
         super(name, NinjaGameObjectType.NINJA,
                 x, y, scaleWidth, scaleHeight);
-
-
     }
 
     @Override
@@ -53,7 +51,7 @@ public class Ninja extends GameCharacter {
         setTotalHealth(200);
         setCurHealth(200);
         //gravity = 10;
-        //jumpImpulseX = 4;
+        //jumpImpulse = 4;
         curAnimation = idle;
     }
 
@@ -267,4 +265,33 @@ public class Ninja extends GameCharacter {
             return false;
         }
     };
+
+    @Override
+    public boolean shouldIgnoreCollisionWith(GameObject other)
+    {
+        boolean shouldIgnore = false;
+
+        switch (other.getType())
+        {
+            // list all types to be ignored here
+            case NinjaGameObjectType.NINJA_SHURIKEN:
+                shouldIgnore =  true;
+                break;
+        }
+        return shouldIgnore;
+    }
+
+    /* Steve: Temporary, used for debugging*/
+    public boolean isNinja() { return true; }
+    public void setPosition(int x, int y)
+    {
+        if (this.getY() != y )
+            y = y;
+        super.setPosition(x,y);
+    }
+    public boolean latch(GameObject platformObject)
+    {
+        return super.latch(platformObject);
+    }
+    /******/
 }

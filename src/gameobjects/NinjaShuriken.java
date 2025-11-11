@@ -9,9 +9,7 @@ import gameframework.gameobjects.GameObjects;
 
 import java.awt.*;
 import java.util.Random;
-
 import static java.lang.Math.sqrt;
-
 
 public class NinjaShuriken extends InanimateObject {
     private final int TARGET_Y_BUFFER = 75;
@@ -37,6 +35,8 @@ public class NinjaShuriken extends InanimateObject {
 
     public NinjaShuriken(String name, int x, int y, int z, int scaleWidth, int scaleHeight, Point targetPosition, int TTL) {
         super(name, x, y, z, scaleWidth, scaleHeight);
+        setType(NinjaGameObjectType.NINJA_SHURIKEN);
+
         this.targetPositon = targetPosition;
         this.startPosition = new Point(x, y + SPAWN_Y_BUFFER); // Adds a buffer amount so that it can more accurately advance the target
         requiresUpdating = true;

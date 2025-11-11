@@ -228,7 +228,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     // =============================
     private void performAttack() {
         if (attackCooldown > 0) return;
-        System.out.println("attacked");
+        //System.out.println("attacked");
         double rng = Math.random();
         double healthPercent = (double) getCurHealth() / getTotalHealth();
         if (healthPercent > 0.6) {
@@ -243,7 +243,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
             case 1:
                 if (rng < 0.9) {
                     basicAttack();
-                    System.out.println("works");
+                    //System.out.println("works");
                 }
                     break;
             case 2:
@@ -257,13 +257,13 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 // add this to master
     private void basicAttack() {
         curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
-        System.out.println("Boss uses BASIC attack!");
+        //System.out.println("Boss uses BASIC attack!");
         attackCooldown = 40;
     }
 
     private void heavyAttack() {
         curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
-        System.out.println("Boss uses HEAVY attack!");
+        //System.out.println("Boss uses HEAVY attack!");
         attackCooldown = 80;
     }
 
