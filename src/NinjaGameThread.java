@@ -1,3 +1,4 @@
+import gamecharacters.FireSpirit;
 import hud.NinjaHUD;
 import gamecharacters.ElfPlayer;
 import gamecharacters.NinjaPlayer;
@@ -56,7 +57,6 @@ public class NinjaGameThread extends GameThread
         NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
                 130, 130);
         GameThread.addPlayableCharacter(ninjaPlayer, false);
-
 
 
         //creates the hud of the game
