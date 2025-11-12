@@ -148,7 +148,7 @@ public class ElfPlayer extends Player
                 break;
             case NinjaGameObjectType.THROWN_WEAPON:
                 break;
-            case NinjaGameObjectType.NINJA_PLAYER_KUNAI:
+            case NinjaGameObjectType.NINJA_SHURIKEN:
                 break;
             default:
                 handled = super.handleObjectCollision(go);

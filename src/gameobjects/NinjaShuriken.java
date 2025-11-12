@@ -37,7 +37,7 @@ public class NinjaShuriken extends InanimateObject {
 
     public NinjaShuriken(String name, int x, int y, int z, int scaleWidth, int scaleHeight, GameObject player, int TTL) {
         super(name, x, y, z, scaleWidth, scaleHeight);
-       // setType(NinjaGameObjectType.NINJA_SHURIKEN);
+        setType(NinjaGameObjectType.NINJA_SHURIKEN);
 
         this.currentPlayer = player;
         this.targetPositon = new Point(currentPlayer.getX(), currentPlayer.getY());
