@@ -3,9 +3,10 @@ package gameweapons;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.HitBox;
 import gameframework.gameobjects.GameObjects;
+import gameframework.weapons.RangedWeapon;
 import gameframework.weapons.Weapon;
 
-public class Shuriken extends Weapon {
+public class Shuriken extends RangedWeapon {
 
 
     public Shuriken(String name, GameCharacter weaponHolder) {
