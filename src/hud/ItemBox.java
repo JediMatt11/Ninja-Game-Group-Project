@@ -8,7 +8,7 @@ import java.awt.image.BufferedImage;
 
 public class ItemBox
 {
-    public BufferedImage emptyBox;
+    private BufferedImage emptyBox;
     private BufferedImage shuriken;
     private Animation cooldown;
 
@@ -19,5 +19,11 @@ public class ItemBox
 
         cooldown = new Animation(new Spritesheet("hud/Cooldown.png",4,
                 2,8),3,4);
+    }
+
+    public BufferedImage initializeCurrentItem()
+    {
+        BufferedImage currentItem;
+        return currentItem = emptyBox;
     }
 }

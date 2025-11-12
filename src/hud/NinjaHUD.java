@@ -67,7 +67,7 @@ public class NinjaHUD extends HUDPanel
             return;
         //display item box on screen
         ItemBox box = new ItemBox();
-        g.drawImage(box.emptyBox,convertToHUDCoords(0,'X'),
+        g.drawImage(box.initializeCurrentItem(),convertToHUDCoords(0,'X'),
                 convertToHUDCoords(0, 'Y'),scale,scale,null);
 
         //display hearts on screen
