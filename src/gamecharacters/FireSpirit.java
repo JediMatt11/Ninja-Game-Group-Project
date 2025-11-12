@@ -31,6 +31,7 @@ public class FireSpirit extends GameCharacter {
                       int scaleWidth, int scaleHeight) {
         super(name, NinjaGameObjectType.FIRE_SPIRIT,
                 x, y, scaleWidth, scaleHeight);
+        System.out.println("constructed");
     }
 
     @Override
@@ -73,9 +74,8 @@ public class FireSpirit extends GameCharacter {
             leftPatrol = new Point(spawnPoint.x - 100, spawnPoint.y);
             rightPatrol = new Point(spawnPoint.x + 100, spawnPoint.y);
             movingRight = true;
-            velX = speed;
-        }
 
+        }
 
         if (spawnPoint == null) {
             return;

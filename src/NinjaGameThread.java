@@ -59,10 +59,6 @@ public class NinjaGameThread extends GameThread
         GameThread.addPlayableCharacter(ninjaPlayer, false);
 
 
-
-
-
-
         //creates the hud of the game
         NinjaHUD HUD = new NinjaHUD(50,70,500,500,display,ninjaPlayer);
         GameDisplay.setHUD(HUD);
