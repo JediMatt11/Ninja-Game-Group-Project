@@ -81,7 +81,7 @@
 < 2383 508 3 top_stone 91 87 >
 < 2472 507 3 top_stone 91 88 >
 < 2558 508 3 top_stone 97 87 >
-< 2484 408 11 1side 94 112 >
+< 2484 370 11 1side 94 112 >
 < 2616 15 3 bottom_left_stone 96 72 >
 < 2709 27 3 roof_slant_left 94 86 >
 < 2763 71 3 roof_slant_left 91 79 >
@@ -90,7 +90,7 @@
 < 2654 516 3 bottom_right_stone 95 79 >
 < 2814 80 3 bottom_stone 84 68 >
 < 2741 338 3 top_stone 91 87 >
-< 2682 238 11 1side 94 112 >
+< 2682 200 11 1side 94 112 >
 < 2898 81 3 bottom_stone 315 68 >
 < 2377 1080 3 top_stone 268 165 >
 < 2626 849 3 right_wall 83 100 >
@@ -143,7 +143,7 @@
 < 1096 719 3 Pillar_02 75 85 >
 < 1097 642 3 Pillar_03 74 80 >
 < 1097 543 3 Pillar_01 74 99 >
-< 1090 853 11 1side 94 112 >
+< 1090 800 11 1side 94 112 >
 < 2041 820 3 sideledgeright 90 78 >
 < 2200 193 3 ledge 146 106 >
 < 2847 588 3 Pillar_01 74 99 >

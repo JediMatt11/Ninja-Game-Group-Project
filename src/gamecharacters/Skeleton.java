@@ -171,4 +171,15 @@ public class Skeleton extends GameCharacter {
             return false;
         }
     };
+
+    /* Steve: Temporary, used for debugging*/
+    public void setPosition(int x, int y)
+    {
+        super.setPosition(x,y);
+    }
+    public boolean latch(GameObject platformObject)
+    {
+        return super.latch(platformObject);
+    }
+    /******/
 }
