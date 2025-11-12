@@ -5,14 +5,13 @@ import gameframework.gameobjects.GameObjects;
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.gamecharacters.GameCharacter;
-import gamecharacters.Ninja;
 
 import java.awt.image.BufferedImage;
 import java.awt.Rectangle;
 
 public class PeaProjectile extends GameObject {
+    private static final int DAMAGE = 20;
     private int bouncesLeft = 4; // bounces 4 times then disappears
-    private int damage = 20;
 
     public PeaProjectile(String name, int x, int y, int z, int width, int height, float velX, float velY) {
         super(name, NinjaGameObjectType.PEA_PROJECTILE, x, y, z, width, height);
@@ -29,18 +28,17 @@ public class PeaProjectile extends GameObject {
 
     @Override
     public void update(GameObjects objects) {
-        setPosition(getX() + velX, getY() + velY);
+        setPosition((int)(getX() + velX), (int)(getY() + velY));
 
         boolean hasCollided = false;
 
         for (GameObject other : objects) {
             if (other == this) continue;
 
-            if (other instanceof Ninja) {
+            if (other instanceof GameCharacter player) {
                 if (getBounds().intersects(other.getBounds())) {
-                    GameCharacter player = (GameCharacter) other;
                     int currentHealth = player.getCurHealth();
-                    player.setCurHealth(currentHealth - damage);
+                    player.setCurHealth(currentHealth - DAMAGE);
                     GameThread.data.removeObjectWhenSafe(this);
                     return;
                 }
@@ -58,10 +56,10 @@ public class PeaProjectile extends GameObject {
 
                 if (overlapX < overlapY) {
                     velX = -velX; 
-                    setPosition(getX() + velX * 2, getY()); 
+                    setPosition((int)(getX() + velX * 2), getY());
                 } else {
                     velY = -velY; 
-                    setPosition(getX(), getY() + velY * 2); 
+                    setPosition(getX(), (int)(getY() + velY * 2));
                 }
                 
                 hasCollided = true;
