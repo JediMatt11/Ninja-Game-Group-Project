@@ -1,3 +1,4 @@
+import hud.NinjaHUD;
 import gamecharacters.ElfPlayer;
 import gamecharacters.NinjaPlayer;
 import gameframework.GameLevel;
@@ -33,24 +34,34 @@ public class NinjaGameThread extends GameThread
         NinjaGameObjectFactory ninjaGameObjectFactory =
                 new NinjaGameObjectFactory();
 
+        /* set up any required optimizations here*/
+
+        // Setup object area optimization, keep objects in different areas of the screen in separate lists
+        // to optimize all kinds of object interactions (like collisions, etc)
+        GameThread.AREA_GRID_COLS = 6;
+        GameThread.AREA_GRID_ROWS = 1;
+        /********/
+
         //create the game thread and start the engine
         NinjaGameThread ninjaGameThread = new NinjaGameThread(ninjaGameObjectFactory);
         ninjaGameThread.setGameTitle("My Ninja Game.");
         GameThread.changeKeyboardHandler(new NinjaKeyboardHandler());
-
-        //create all playable characters for the game
-        NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
-                130, 130);
-        GameThread.addPlayableCharacter(ninjaPlayer, false);
 
         //guest player in the game :-) (for the time being)
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 300, 300,
                 150, 150);
         GameThread.addPlayableCharacter(elfPlayer, true);
 
-        //set up HUD
-       /* BasicHUD basicHUD = new BasicHUD(display);
-        GameDisplay.setHUD(basicHUD);*/
+        //create all playable characters for the game
+        NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
+                130, 130);
+        GameThread.addPlayableCharacter(ninjaPlayer, false);
+
+
+
+        //creates the hud of the game
+        NinjaHUD HUD = new NinjaHUD(50,70,500,500,display,ninjaPlayer);
+        GameDisplay.setHUD(HUD);
 
         try
         {

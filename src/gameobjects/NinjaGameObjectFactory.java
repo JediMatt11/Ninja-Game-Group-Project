@@ -4,8 +4,6 @@ import gamecharacters.*;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjectFactory;
 
-import static gameobjects.NinjaGameObjectType.LEVEL_BOSS;
-
 public class NinjaGameObjectFactory extends GameObjectFactory
 {
     public GameObject createGameObject(String objectStr)
@@ -20,9 +18,9 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                     gameObject = new DarkElf(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
                 case NinjaGameObjectType.SAMURAI_MINI_BOSS:
-                    gameObject = new SamuraiBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
+                   // gameObject = new SamuraiBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
-                case NinjaGameObjectType.LEVEL_BOSS: //
+                case NinjaGameObjectType.LEVEL_BOSS:
                     gameObject = new LevelBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
                 case NinjaGameObjectType.NINJA:
@@ -33,6 +31,9 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                     break;
                 case NinjaGameObjectType.PEASHOOTER_MINI_BOSS:
                     gameObject = new PeaShooterBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
+                    break;
+                case NinjaGameObjectType.THROWN_WEAPON:
+                    gameObject = new ThrownWeapon(subtype, posX, posY, 2, scaleWidth, scaleHeight, thrownByPlayer, owner);
                     break;
             }
         }

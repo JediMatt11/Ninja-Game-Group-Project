@@ -11,7 +11,6 @@ import gameobjects.NinjaGameObjectType;
 import gameobjects.PeaProjectile;
 
 import java.awt.image.BufferedImage;
-import java.util.LinkedList;
 
 public class PeaShooterBoss extends GameCharacter {
     
