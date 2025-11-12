@@ -70,8 +70,8 @@ public class NinjaPlayerKunai extends ThrownWeapon {
 
     private void initVelocityVectors() {
         // Calculate the direction vector by getting the length to the target in X and length to the target in Y
-        double dx = targetPositon.x - startPosition.x;
-        double dy = targetPositon.y - startPosition.y;
+        double dx = targetPositon.x - (startPosition.x + 50);
+        double dy = targetPositon.y - (startPosition.y + 50);
 
         // Use the pythagorean theorem to determine the length of the hypotenuse (the distance between the start and the end point)
         double len = (sqrt(dx*dx + dy*dy));
