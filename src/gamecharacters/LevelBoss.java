@@ -273,7 +273,8 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
         switch (go.getType())
         {
-            case NinjaGameObjectType.PLAYER:
+            case NinjaGameObjectType.PLAYER :
+            case NinjaGameObjectType.ELF_PLAYER:
                 Knockback(go.getPosition().x < getPosition().x);//go.getDirection().compareTo(this.getDirection()) > 0);
                 // When boss collides with player, trigger an attack
                 handleCollision(go);

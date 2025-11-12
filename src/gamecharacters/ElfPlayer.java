@@ -16,6 +16,7 @@ public class ElfPlayer extends Player
                      int scaleWidth, int scaleHeight)
     {
         super(name, x, y, scaleWidth, scaleHeight);
+        setType(NinjaGameObjectType.ELF_PLAYER);
     }
 
     @Override
@@ -67,6 +68,19 @@ public class ElfPlayer extends Player
         else return walkRight;
     }
 
+
+    private int coins;
+
+    public int getCoins() {
+        return coins;
+    }
+
+    public void addCoins(int amount) {
+        coins += amount;
+    }
+
+
+
     @Override
     public Animation getMoveDownAnimation()
     {
@@ -98,6 +112,10 @@ public class ElfPlayer extends Player
         {
             case NinjaGameObjectType.DARK_ELF:
                 handleCollision(go);
+                break;
+            case NinjaGameObjectType.THROWN_WEAPON:
+                break;
+            case NinjaGameObjectType.NINJA_PLAYER_KUNAI:
                 break;
             default:
                 handled = super.handleObjectCollision(go);
