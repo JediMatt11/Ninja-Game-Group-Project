@@ -21,7 +21,7 @@ public class PeaProjectile extends GameObject {
     }
 
     private void initializeAnimation() {
-        BufferedImage peaImg = GameThread.resourceManager.loadImageResource("spritesheets/peashooter_attack/pea_projectile.png", "");
+        BufferedImage peaImg = GameThread.resourceManager.loadImageResource("levels/level1/peashooter_attack/pea_projectile.png", "");
         Animation projectileAnimation = new Animation(peaImg, "pea_projectile", scaleWidth, scaleHeight);
         curAnimation = projectileAnimation;
     }
