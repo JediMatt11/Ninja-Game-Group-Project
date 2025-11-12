@@ -81,7 +81,7 @@
 < 2383 508 3 top_stone 91 87 >
 < 2472 507 3 top_stone 91 88 >
 < 2558 508 3 top_stone 97 87 >
-< 2484 408 11 1side 94 112 >
+< 2484 370 11 1side 94 112 >
 < 2616 15 3 bottom_left_stone 96 72 >
 < 2709 27 3 roof_slant_left 94 86 >
 < 2763 71 3 roof_slant_left 91 79 >
@@ -90,7 +90,7 @@
 < 2654 516 3 bottom_right_stone 95 79 >
 < 2814 80 3 bottom_stone 84 68 >
 < 2741 338 3 top_stone 91 87 >
-< 2682 238 11 1side 94 112 >
+< 2682 200 11 1side 94 112 >
 < 2898 81 3 bottom_stone 315 68 >
 < 2377 1080 3 top_stone 268 165 >
 < 2626 849 3 right_wall 83 100 >
@@ -143,7 +143,7 @@
 < 1096 719 3 Pillar_02 75 85 >
 < 1097 642 3 Pillar_03 74 80 >
 < 1097 543 3 Pillar_01 74 99 >
-< 1090 853 11 1side 94 112 >
+< 1090 800 11 1side 94 112 >
 < 2041 820 3 sideledgeright 90 78 >
 < 2200 193 3 ledge 146 106 >
 < 2847 588 3 Pillar_01 74 99 >
@@ -492,11 +492,11 @@
 < 9690 1410 11 1side 94 112 >
 < 10640 1260 11 1side 94 112 >
 < 8879 1013 3 Web_04 90 98 >
-< 7560 1172 12 Fire_Enemy 80 92 >
-< 8187 907 12 Fire_Enemy 80 92 >
-< 8072 1447 12 Fire_Enemy 80 92 >
-< 7120 1510 12 Fire_Enemy 80 92 >
-< 6480 1667 12 Fire_Enemy 80 92 >
+< 7560 1172 3 Fire_Enemy 80 92 >
+< 8187 907 3 Fire_Enemy 80 92 >
+< 8072 1447 3 Fire_Enemy 80 92 >
+< 7120 1510 3 Fire_Enemy 80 92 >
+< 6480 1667 3 Fire_Enemy 80 92 >
 < 5890 290 3 gold-key 56 41 >
 < 7529 1432 3 ledge 107 58 >
 < 8171 1428 3 ledge 107 58 >
@@ -534,8 +534,8 @@
 < 11610 855 13 Skeleton_Enemy 80 91 >
 < 9461 860 13 Skeleton_Enemy 80 91 >
 < 9755 855 13 Skeleton_Enemy 80 91 >
-< 10165 748 12 Fire_Enemy 80 92 >
-< 12061 753 12 Fire_Enemy 80 92 >
+< 10165 748 3 Fire_Enemy 80 92 >
+< 12061 753 3 Fire_Enemy 80 92 >
 < 10320 844 11 1side 94 112 >
 < 9843 696 3 ledge 209 78 >
 < 11656 683 3 ledge 209 78 >
