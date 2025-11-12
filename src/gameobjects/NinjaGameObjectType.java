@@ -13,6 +13,6 @@ public class NinjaGameObjectType extends GameObjectType
     public static final int PEASHOOTER_MINI_BOSS = 16;
     public static final int LEVEL_BOSS = 20;
     public static final int THROWN_WEAPON = 21;
-    public static final int NINJA_SHURIKEN = 21;
+    public static final int NINJA_SHURIKEN = 22;
 
 }
