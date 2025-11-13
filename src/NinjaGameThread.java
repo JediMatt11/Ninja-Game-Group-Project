@@ -1,6 +1,5 @@
 import gameframework.weapons.Weapon;
 import gameframework.weapons.WeaponFactory;
-import gameweapons.Shuriken;
 import gameweapons.ShurikenFactory;
 import hud.NinjaHUD;
 import gamecharacters.ElfPlayer;
@@ -40,7 +39,7 @@ public class NinjaGameThread extends GameThread
         /* set up any required optimizations here*/
 
         // Lets make characters and objects that are offscreen only update every three update cycles
-        //GameThread.OFFSCREEN_OBJECTS_UPDATE_INTERVAL = 3;
+        GameThread.OFFSCREEN_OBJECTS_UPDATE_INTERVAL = 5;
 
         // Setup object area optimization, keep objects in different areas of the screen in separate lists
         // to optimize all kinds of object interactions (like collisions, etc)
