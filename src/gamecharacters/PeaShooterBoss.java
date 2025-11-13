@@ -1,18 +1,41 @@
 package gamecharacters;
 
+
 import gameframework.GameThread;
 import gameframework.animations.Animation;
+import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
+import gameobjects.PeaProjectile;
 
 import java.awt.image.BufferedImage;
 
 public class PeaShooterBoss extends GameCharacter {
+    
+    private long lastSwitchTime;
+    private static final long SWITCH_DELAY = 3000; 
+
+    // shooting
+    private long lastShootTime;
+    private static final long SHOOT_DELAY = 1000 ; 
+    private static final float PROJECTILE_SPEED = 6.0f ;
+    private static final float TRACKING_RANGE = 400.0f; // Max distance to track player
+
+    // position tracking
+    private int currentPosition = 0; 
+    private static final int NUM_POSITIONS = 5;
+
+    // diagonal animations
+    private Animation attackUpRight;
+    private Animation attackUpLeft;
+
     public PeaShooterBoss(String name, int x, int y, int z, int scaleWidth, int scaleHeight) {
         super(name, NinjaGameObjectType.PEASHOOTER_MINI_BOSS, x, y, scaleWidth, scaleHeight);
         System.out.println("PeaShooterBoss created at position: " + x + ", " + y);
+        lastSwitchTime = System.currentTimeMillis();
+        lastShootTime = System.currentTimeMillis();
     }
 
     @Override
@@ -25,9 +48,31 @@ public class PeaShooterBoss extends GameCharacter {
 
     @Override
     public void initializeAnimations() {
-        // loading idle sprite
+        Spritesheet spritesheet;
+
+        // idle
         BufferedImage idleImg = GameThread.resourceManager.loadImageResource("levels/level1/MiniBoss_2.png", "");
         idle = new Animation(idleImg, "peashooter_idle", scaleWidth, scaleHeight);
+
+        // right
+        spritesheet = new Spritesheet("peashooter_attack/peashooter_right.png", 1, 1, 1);
+        attackRight = new Animation(spritesheet, scaleWidth, scaleHeight);
+
+        // upright (diagonal)
+        spritesheet = new Spritesheet("peashooter_attack/peashooter_upright.png", 1, 1, 1);
+        attackUpRight = new Animation(spritesheet, scaleWidth, scaleHeight);
+
+        // up
+        spritesheet = new Spritesheet("peashooter_attack/peashooter_up.png", 1, 1, 1);
+        attackUp = new Animation(spritesheet, scaleWidth, scaleHeight);
+
+        // upleft (diagonal)
+        spritesheet = new Spritesheet("peashooter_attack/peashooter_upleft.png", 1, 1, 1);
+        attackUpLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
+
+        // left
+        spritesheet = new Spritesheet("peashooter_attack/peashooter_left.png", 1, 1, 1);
+        attackLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
 
         curAnimation = idle;
     }
@@ -35,14 +80,103 @@ public class PeaShooterBoss extends GameCharacter {
     public void update(GameObjects objects) {
         super.update(objects);
 
-        // boss is stationary - no movement
-        // velocity stays at zero
         velX = 0;
         velY = 0;
 
-        // keep idle animation active
-        curAnimation = idle;
+        long currentTime = System.currentTimeMillis();
+        shoot();
 
         // projectile shooting
+//        if (currentTime - lastShootTime >= SHOOT_DELAY) {
+//            shoot();
+//            lastShootTime = currentTime;
+//        }
+    }
+
+    private void shoot() {
+        // Get the active player
+        gameframework.gamecharacters.Player player = gameframework.gamecharacters.Player.getActivePlayer();
+        if (player == null) return; 
+        
+        
+        int px = getX() + (scaleWidth / 2) - 6; 
+        int py = getY() + (scaleHeight / 2) - 6; 
+        
+        int playerCenterX = player.getX() + (player.getBounds().width / 2);
+        int playerCenterY = player.getY() + (player.getBounds().height / 2);
+        
+        float dx = (float)(playerCenterX - (getX() + scaleWidth / 2));
+        float dy = (float)(playerCenterY - (getY() + scaleHeight / 2));
+        
+        // Calculate distance to player
+        float distance = (float) Math.sqrt(dx * dx + dy * dy);
+        if (distance == 0) return; // player is at same position
+        
+        // Check if player is within tracking range
+        if (distance > TRACKING_RANGE) {
+            // Player is out of range, return to idle animation
+            curAnimation = attackRight;
+            return;
+        }
+
+        float vx = (dx / distance) * PROJECTILE_SPEED;
+        float vy = (dy / distance) * PROJECTILE_SPEED;
+        
+        // Update animation to face the player
+        updateAnimationTowardsPlayer(dx, dy);
+    }
+    
+    private void updateAnimationTowardsPlayer(float dx, float dy) {
+        double angle = Math.atan2(dy, dx);
+        double degrees = Math.toDegrees(angle);
+        
+        if (degrees < 0) degrees += 360;
+        
+        // Choose animation based on angle (8 directions, but we only have 5)
+        if (degrees >= 337.5 || degrees < 22.5) {
+            curAnimation = attackRight; 
+        } else if (degrees >= 22.5 && degrees < 67.5) {
+            curAnimation = attackUpRight; 
+        } else if (degrees >= 67.5 && degrees < 112.5) {
+            curAnimation = attackUp;
+        } else if (degrees >= 112.5 && degrees < 157.5) {
+            curAnimation = attackUpLeft; 
+        } else if (degrees >= 157.5 && degrees < 202.5) {
+            curAnimation = attackLeft; 
+        } else if (degrees >= 202.5 && degrees < 247.5) {
+            curAnimation = attackUpLeft; 
+        } else if (degrees >= 247.5 && degrees < 292.5) {
+            curAnimation = attackUp; 
+        } else {
+            curAnimation = attackUpRight; 
+        }
+    }
+
+    private void switchPositions() {
+        // cycle through positions
+        currentPosition++;
+        if (currentPosition >= NUM_POSITIONS) {
+            currentPosition = 0;
+        }
+
+        // update animation based on the current position
+        switch (currentPosition) {
+            case 0: // Right
+                curAnimation = attackRight;
+                break;
+            case 1: // UpRight
+                curAnimation = attackUpRight;
+                
+                break;
+            case 2: // Up
+                curAnimation = attackUp;
+                break;
+            case 3: // UpLeft
+                curAnimation = attackUpLeft;
+                break;
+            case 4: // Left
+                curAnimation = attackLeft;
+                break;
+        }
     }
 }
