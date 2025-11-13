@@ -99,8 +99,8 @@ public class PeaShooterBoss extends GameCharacter {
         if (player == null) return; 
         
         
-        int px = getX() + (scaleWidth / 2) - 6; 
-        int py = getY() + (scaleHeight / 2) - 6; 
+        int px = getX() + (scaleWidth / 2) - 6;
+        int py = getY() + (scaleHeight / 2) - 6;
         
         int playerCenterX = player.getX() + (player.getBounds().width / 2);
         int playerCenterY = player.getY() + (player.getBounds().height / 2);

@@ -66,7 +66,7 @@ public class NinjaPlayerKunai extends ThrownWeapon {
     {
         super.update(objects);
 
-        setPosition((int)(getX() + vx), (int)(getY() + vy));
+        setPosition(getX() + (int)vx, getY() + (int)vy);
     }
 
     private void initVelocityVectors() {

@@ -28,7 +28,7 @@ public class PeaProjectile extends GameObject {
 
     @Override
     public void update(GameObjects objects) {
-        setPosition((int)(getX() + velX), (int)(getY() + velY));
+        setPosition(getX() + (int)velX, getY() + (int)velY);
 
         boolean hasCollided = false;
 
