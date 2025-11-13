@@ -68,6 +68,19 @@ public class ElfPlayer extends Player
         else return walkRight;
     }
 
+
+    private int coins;
+
+    public int getCoins() {
+        return coins;
+    }
+
+    public void addCoins(int amount) {
+        coins += amount;
+    }
+
+
+
     @Override
     public Animation getMoveDownAnimation()
     {
@@ -81,6 +94,25 @@ public class ElfPlayer extends Player
             return runLeft;
         else return runRight;
     }
+
+
+    // this would be called when it gets hit by a player
+    public void takeDamage(int damage)
+    {
+        setCurHealth(getCurHealth() - damage);
+
+        // Optional: play a hurt animation
+        System.out.println(getName() + " took " + damage + " damage! Health now: " + getCurHealth());
+
+        if (getCurHealth() <= 0) {
+            //isDead = true;
+            velX = 0;                    // stop movement immediately
+            //curAnimation = idleDying;    // show death animation
+            System.out.println(getName() + " has died!");
+
+        }
+    }
+
 
     @Override
     public Animation getRunDownAnimation()
@@ -97,6 +129,20 @@ public class ElfPlayer extends Player
 
         switch (go.getType())
         {
+
+            // Example: check if the player hit a coin
+            case NinjaGameObjectType.COIN:
+            {
+                addCoins(1); // or whatever amount the coin is worth
+            }
+                //go.setActive(false); // remove coin from game or mark as collected
+                System.out.println("Player picked up a coin! Total: " + getCoins());
+            break;
+
+            case NinjaGameObjectType.LEVEL_BOSS:
+                takeDamage(25);
+                break;
+
             case NinjaGameObjectType.DARK_ELF:
                 handleCollision(go);
                 break;

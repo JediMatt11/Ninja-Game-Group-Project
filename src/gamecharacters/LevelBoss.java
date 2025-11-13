@@ -9,10 +9,9 @@ import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.Direction;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
-import gameframework.inputhandlers.MouseHandler;
-import gameobjects.BossLance;
 import gameobjects.NinjaGameObjectType;
 
+import gameobjects.NinjaPlayerKunai;
 
 import java.awt.image.BufferedImage;
 
@@ -24,9 +23,6 @@ import java.awt.image.BufferedImage;
 
 public class LevelBoss extends GameCharacter
 {
-
-    private Player elfPlayer;
-
     private int attackCooldown = 0; // frames until next attack allowed
     private int attackPhase = 1;// 1 = normal, 2 = enraged, etc.
 
@@ -48,6 +44,7 @@ public class LevelBoss extends GameCharacter
         super(name, NinjaGameObjectType.LEVEL_BOSS,
                 x, y, scaleWidth, scaleHeight);
         System.out.println("LevelBoss spawned at " + x + ", " + y);
+        setKnockbackImpulse(6);
 
     }
 
@@ -145,6 +142,8 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 */
     }
 
+
+
     public void update(GameObjects objects) {
 
         if (isDead)
@@ -183,11 +182,6 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
 
 
-    private GameObject spawnLance(){
-        //Change to Lance
-        return new BossLance("shuriken_static.png", getX(), getY(), 5, 50, 50, elfPlayer.getPosition(), 3500);
-    }
-
 // this would be called when it gets hit by a player
     public void takeDamage(int damage)
     {
@@ -204,6 +198,8 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
         }
     }
+
+
 
     // =============================
     // Attack logic by phase
@@ -279,17 +275,21 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
         switch (go.getType())
         {
-            case NinjaGameObjectType.PLAYER:
+            case NinjaGameObjectType.PLAYER :
+            case NinjaGameObjectType.ELF_PLAYER:
+                knockback(go.getPosition().x < getPosition().x);//go.getDirection().compareTo(this.getDirection()) > 0);
                 // When boss collides with player, trigger an attack
                 handleCollision(go);
-                takeDamage(25);// Resolve overlap (prevents clipping)
+                takeDamage(5);// Resolve overlap (prevents clipping)
                 performAttack();      // Decide what kind of attack to do
                 break;
+// have it takeDamage with the star
 
-            case NinjaGameObjectType.INANIMATE:
+            case NinjaGameObjectType.NINJA_PLAYER_KUNAI:
                 // If the boss is hit by a player attack, take damage
                 handleCollision(go);
-                takeDamage(25);       // You can adjust the damage value or read it from the attack
+                System.out.println("Boss hit by kunai!");
+                takeDamage(10);       // You can adjust the damage value or read it from the attack
                 performAttack();      // Recalculate attack phase after taking damage
                 break;
 

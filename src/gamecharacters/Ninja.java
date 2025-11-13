@@ -56,7 +56,7 @@ public class Ninja extends GameCharacter {
         curAnimation = idle;
     }
 
-    @Override
+    //@Override
     public void initializeAnimations() {
         Spritesheet spritesheetLeft = new Spritesheet("ninja_enemy_walk_left.png",
                 2, 1, 2, false);
@@ -214,8 +214,8 @@ public class Ninja extends GameCharacter {
                     assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
                     curAnimation = attackRight;
                     if (currentTime - lastAttackTime >= attackDelay) {
-                        GameObject newShuriken = spawnShuriken();
-                        GameThread.data.addObjectWhenSafe(newShuriken);
+                        //GameObject newShuriken = spawnShuriken();
+                       // GameThread.data.addObjectWhenSafe(newShuriken);
                         lastAttackTime = currentTime;
                     }
                 }
@@ -234,8 +234,8 @@ public class Ninja extends GameCharacter {
                     assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
                     curAnimation = attackLeft;
                     if (currentTime - lastAttackTime >= attackDelay) {
-                        GameObject newShuriken = spawnShuriken();
-                        GameThread.data.addObjectWhenSafe(newShuriken);
+                       // GameObject newShuriken = spawnShuriken();
+                       // GameThread.data.addObjectWhenSafe(newShuriken);
                         lastAttackTime = currentTime;
                     }
                 }

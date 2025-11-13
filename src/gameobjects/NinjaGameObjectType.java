@@ -15,6 +15,6 @@ public class NinjaGameObjectType extends GameObjectType
     public static final int THROWN_WEAPON = 21;
     public static final int NINJA_SHURIKEN = 22;
     public static final int NINJA_PLAYER = 23;
-    public static final int NINJA_KUNAI = 24;
-
+    public static final int NINJA_PLAYER_KUNAI = 24;
+    public static final int COIN = 25 ;
 }
