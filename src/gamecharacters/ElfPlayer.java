@@ -138,6 +138,12 @@ public class ElfPlayer extends Player
         {
 
             // Example: check if the player hit a coin
+            case NinjaGameObjectType.COIN:
+                addCoins(1);               // Add coin to player inventory
+                GameThread.data.getObjects().remove(go);  // Remove coin from the game
+                System.out.println("YOU Picked up a coin! Total coins: " + getCoins());
+                return true;
+
 
             case NinjaGameObjectType.LEVEL_BOSS:
                 takeDamage(25);

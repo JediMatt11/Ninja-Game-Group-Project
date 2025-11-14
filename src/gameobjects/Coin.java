@@ -2,40 +2,40 @@ package gameobjects;
 import gamecharacters.ElfPlayer;
 import gameframework.GameThread;
 import gameframework.gameobjects.GameObject;
-public class Coin extends GameObject {
+import gameframework.gameobjects.InanimateObject;
 
-    public Coin(int x, int y, int z, int width, int height) {
-        super("Coin", NinjaGameObjectType.COIN, x, y, z, width, height);
-        requiresUpdating = false;   // coin doesn’t move
-    }
+import java.awt.image.BufferedImage;
 
-    @Override
-    public boolean isUnmovable() {
-        return true; // coin never moves, so we skip platforming + physics
-    }
+public class Coin extends InanimateObject
+{
+    private static final String COIN_IMAGE_NAME = "gold-coin";
 
-    @Override
-    public boolean handleObjectCollision(GameObject go)
+    public Coin(int x, int y, int z, int scaleWidth, int scaleHeight)
     {
-        int t = go.getType();
+        super(COIN_IMAGE_NAME, x, y, z, scaleWidth, scaleHeight);
+        setType(NinjaGameObjectType.COIN);
+    }
 
-        // Only react if PLAYER or ELF_PLAYER touches it
-        if (t == NinjaGameObjectType.PLAYER || t == NinjaGameObjectType.ELF_PLAYER)
-        {
-            // Add coin to the player
-            if (go instanceof ElfPlayer) {
-                ((ElfPlayer) go).addCoins(1);
-            }
-
-            // Remove the coin from the game
-            // Remove the coin from the game
-            GameThread.data.removeObjectWhenSafe(this);
-
-            System.out.println("Coin collected!");
-
-            return true; // collision handled
+    @Override
+    protected void initializeBaseAnimation(BufferedImage image)
+    {
+        if (image == null) {
+            image = GameThread.resourceManager.loadImageResource("gold-coin.png", GameThread.getCurrentLevel().getName());
         }
+        super.initializeBaseAnimation(image);
+    }
 
-        return false; // let engine ignore other collisions
+
+
+    @Override
+    public boolean isUnmovable()
+    {
+        return true;  // coin doesn’t move
+    }
+
+    @Override
+    public boolean handleObjectCollision(GameObject object)
+    {
+        return true;  // coin does nothing on collision (player handles pickup)
     }
 }
