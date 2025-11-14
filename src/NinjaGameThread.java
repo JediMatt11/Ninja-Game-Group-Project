@@ -63,7 +63,6 @@ public class NinjaGameThread extends GameThread
         //creates the hud of the game
         NinjaHUD HUD = new NinjaHUD(50,70,500,500,display,ninjaPlayer);
         GameDisplay.setHUD(HUD);
-        elfPlayer.addCoins(1);
 
         try
         {

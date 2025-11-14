@@ -1,5 +1,6 @@
 package inputhandlers;
 
+import gameframework.gamecharacters.Player;
 import gameframework.inputhandlers.KeyboardHandler;
 import java.awt.event.KeyEvent;
 
@@ -77,6 +78,20 @@ public class NinjaKeyboardHandler extends KeyboardHandler
                 super.keyReleased(ke);
         }
     }
+
+//    protected void keyReleasedActionHandler(int action)
+//    {
+//        Player player = Player.getActivePlayer();
+//        switch (action)
+//        {
+//            case HANDLER_MOVE_DOWN:
+//                if (!keysHeld.contains(HANDLER_MOVE_UP)) { //Make sure player isn't trying to move in the opposite direction
+//                    player.stopY();
+//                    player.setGravity(0.3);
+//                }
+//                break;
+//        }
+//    }
 
     public static int getDirection(){
         // 0 = no direction, 1 = left, 2 = right
