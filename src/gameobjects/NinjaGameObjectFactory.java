@@ -1,6 +1,7 @@
 package gameobjects;
 
 import gamecharacters.*;
+import gameframework.gameobjects.Collectible;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjectFactory;
 
@@ -37,6 +38,12 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                     break;
                 case NinjaGameObjectType.THROWN_WEAPON:
                     gameObject = new ThrownWeapon(subtype, posX, posY, 2, scaleWidth, scaleHeight, thrownByPlayer, owner);
+                    break;
+                case NinjaGameObjectType.KEY:
+                    gameObject = new Key(subtype, posX, posY, 2, scaleWidth, scaleHeight);
+                    break;
+                case NinjaGameObjectType.COIN:
+                    gameObject = new Coin(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
             }
         }
