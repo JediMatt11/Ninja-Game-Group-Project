@@ -36,7 +36,7 @@ public class NinjaGameThread extends GameThread
         /* set up any required optimizations here*/
 
         // Lets make characters and objects that are offscreen only update every three update cycles
-        //GameThread.OFFSCREEN_OBJECTS_UPDATE_INTERVAL = 3;
+        GameThread.OFFSCREEN_OBJECTS_UPDATE_INTERVAL = 3;
 
         // Setup object area optimization, keep objects in different areas of the screen in separate lists
         // to optimize all kinds of object interactions (like collisions, etc)
@@ -52,12 +52,12 @@ public class NinjaGameThread extends GameThread
         //guest player in the game :-) (for the time being)
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 300, 300,
                 150, 150);
-      GameThread.addPlayableCharacter(elfPlayer, true);
+        GameThread.addPlayableCharacter(elfPlayer, true);
 
         //create all playable characters for the game
         NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
                 130, 130);
-        //GameThread.addPlayableCharacter(ninjaPlayer, true);
+        GameThread.addPlayableCharacter(ninjaPlayer, false);
 
 
         //creates the hud of the game
