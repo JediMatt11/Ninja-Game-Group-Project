@@ -3,6 +3,7 @@ package gameobjects;
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
+import gameframework.collision.CollisionHandler;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.InanimateObject;
 import gameframework.gameobjects.GameObjects;
@@ -79,10 +80,10 @@ public class NinjaShuriken extends InanimateObject {
         curAnimation = spin1;
     };
 
-    @Override
-    public boolean handleObjectCollision(GameObject object) {
-        return false;
-    }
+//    @Override
+//    public boolean handleObjectCollision(GameObject object) {
+//        return false;
+//    }
 
     @Override
     public boolean isUnmovable() {
@@ -170,6 +171,15 @@ public class NinjaShuriken extends InanimateObject {
         }
     }
 
+    @Override
+    public boolean handleCollision(GameObject collidingObject) {
+        if (collidingObject == currentPlayer) {
+            GameThread.data.removeObjectWhenSafe(this);
+            return true;
+        }
+        else
+            return true;
+    }
 
     private void initVelocityVectors() {
         // Calculate the direction vector by getting the length to the target in X and length to the target in Y
