@@ -200,7 +200,6 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     }
 
 
-
     // =============================
     // Attack logic by phase
     // =============================
