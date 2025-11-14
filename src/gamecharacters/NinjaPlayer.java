@@ -90,7 +90,6 @@ public class NinjaPlayer extends Player
     @Override
     public Animation getMoveDownAnimation()
     {
-        setGravity(0.6);
         return walkDown;
     }
 
