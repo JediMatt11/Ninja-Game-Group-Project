@@ -1,6 +1,5 @@
 package gamecharacters;
 
-import gameframework.GameData;
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
@@ -8,6 +7,7 @@ import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameframework.inputhandlers.MouseHandler;
+import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaPlayerKunai;
 import inputhandlers.NinjaKeyboardHandler;
 
@@ -18,11 +18,12 @@ public class NinjaPlayer extends Player
     private Player ninjaPlayer;
     private long currentTime;
     private long lastAttackTime = 0;
-    private long attackDelay = 100;
+    private long attackDelay = 500;
     public NinjaPlayer(String name, int x, int y,
                      int scaleWidth, int scaleHeight)
     {
         super(name, x, y, scaleWidth, scaleHeight);
+        setType(NinjaGameObjectType.NINJA_PLAYER);
     }
 
     @Override
