@@ -92,7 +92,7 @@ public class Ninja extends GameCharacter {
         // Code to grab the elf player instance from the object list
         for (GameObject obj : objects) {
                 currentPlayer = Player.getActivePlayer();
-                System.out.println("found the player!"); // Test debug statement
+//                System.out.println("found the player!"); // Test debug statement
                 break;
             }
 
