@@ -18,7 +18,7 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                     gameObject = new DarkElf(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
                 case NinjaGameObjectType.SAMURAI_MINI_BOSS:
-                   // gameObject = new SamuraiBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
+                    gameObject = new SamuraiBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
                 case NinjaGameObjectType.LEVEL_BOSS:
                     gameObject = new LevelBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
@@ -31,12 +31,11 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                     break;
                 case NinjaGameObjectType.PEASHOOTER_MINI_BOSS:
                     gameObject = new PeaShooterBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
+                case NinjaGameObjectType.FIRE_SPIRIT:
+                    gameObject = new FireSpirit(subtype,posX,posY,2,scaleWidth,scaleHeight);
                     break;
-               // case NinjaGameObjectType.THROWN_WEAPON:
-                    //gameObject = new ThrownWeapon(subtype, posX, posY, 2, scaleWidth, scaleHeight, thrownByPlayer, owner);
             }
         }
         return gameObject;
-
     }
 }
