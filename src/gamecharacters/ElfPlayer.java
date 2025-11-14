@@ -138,13 +138,6 @@ public class ElfPlayer extends Player
         {
 
             // Example: check if the player hit a coin
-            case NinjaGameObjectType.COIN:
-            {
-                addCoins(1); // or whatever amount the coin is worth
-            }
-                //go.setActive(false); // remove coin from game or mark as collected
-                System.out.println("Player picked up a coin! Total: " + getCoins());
-            break;
 
             case NinjaGameObjectType.LEVEL_BOSS:
                 takeDamage(25);

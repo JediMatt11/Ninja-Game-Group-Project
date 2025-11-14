@@ -34,6 +34,7 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                 case NinjaGameObjectType.FIRE_SPIRIT:
                     gameObject = new FireSpirit(subtype,posX,posY,2,scaleWidth,scaleHeight);
                     break;
+
             }
         }
         return gameObject;
