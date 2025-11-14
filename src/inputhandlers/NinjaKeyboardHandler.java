@@ -79,19 +79,30 @@ public class NinjaKeyboardHandler extends KeyboardHandler
         }
     }
 
-//    protected void keyReleasedActionHandler(int action)
-//    {
-//        Player player = Player.getActivePlayer();
-//        switch (action)
-//        {
-//            case HANDLER_MOVE_DOWN:
-//                if (!keysHeld.contains(HANDLER_MOVE_UP)) { //Make sure player isn't trying to move in the opposite direction
-//                    player.stopY();
-//                    player.setGravity(0.3);
-//                }
-//                break;
-//        }
-//    }
+    protected void keyReleasedActionHandler(int action)
+    {
+        Player player = Player.getActivePlayer();
+        switch (action)
+        {
+            case HANDLER_MOVE_RIGHT:
+                if (!keysHeld.contains(HANDLER_MOVE_LEFT)) //Make sure player isn't trying to move in the opposite direction
+                    player.stopX();
+                break;
+            case HANDLER_MOVE_LEFT:
+                if (!keysHeld.contains(HANDLER_MOVE_RIGHT)) //Make sure player isn't trying to move in the opposite direction
+                    player.stopX();
+                break;
+            case HANDLER_MOVE_UP:
+                if (!keysHeld.contains(HANDLER_MOVE_DOWN)) //Make sure player isn't trying to move in the opposite direction
+                    player.stopY();
+                break;
+            case HANDLER_MOVE_DOWN:
+                if (!keysHeld.contains(HANDLER_MOVE_UP)) //Make sure player isn't trying to move in the opposite direction
+                    player.stopY();
+                player.setGravity(0.3);
+                break;
+        }
+    }
 
     public static int getDirection(){
         // 0 = no direction, 1 = left, 2 = right
