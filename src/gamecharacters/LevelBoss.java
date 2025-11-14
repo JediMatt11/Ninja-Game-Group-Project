@@ -268,6 +268,10 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         attackCooldown = 100;
     }
 
+    private void lanceAttack() {
+
+    }
+
     @Override
     public boolean handleObjectCollision(GameObject go)
     {
