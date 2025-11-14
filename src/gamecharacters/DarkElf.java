@@ -26,6 +26,7 @@ public class DarkElf extends GameCharacter
         setTotalHealth(200);
         setCurHealth(200);
         curAnimation = walkLeft;
+        gravity = 0;
     }
 
     @Override
@@ -34,6 +35,7 @@ public class DarkElf extends GameCharacter
         Spritesheet spritesheet = new Spritesheet("elf2_walk_left.png",
                 3, 2,5, false);
         walkLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
+        idle = walkLeft;
     }
 
     public void update(GameObjects objects)
@@ -53,8 +55,14 @@ public class DarkElf extends GameCharacter
     }
 
     @Override
-    public boolean handleObjectCollision(GameObject object)
+    /*public boolean handleObjectCollision(GameObject object)
     {
         return false;
+    }*/
+
+    //This method is used for an object to attach to another and use it as a platform
+    public boolean latch(GameObject platformObject)
+    {
+        return  super.latch(platformObject);
     }
 }

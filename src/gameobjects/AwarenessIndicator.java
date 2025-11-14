@@ -8,6 +8,7 @@ import gameframework.gameobjects.InanimateObject;
 
 // Small indicator of an object or characters state... can show a "?" or a "!" depending on its settings
 public class AwarenessIndicator extends InanimateObject {
+    private final int HIDE_BUFFER = 75;
     private GameObject objectToWatch;
     private int bufferX;
     private int bufferY;
@@ -22,6 +23,7 @@ public class AwarenessIndicator extends InanimateObject {
         bufferX = offsetX;
         bufferY = offsetY;
         initializeAnimations();
+        //System.out.println("The awareness indicator was created for " + object);
     }
 
     // Sets the object for this tool to watch (appear above)
@@ -30,7 +32,7 @@ public class AwarenessIndicator extends InanimateObject {
 //    }
 
     public void initializeAnimations(){
-        Spritesheet emptySpritesheet = new Spritesheet("empty.png",
+        Spritesheet emptySpritesheet = new Spritesheet("almost_empty_2.png",
                 1, 1, 1, false);
         empty = new Animation(emptySpritesheet, scaleWidth, scaleHeight);
         empty.setSpeed(0);
@@ -53,8 +55,8 @@ public class AwarenessIndicator extends InanimateObject {
     @Override
     public boolean isUnmovable() {return false;}
 
-    @Override
-    public boolean isInanimate() {return false;}
+//    @Override
+//    public boolean isInanimate() {return false;}
 
     // Sets the indicator to "?"
     public void setSuspicious(){
@@ -77,6 +79,9 @@ public class AwarenessIndicator extends InanimateObject {
         // If object we are supposed to watch actually exists... set the position to the object's
         // positon, plus any buffers
         if (!(objectToWatch == null))
-            setPosition((objectToWatch.getX() + bufferX), (objectToWatch.getY() + bufferY));
+            if (curAnimation == empty) // If we are on the empty animation, set the alert to be inside the object (hidden)
+                setPosition((objectToWatch.getX() + bufferX), (objectToWatch.getY() + bufferY) + HIDE_BUFFER);
+            else // Otherwise display it above the character
+                setPosition((objectToWatch.getX() + bufferX), (objectToWatch.getY() + bufferY));
     }
 }

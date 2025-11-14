@@ -1,34 +1,40 @@
 package gamecharacters;
 
+import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 
+import gameobjects.AwarenessIndicator;
 import gameobjects.NinjaGameObjectType;
+import gameobjects.SkeletonBone;
 
 public class Skeleton extends GameCharacter {
 
-    private float x;
-    private float patrolMin, patrolMax;
-    private int idleTimer = 0;
-    private int idleDuration = 60;
-    private boolean movingRight;
-    private int behavior;
 
-    private Enum enemyBehavior(int behavior){
 
-        final int patrol = 1;
-        behavior += behavior;
-        return null;
-    }
+    private ElfPlayer elfPlayer;
+    private long lastAttackTime = 0;
+    private long assualtTime = 2500;
+    private boolean assualtExhausted = false;
+    private long currentTime;
+    private long attackDelay = 1200;
+    private int i = 0;
+
+    private int distanceToPlayer;
+    private int MAX_CHARACTER_VISION = 1000;
+
     public Skeleton(String name, int x, int y, int z, int scaleWidth, int scaleHeight) {
         super(name, NinjaGameObjectType.SKELETON, x, y, scaleWidth, scaleHeight);
+
+        // awarenessIndicator = new AwarenessIndicator(name, x, y, z, scaleWidth, scaleHeight, objects, x, y);
     }
 
     @Override
     public void initializeStatus() {
+
         speed = 3;
         setCurHealth(150);
         setTotalHealth(150);
@@ -46,50 +52,134 @@ public class Skeleton extends GameCharacter {
         walkRight = new Animation(spritesheet2, scaleWidth, scaleHeight);
         Spritesheet spritesheet3 = new Spritesheet("skeleton_dab.png", 2, 1, 2, false);
         jump = new Animation(spritesheet3, scaleWidth, scaleHeight);
+        idle.setSpeed(2);
     }
 
     @Override
-    public void update(GameObjects objects){
+    public void update(GameObjects objects) {
+
         super.update(objects);
-        move(objects);
-    }
+        currentTime = System.currentTimeMillis();
 
-    public void move(GameObjects objects){
-        patrolMovement();
-    }
+        if(elfPlayer == null){
 
-    private void patrolMovement(){
+            for(GameObject objs : objects){
 
-        if (x <= patrolMin){
+                if(objs instanceof ElfPlayer){
 
-            movingRight = true;
-            idleTimer = 0;
-            return;
-        }
-        else if (x >= patrolMax){
+                    elfPlayer = (ElfPlayer) objs;
+                    break;
+                }
+            }
 
-            movingRight = false;
-            moveRight(false);
-            curAnimation = idle;
-            idleTimer = 0;
+            if(elfPlayer == null);
             return;
         }
 
-        if(movingRight){
 
-            x += speed;
-            moveRight(true);
+        if (i < 60) {
+
+            velX = 3;
             curAnimation = walkRight;
-        }
 
-        else{
+            if(collidesWith(objects.get(13)))
+                i = 61;
 
-            x -= speed;
-            moveLeft(true);
+        } else if (i < 120) {
+
+            velX = -3;
             curAnimation = walkLeft;
+
+            if(collidesWith(objects.get(13)))
+                i = 0;
         }
+        if(isPlayerNearby()) {
+                // Stop the ninja from patrolling, set speed higher so it can catch the player
+                stop();
+                setSpeed(2);
+
+                // Check the players directional x position by determining the horizontal difference
+                int dx = elfPlayer.getX() - getX();
+
+                // Check if the attack timer is properly set (it equals 0)
+                if (lastAttackTime == 0) {
+                    lastAttackTime = currentTime;
+                }
+
+                // If that difference is positive, then the player must be on the right side
+                if (dx > 0) {
+                    // if we are in the starting assualt period (moving right) && the ninjas assualt period is not exhausted, then rush towards the player
+                    if ((currentTime - lastAttackTime <= assualtTime) && (!assualtExhausted)) {
+                        moveRight(true);
+                        curAnimation = walkRight;
+                        //curAnimation = attackRight;
+                    }
+                    // if we are not in the assualt period then it's time to attack the player
+                    else {
+                        stop();
+                        assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
+                        curAnimation = jump;
+                        if (currentTime - lastAttackTime >= attackDelay) {
+                            GameObject newBone = spawnBone();
+                            GameThread.data.addObjectWhenSafe(newBone);
+                            lastAttackTime = currentTime;
+                        }
+                    }
+                }
+                // If it's not on the right side (positive) then it must be on the left (negative)
+                else {
+                    // if we are in the starting assualt period (moving left) && the ninjas assualt period is not exhausted, then rush towards the player
+                    if ((currentTime - lastAttackTime <= assualtTime) && (!assualtExhausted)) {
+                        moveLeft(true);
+                        curAnimation = walkLeft;
+                        //curAnimation = attackLeft;
+                    }
+                    // if we are not in the assualt period then it's time to attack the player
+                    else {
+                        stop();
+                        assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
+                        curAnimation = jump;
+                        if (currentTime - lastAttackTime >= attackDelay) {
+                            GameObject newBone = spawnBone();
+                            GameThread.data.addObjectWhenSafe(newBone);
+                            lastAttackTime = currentTime;
+                        }
+                    }
+                }
+
+
+        }
+
+        i++;
+        if (i == 120)
+            i = 0;
+
+
+
     }
 
-    @Override
-    public boolean handleObjectCollision(GameObject object){return true;}
+    private GameObject spawnBone(){
+        return new SkeletonBone("bone_static.png", getX(), getY(), 20, 150, 150, elfPlayer.getPosition(), 3500);
+    }
+
+
+    private boolean isPlayerNearby() {
+        distanceToPlayer = (int) calculateDistanceToObject(elfPlayer);
+        if (distanceToPlayer <= MAX_CHARACTER_VISION) {
+            return true;
+        } else {
+            return false;
+        }
+    };
+
+    /* Steve: Temporary, used for debugging*/
+    public void setPosition(int x, int y)
+    {
+        super.setPosition(x,y);
+    }
+    public boolean latch(GameObject platformObject)
+    {
+        return super.latch(platformObject);
+    }
+    /******/
 }

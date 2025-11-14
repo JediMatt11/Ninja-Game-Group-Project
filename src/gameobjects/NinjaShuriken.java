@@ -1,5 +1,6 @@
 package gameobjects;
 
+import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gameobjects.GameObject;
@@ -8,31 +9,50 @@ import gameframework.gameobjects.GameObjects;
 
 import java.awt.*;
 import java.util.Random;
-
 import static java.lang.Math.sqrt;
 
-
 public class NinjaShuriken extends InanimateObject {
+    private final int TARGET_Y_BUFFER = 75;
+    private final int TARGET_X_BUFFER = 100;
+    private final int SPAWN_X_BUFFER = 50;
+    private final int SPAWN_Y_BUFFER = 25;
+    GameObject currentPlayer;
     Point targetPositon;
     Point startPosition;
     private boolean atNinja = true;
     private boolean atTarget = false;
-    private boolean hone = true;
+    private boolean hone = false;
     private boolean honePeriodExhausted = false;
-    private int speed = 2;
-    private long lastRecordedTime = 0;
-    private long delay = 2000;
-    private int vx;
-    private int vy;
+    private int speed = 8;
+    private long lastRecordedTime = System.currentTimeMillis();
+    private long honeDelay = 1500;
+    private long ttlStartTime = 0;
+    private int ttlDelay;
+    private double vx;
+    private double vy;
     private Animation disappear;
-    private Animation staticView;
+    private Animation spin1;
+    private Animation spin2;
     private Random rand = new Random();
 
-    public NinjaShuriken(String name, int x, int y, int z, int scaleWidth, int scaleHeight, Point targetPositon) {
+    public NinjaShuriken(String name, int x, int y, int z, int scaleWidth, int scaleHeight, GameObject player, int TTL) {
         super(name, x, y, z, scaleWidth, scaleHeight);
-        this.targetPositon = targetPositon;
-        this.startPosition = new Point(x, y);
+        setType(NinjaGameObjectType.NINJA_SHURIKEN);
+
+        this.currentPlayer = player;
+        this.targetPositon = new Point(currentPlayer.getX(), currentPlayer.getY());
+        this.startPosition = new Point(x, y + SPAWN_Y_BUFFER); // Adds a buffer amount so that it can more accurately advance the target
         requiresUpdating = true;
+        this.ttlDelay = TTL;
+        this.ttlStartTime = System.currentTimeMillis();
+
+        setGravity(0);
+
+        // Make buffer adjustments to the target and spawn points
+//        this.targetPositon.x =- TARGET_X_BUFFER;
+        this.targetPositon.y = this.targetPositon.y + TARGET_Y_BUFFER;
+
+
         initVelocityVectors();
         initializeAnimations();
     }
@@ -44,12 +64,19 @@ public class NinjaShuriken extends InanimateObject {
         empty.setSpeed(0);
         disappear = empty;
 
-        Spritesheet staticSpritesheet = new Spritesheet("shuriken_static.png",
-                1, 1, 1, false);
-        Animation staticImage = new Animation(staticSpritesheet, scaleWidth, scaleHeight);
-        empty.setSpeed(0);
-        staticView = staticImage;
-        curAnimation = staticImage;
+        Spritesheet regularSpinSpritesheet = new Spritesheet("ninja_star_normal_throwing.png",
+                2, 1, 2, false);
+        Animation normal = new Animation(regularSpinSpritesheet, scaleWidth, scaleHeight);
+        normal.setSpeed(1);
+        spin1 = normal;
+
+        Spritesheet regularSpinSpritesheet2 = new Spritesheet("ninja_star_speicial_throwing.png",
+                2, 1, 2, false);
+        Animation normal2 = new Animation(regularSpinSpritesheet2, scaleWidth - 5, scaleHeight - 5);
+        normal2.setSpeed(1);
+        spin2 = normal2;
+
+        curAnimation = spin1;
     };
 
     @Override
@@ -68,20 +95,20 @@ public class NinjaShuriken extends InanimateObject {
             super.update(objects);
 
         // If the projectile is at the target position then it is time to break the projectile motion loop
-        if (getPosition() == targetPositon){
-            atTarget = true;
-        }
+//        if (getPosition().equals(targetPositon)) {
+//            atTarget = true;
+//        }
 
-        // get the current system time
+            // get the current system time
         long currentTime = System.currentTimeMillis();
         // If the initial delay has passed, then hone for a random amount of time
-        if (currentTime - lastRecordedTime > delay){ // Check if we have passed the initial delay
+        if (currentTime - lastRecordedTime > honeDelay){ // Check if we have passed the initial delay
             if (!honePeriodExhausted) { // Check if the shuriken hone period has already been used
                 // if it has not been used yet, then it's time to use it...
                 hone = true;
                 lastRecordedTime = currentTime;
                 // RESET the delay so that the hone period has a different delay number than the original
-                delay = rand.nextInt(1000, 2000);
+                honeDelay = rand.nextInt(500, 750);
                 honePeriodExhausted = true; // then set the hone period used flag to true so that we cannot use it again
             }
             else { // If we get here it means it's time to shutoff the honing, because the random hone period has ended
@@ -90,50 +117,73 @@ public class NinjaShuriken extends InanimateObject {
         }
 
         if (atNinja){
-            setPosition(getX(), getY());
+            setPosition(startPosition.x, startPosition.y);
             atNinja = false;
         }
 
         if (!atTarget){
+
+            int currentX = getX();
+            int currentY = getY();
+
             if (hone){ // Hone or travel towards the target every update when hone is true
                 // Calculate the direction vector by getting the length to the target in X and length to the target in Y
-                int dx = targetPositon.x - startPosition.x;
-                int dy = targetPositon.y - startPosition.y;
+                int dx = currentPlayer.getX() - getX(); // For honing the (X, Y) are relative to its current distance
+                int dy = currentPlayer.getY() - getY();
+
+                // Set animation to special spinning animation and set speed higher to catch the target
+                curAnimation = spin2;
+                speed = 10;
 
                 // Use the pythagorean theorem to determine the length of the hypotenuse (the distance between the start and the end point)
-                int len = (int)(sqrt(dx*dx + dy*dy));
+                double len = (sqrt(dx*dx + dy*dy));
 
                 // Normalize each point... Converts the vector into a unit that has a length of exactly one
-                int nx = dx / len;
-                int ny = dy / len;
+
+                double nx = dx / len;
+                double ny = dy / len;
 
                 // Multiply a speed and get a projectile that moves in a constant way
                 vx = nx * speed;
                 vy = ny * speed;
-
-                setPosition(getX() + vx, getY() + vy);
+                setPosition(getX() + (int)vx, getY() + (int)vy);
             }
             else{ // Regular projectile action (move in a straight line)
                 // Apply the changes to the shuriken projectile in an iterative way
-                setPosition(getX() + vx, getY() + vy);
+
+                // Set animation to normal spinning animation, and speed to normal
+                curAnimation = spin1;
+                speed = 8;
+
+                setPosition(currentX + (int)vx, currentY + (int)vy);
             }
         }
         else {
             curAnimation = disappear;
         }
+
+        // Check if the TTL (Time To Live) has run out
+        if (currentTime > ttlStartTime + ttlDelay) {
+            // If it has then, it is time to delete the object
+            GameThread.data.removeObjectWhenSafe(this);
+            return;
+        }
     }
+
 
     private void initVelocityVectors() {
         // Calculate the direction vector by getting the length to the target in X and length to the target in Y
         int dx = targetPositon.x - startPosition.x;
         int dy = targetPositon.y - startPosition.y;
 
-        // Use the pythagorean theorem to determine the length of the hypotenuse (the distance between the start and the end point)
-        int len = (int)(sqrt(dx*dx + dy*dy));
 
-        // Normalize each point... Converts the vector into a unit that has a length of exactly one
-        int nx = dx / len;
-        int ny = dy / len;
+        // Use the pythagorean theorem to determine the length of the hypotenuse (the distance between the start and the end point)
+        double len = (sqrt(dx*dx + dy*dy));
+
+//        // Normalize each point... Converts the vector into a unit that has a length of exactly one
+          // NORMALIZATION NOT WORKING
+        double nx = dx / len;
+        double ny = dy / len;
 
         // Multiply a speed and get a projectile that moves in a constant way
         vx = nx * speed;

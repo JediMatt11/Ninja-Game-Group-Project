@@ -5,6 +5,7 @@ import gameframework.gamecharacters.Player;
 import gameframework.animations.Spritesheet;
 import gameframework.animations.Animation;
 import gameframework.gameobjects.GameObject;
+import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
 
 import java.awt.image.BufferedImage;
@@ -15,18 +16,17 @@ public class ElfPlayer extends Player
                      int scaleWidth, int scaleHeight)
     {
         super(name, x, y, scaleWidth, scaleHeight);
+        setType(NinjaGameObjectType.ELF_PLAYER);
     }
 
     @Override
     public void initializeStatus()
     {
         //initialize character attributes
-        speed = 4;
+        speed = 5;
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
-        gravity = 0;
-        jumpImpulseX = 4;
     }
 
     @Override
@@ -68,6 +68,19 @@ public class ElfPlayer extends Player
         else return walkRight;
     }
 
+
+    private int coins;
+
+    public int getCoins() {
+        return coins;
+    }
+
+    public void addCoins(int amount) {
+        coins += amount;
+    }
+
+
+
     @Override
     public Animation getMoveDownAnimation()
     {
@@ -81,6 +94,25 @@ public class ElfPlayer extends Player
             return runLeft;
         else return runRight;
     }
+
+
+    // this would be called when it gets hit by a player
+    public void takeDamage(int damage)
+    {
+        setCurHealth(getCurHealth() - damage);
+
+        // Optional: play a hurt animation
+        System.out.println(getName() + " took " + damage + " damage! Health now: " + getCurHealth());
+
+        if (getCurHealth() <= 0) {
+            //isDead = true;
+            velX = 0;                    // stop movement immediately
+            //curAnimation = idleDying;    // show death animation
+            System.out.println(getName() + " has died!");
+
+        }
+    }
+
 
     @Override
     public Animation getRunDownAnimation()
@@ -97,8 +129,26 @@ public class ElfPlayer extends Player
 
         switch (go.getType())
         {
+
+            // Example: check if the player hit a coin
+            case NinjaGameObjectType.COIN:
+            {
+                addCoins(1); // or whatever amount the coin is worth
+            }
+                //go.setActive(false); // remove coin from game or mark as collected
+                System.out.println("Player picked up a coin! Total: " + getCoins());
+            break;
+
+            case NinjaGameObjectType.LEVEL_BOSS:
+                takeDamage(25);
+                break;
+
             case NinjaGameObjectType.DARK_ELF:
                 handleCollision(go);
+                break;
+            case NinjaGameObjectType.THROWN_WEAPON:
+                break;
+            case NinjaGameObjectType.NINJA_SHURIKEN:
                 break;
             default:
                 handled = super.handleObjectCollision(go);
@@ -127,5 +177,16 @@ public class ElfPlayer extends Player
         attackRight.setRunTimes(6);
         attack();
     }
+
+    /* Temporary used for debugging*/
+    public void setPosition(int x, int y)
+    {
+        super.setPosition(x,y);
+    }
+    public boolean latch(GameObject platformObject)
+    {
+        return super.latch(platformObject);
+    }
+    /******/
 
 }

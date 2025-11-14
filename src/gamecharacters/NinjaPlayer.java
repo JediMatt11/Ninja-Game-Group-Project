@@ -7,6 +7,7 @@ import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameframework.inputhandlers.MouseHandler;
+import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaPlayerKunai;
 import inputhandlers.NinjaKeyboardHandler;
 
@@ -15,10 +16,14 @@ import java.awt.image.BufferedImage;
 public class NinjaPlayer extends Player
 {
     private Player ninjaPlayer;
+    private long currentTime;
+    private long lastAttackTime = 0;
+    private long attackDelay = 500;
     public NinjaPlayer(String name, int x, int y,
                      int scaleWidth, int scaleHeight)
     {
         super(name, x, y, scaleWidth, scaleHeight);
+        setType(NinjaGameObjectType.NINJA_PLAYER);
     }
 
     @Override
@@ -29,8 +34,6 @@ public class NinjaPlayer extends Player
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
-        gravity = 8;
-        jumpImpulseX = 8;
     }
 
     @Override
@@ -98,14 +101,15 @@ public class NinjaPlayer extends Player
     {
         super.update(gameObjects);
         // get the current system time
-        //currentTime = System.currentTimeMillis();
+        currentTime = System.currentTimeMillis();
 
-        // Code to grab the elf player instance from the object list
+        // Code to grab the ninja player instance from the object list
         if (ninjaPlayer == null) {
             for (GameObject obj : gameObjects) {
                 if (obj instanceof NinjaPlayer) {
                     ninjaPlayer = (NinjaPlayer) obj;
-                    //System.out.println("found the player!"); // Test debug statement
+//                    System.out.println("\nfound the player!\n"); // Test debug statement
+//                    System.out.println(ninjaPlayer.getPosition());
                     break;
                 }
             }
@@ -122,18 +126,24 @@ public class NinjaPlayer extends Player
         //Test to see if we get the target cords
         System.out.println(MouseHandler.targetX + " " + MouseHandler.targetY);
 
-        //spawn kunai (we need to pass the players pos here)
-        /*if (currentTime - lastAttackTime >= attackDelay) {
+        //spawn kunai
+        if (currentTime - lastAttackTime >= attackDelay) {
             GameObject newKunai = spawnKunai();
-            objects.add(newKunai);
+            GameThread.data.addObjectWhenSafe(newKunai);
             lastAttackTime = currentTime;
-        }*/
-
-//        attackRight.setRunTimes(8);
-//        attack();
+            attackRight.setRunTimes(1);
+            attack();
+        }
     }
 
     private GameObject spawnKunai(){
-        return new NinjaPlayerKunai("Kunai.png", getX(), getY(), 5, 30, 30, ninjaPlayer.getPosition());
+        return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition());
     }
+
+   /* public void setPosition(int x, int y)
+    {
+        if (x < getX() - 300)
+            x = x;
+        super.setPosition(x, y);
+    }*/
 }

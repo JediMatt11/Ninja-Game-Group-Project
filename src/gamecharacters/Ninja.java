@@ -1,12 +1,12 @@
 package gamecharacters;
 
+import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
-import gameframework.gameobjects.InanimateObject;
 import gameobjects.AwarenessIndicator;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaShuriken;
@@ -16,13 +16,14 @@ import java.util.Random;
 
 public class Ninja extends GameCharacter {
 
-    private final int MAX_CHARACTER_VISION = 300;
-    private final int MAX_CHARACTER_SENSE = 600;
+    private final int MAX_CHARACTER_VISION = 500;
+    private final int MAX_CHARACTER_SENSE = 700;
     private long lastMoveTime = 0; // store when the last movement happened
     private long moveDelay = 2000;
     private long assualtTime = 500;
+    private boolean assualtExhausted = false;
     // Attack loop variables
-    private long attackDelay = 4000;
+    private long attackDelay = 600;
     private long lastAttackTime = 0;
     private long currentTime;
     private double distanceToPlayer;
@@ -41,10 +42,6 @@ public class Ninja extends GameCharacter {
     {
         super(name, NinjaGameObjectType.NINJA,
                 x, y, scaleWidth, scaleHeight);
-
-        // To instantiate the awareness indicator class
-//        awarenessIndicator = new AwarenessIndicator("empty.png", getX(), getY(), 10, 50, 50, 20, 0);
-//        // awarenessIndicator must be added to the object list
     }
 
     @Override
@@ -54,11 +51,12 @@ public class Ninja extends GameCharacter {
         setTotalHealth(200);
         setCurHealth(200);
         //gravity = 10;
-        //jumpImpulseX = 4;
+        //jumpImpulse = 4;
+
         curAnimation = idle;
     }
 
-    @Override
+    //@Override
     public void initializeAnimations() {
         Spritesheet spritesheetLeft = new Spritesheet("ninja_enemy_walk_left.png",
                 2, 1, 2, false);
@@ -73,12 +71,12 @@ public class Ninja extends GameCharacter {
         Spritesheet spritesheetAttackLeft = new Spritesheet("ninja_attack_left.png",
                 2, 1, 2, false);
         attackLeft = new Animation(spritesheetAttackLeft, scaleWidth, scaleHeight);
-        attackLeft.setSpeed(5);
+        attackLeft.setSpeed(13);
 
         Spritesheet spritesheetAttackRight = new Spritesheet("ninja_attack_right.png",
                 2, 1, 2, false);
         attackRight = new Animation(spritesheetAttackRight, scaleWidth, scaleHeight);
-        attackRight.setSpeed(5);
+        attackRight.setSpeed(13);
 
         Spritesheet spritesheetIdle = new Spritesheet("ninja_idle.png",
                 1, 1, 1, false);
@@ -104,6 +102,11 @@ public class Ninja extends GameCharacter {
             if (elfPlayer == null)
                 return;
         }
+        if (awarenessIndicator == null){
+            awarenessIndicator = new AwarenessIndicator("suspicion_indicator.png",
+                    getX(), getY(), getZ() + 10, 45, 45, this, 23, -45);
+            GameThread.data.addObjectWhenSafe(awarenessIndicator);
+        }
 
         // LAZY Instance creator, check if the spawnPoint is null and if yes, set the spawn point to the current x and y (spawn point)
         if (spawnPoint == null) {
@@ -112,13 +115,24 @@ public class Ninja extends GameCharacter {
             leftPatrolBounds = new Point(spawnPoint.x - 50, spawnPoint.y);
             rightPatrolBounds = new Point(spawnPoint.x + 50, spawnPoint.y);
 
+//            awarenessIndicator.setOff();
+
             // For the very first time this happens, skip the rest of the update
             return;
         }
 
-        if (!isPlayerNearby()) { // If the player is not nearby then it is time to patrol
+
+        if (!isPlayerClose()) { // If the player is not close by then it is time to patrol
+
+            // Check if the player is nearby
+            if (isPlayerNearby()) // If the player is nearby, set the icon on the awarenessIndicator
+                awarenessIndicator.setSuspicious();
+            else // If the player is not nearby, turn off the awarenessIndicator
+                awarenessIndicator.setOff();
+
             speed = 1;
             lastAttackTime = 0; // reset timer for attack phase
+            assualtExhausted = false;
             // while the ninja is not at a patrolBound, execute the following
             if (!atPatrolBound) {
                 // If the ninja movingRight boolean is true (true by default) then set the movement to right
@@ -170,6 +184,10 @@ public class Ninja extends GameCharacter {
         }
         // The player is nearby, it's time to attack!
         else {
+
+            //Set the awareness indicator
+            awarenessIndicator.setAlert();
+
             // Stop the ninja from patrolling, set speed higher so it can catch the player
             stop();
             setSpeed(2);
@@ -184,8 +202,8 @@ public class Ninja extends GameCharacter {
 
             // If that difference is positive, then the player must be on the right side
             if (dx > 0) {
-                // if we are in the starting assualt period (moving right), then rush towards the player
-                if (currentTime - lastAttackTime <= assualtTime) {
+                // if we are in the starting assualt period (moving right) && the ninjas assualt period is not exhausted, then rush towards the player
+                if ((currentTime - lastAttackTime <= assualtTime) && (!assualtExhausted)) {
                     moveRight(true);
                     curAnimation = walkRight;
                     //curAnimation = attackRight;
@@ -193,13 +211,19 @@ public class Ninja extends GameCharacter {
                 // if we are not in the assualt period then it's time to attack the player
                 else {
                     stop();
+                    assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
                     curAnimation = attackRight;
+                    if (currentTime - lastAttackTime >= attackDelay) {
+                        //GameObject newShuriken = spawnShuriken();
+                       // GameThread.data.addObjectWhenSafe(newShuriken);
+                        lastAttackTime = currentTime;
+                    }
                 }
             }
             // If it's not on the right side (positive) then it must be on the left (negative)
             else {
-                // if we are in the starting assualt period (moving left), then rush towards the player
-                if (currentTime - lastAttackTime <= assualtTime) {
+                // if we are in the starting assualt period (moving left) && the ninjas assualt period is not exhausted, then rush towards the player
+                if ((currentTime - lastAttackTime <= assualtTime) && (!assualtExhausted)) {
                     moveLeft(true);
                     curAnimation = walkLeft;
                     //curAnimation = attackLeft;
@@ -207,25 +231,25 @@ public class Ninja extends GameCharacter {
                 // if we are not in the assualt period then it's time to attack the player
                 else {
                     stop();
+                    assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
                     curAnimation = attackLeft;
+                    if (currentTime - lastAttackTime >= attackDelay) {
+                       // GameObject newShuriken = spawnShuriken();
+                       // GameThread.data.addObjectWhenSafe(newShuriken);
+                        lastAttackTime = currentTime;
+                    }
                 }
             }
 
-            // Temporary attack code sequence
-//            if (currentTime - lastAttackTime >= attackDelay) {
-//                GameObject newShuriken = spawnShuriken();
-//                objects.add(newShuriken);
-//                lastAttackTime = currentTime;
-//            }
         }
     }
 
     private GameObject spawnShuriken(){
-        return new NinjaShuriken("shuriken_static.png", getX(), getY(), 5, 30, 30, elfPlayer.getPosition());
+        return new NinjaShuriken("shuriken_static.png", getX(), getY(), 5, 50, 50, elfPlayer, 3500);
     }
 
 
-    private boolean isPlayerNearby() {
+    private boolean isPlayerClose() {
         distanceToPlayer = calculateDistanceToObject(elfPlayer);
         if (distanceToPlayer <= MAX_CHARACTER_VISION) {
             return true;
@@ -233,4 +257,42 @@ public class Ninja extends GameCharacter {
             return false;
         }
     };
+
+    private boolean isPlayerNearby() {
+        distanceToPlayer = calculateDistanceToObject(elfPlayer);
+        if (distanceToPlayer <= MAX_CHARACTER_SENSE) {
+            return true;
+        } else {
+            return false;
+        }
+    };
+
+    @Override
+    public boolean shouldIgnoreCollisionWith(GameObject other)
+    {
+        boolean shouldIgnore = false;
+
+        switch (other.getType())
+        {
+            // list all types to be ignored here
+            case NinjaGameObjectType.NINJA_SHURIKEN:
+                shouldIgnore =  true;
+                break;
+        }
+        return shouldIgnore;
+    }
+
+    /* Steve: Temporary, used for debugging*/
+    public boolean isNinja() { return true; }
+    public void setPosition(int x, int y)
+    {
+        if (this.getY() != y )
+            y = y;
+        super.setPosition(x,y);
+    }
+    public boolean latch(GameObject platformObject)
+    {
+        return super.latch(platformObject);
+    }
+    /******/
 }

@@ -1,25 +1,29 @@
 package gamecharacters;
 
-
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.Player;
-import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
+import gameobjects.AwarenessIndicator;
 import gameobjects.NinjaGameObjectType;
 
+
+import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.util.LinkedList;
 import java.util.Random;
 
 public class FireSpirit extends GameCharacter {
 
     private int dx = 1;
     private int dy = 1;
-    private Random rand = new Random();
-    private int changeTimer = 0;
+    private Point spawnPoint;
+    private Point leftPatrol;
+    private Point rightPatrol;
+    private boolean movingRight = true;
+
+
     private Player elfPlayer;
 
     public FireSpirit(String name,
@@ -27,6 +31,7 @@ public class FireSpirit extends GameCharacter {
                       int scaleWidth, int scaleHeight) {
         super(name, NinjaGameObjectType.FIRE_SPIRIT,
                 x, y, scaleWidth, scaleHeight);
+        System.out.println("constructed");
     }
 
     @Override
@@ -34,24 +39,27 @@ public class FireSpirit extends GameCharacter {
         speed = 2;
         setTotalHealth(100);
         setCurHealth(100);
-        curAnimation = idle;
+        curAnimation = walkLeft;
 
     }
 
     @Override
     public void initializeAnimations() {
 
-        BufferedImage image = GameThread.resourceManager.loadImageResource("fire_idle.png", "");
-        idle = new Animation(image, "fire_idle", scaleWidth, scaleHeight);
+        Spritesheet spritesheet = new Spritesheet("fire_idle.png", 1, 2, 2, false);
+        idle = new Animation(spritesheet, scaleWidth, scaleHeight);
+        idle.setSpeed(8);
 
-        Spritesheet spritesheet = new Spritesheet("fire_right.png", 4, 4, 3);
-        walkRight = new Animation(spritesheet, scaleWidth, scaleHeight);
-        walkRight.setSpeed(3);
+
+        Spritesheet spritesheet1 = new Spritesheet("fire_right.png", 2, 1, 2,false);
+        walkRight = new Animation(spritesheet1, scaleWidth, scaleHeight);
+        walkRight.setSpeed(10);
         runRight = walkRight;
 
-        spritesheet = new Spritesheet("fire_left.png", 4, 4, 3);
-        walkLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
-        walkLeft.setSpeed(3);
+
+        Spritesheet spritesheet2 = new Spritesheet("fire_left.png", 2, 1, 2,false);
+        walkLeft = new Animation(spritesheet2, scaleWidth, scaleHeight);
+        walkLeft.setSpeed(10);
         runLeft = walkLeft;
 
     }
@@ -60,27 +68,45 @@ public class FireSpirit extends GameCharacter {
     {
         super.update(objects);
 
-        changeTimer++;
-        if (changeTimer > 60) { // Change direction every 60 frames
-            dx = rand.nextBoolean() ? 1 : -1;
-            dy = rand.nextBoolean() ? 1 : -1;
-            changeTimer = 0;
+
+        if(spawnPoint == null) {
+            spawnPoint = new Point((int)getX(), (int)getY());
+            leftPatrol = new Point(spawnPoint.x - 100, spawnPoint.y);
+            rightPatrol = new Point(spawnPoint.x + 100, spawnPoint.y);
+            movingRight = true;
+
         }
 
-        setPosition(getX() + dx * speed, getY() + dy * speed);
+        if (spawnPoint == null) {
+            return;
+        }
 
-        // Update animation based on when my little fire dude moves
-        if (dx > 0) {
+
+
+        if (movingRight) {
+
+            velX = speed;
             curAnimation = walkRight;
-        } else if (dx < 0) {
-            curAnimation = walkLeft;
+
+
+            if (getX() >= rightPatrol.x) {
+                movingRight = false;
+            }
         } else {
-            curAnimation = idle;
+
+            velX = -speed;
+            curAnimation = walkLeft;
+
+
+            if (getX() <= leftPatrol.x) {
+                movingRight = true;
+            }
         }
     }
 
     public void hometowardsPlayer() // start of the homing method, unfinished
-    {   if (elfPlayer != null) {
+    {   if (elfPlayer != null)
+    {
 
         int dx = elfPlayer.getX() - getX();
         int dy = elfPlayer.getY() - getY();
@@ -89,7 +115,7 @@ public class FireSpirit extends GameCharacter {
 
 
     }
-    }
+}
 
 
 
