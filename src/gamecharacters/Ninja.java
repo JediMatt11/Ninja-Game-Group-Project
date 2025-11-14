@@ -42,8 +42,6 @@ public class Ninja extends GameCharacter {
     {
         super(name, NinjaGameObjectType.NINJA,
                 x, y, scaleWidth, scaleHeight);
-
-
     }
 
     @Override
@@ -53,11 +51,12 @@ public class Ninja extends GameCharacter {
         setTotalHealth(200);
         setCurHealth(200);
         //gravity = 10;
-        //jumpImpulseX = 4;
+        //jumpImpulse = 4;
+
         curAnimation = idle;
     }
 
-    @Override
+    //@Override
     public void initializeAnimations() {
         Spritesheet spritesheetLeft = new Spritesheet("ninja_enemy_walk_left.png",
                 2, 1, 2, false);
@@ -215,8 +214,8 @@ public class Ninja extends GameCharacter {
                     assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
                     curAnimation = attackRight;
                     if (currentTime - lastAttackTime >= attackDelay) {
-                        GameObject newShuriken = spawnShuriken();
-                        GameThread.data.addObjectWhenSafe(newShuriken);
+                        //GameObject newShuriken = spawnShuriken();
+                       // GameThread.data.addObjectWhenSafe(newShuriken);
                         lastAttackTime = currentTime;
                     }
                 }
@@ -235,8 +234,8 @@ public class Ninja extends GameCharacter {
                     assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
                     curAnimation = attackLeft;
                     if (currentTime - lastAttackTime >= attackDelay) {
-                        GameObject newShuriken = spawnShuriken();
-                        GameThread.data.addObjectWhenSafe(newShuriken);
+                       // GameObject newShuriken = spawnShuriken();
+                       // GameThread.data.addObjectWhenSafe(newShuriken);
                         lastAttackTime = currentTime;
                     }
                 }
@@ -246,7 +245,7 @@ public class Ninja extends GameCharacter {
     }
 
     private GameObject spawnShuriken(){
-        return new NinjaShuriken("shuriken_static.png", getX(), getY(), 5, 50, 50, elfPlayer.getPosition(), 3500);
+        return new NinjaShuriken("shuriken_static.png", getX(), getY(), 5, 50, 50, elfPlayer, 3500);
     }
 
 
@@ -267,4 +266,33 @@ public class Ninja extends GameCharacter {
             return false;
         }
     };
+
+    @Override
+    public boolean shouldIgnoreCollisionWith(GameObject other)
+    {
+        boolean shouldIgnore = false;
+
+        switch (other.getType())
+        {
+            // list all types to be ignored here
+            case NinjaGameObjectType.NINJA_SHURIKEN:
+                shouldIgnore =  true;
+                break;
+        }
+        return shouldIgnore;
+    }
+
+    /* Steve: Temporary, used for debugging*/
+    public boolean isNinja() { return true; }
+    public void setPosition(int x, int y)
+    {
+        if (this.getY() != y )
+            y = y;
+        super.setPosition(x,y);
+    }
+    public boolean latch(GameObject platformObject)
+    {
+        return super.latch(platformObject);
+    }
+    /******/
 }

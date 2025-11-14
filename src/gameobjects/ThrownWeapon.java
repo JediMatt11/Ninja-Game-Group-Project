@@ -46,9 +46,9 @@ public class ThrownWeapon extends InanimateObject {
         return handleCollision(object);
     }
 
-    //@Override
-    //public boolean shouldIgnoreCollisionWith(GameObject other) {
-        //return other == this.getOwner();
-    //}
+    public boolean shouldIgnoreCollisionWith(GameObject other) {
+        return other == this.getOwner();
+    }
+
 
 }
