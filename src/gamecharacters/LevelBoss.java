@@ -230,6 +230,10 @@ The code for managing the delay between attacks (attackCooldown) is present but 
             case 3:
                 if (Math.random() < 0.8) specialAttack();
                 break;
+            case 4:
+                //what would you recommend I put this number for lance attack
+                if (Math.random() < 0.3) lanceAttack();
+                break;
         }
     }
 
@@ -259,6 +263,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     private void heavyAttack() {
         curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
         //System.out.println("Boss uses HEAVY attack!");
+
         attackCooldown = 80;
     }
 
@@ -269,7 +274,9 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     }
 
     private void lanceAttack() {
-
+        curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
+        System.out.println("Boss uses LANCE attack!");
+        attackCooldown = 30;
     }
 
     @Override
