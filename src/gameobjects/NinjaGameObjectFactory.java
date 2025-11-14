@@ -40,10 +40,10 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                     gameObject = new ThrownWeapon(subtype, posX, posY, 2, scaleWidth, scaleHeight, thrownByPlayer, owner);
                     break;
                 case NinjaGameObjectType.KEY:
-                    gameObject = new Key(subtype, posX, posY, 2, scaleWidth, scaleHeight);
+                    gameObject = new Key(subtype+".png", posX, posY, 2, scaleWidth, scaleHeight);
                     break;
                 case NinjaGameObjectType.COIN:
-                    gameObject = new Coin(subtype, posX, posY, 2, scaleWidth, scaleHeight);
+                    gameObject = new Coin(subtype+".png", posX, posY, 2, scaleWidth, scaleHeight);
                     break;
             }
         }
