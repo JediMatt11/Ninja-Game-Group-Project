@@ -15,9 +15,13 @@ public class ElfPlayer extends Player
     public ElfPlayer(String name, int x, int y,
                      int scaleWidth, int scaleHeight)
     {
+
         super(name, x, y, scaleWidth, scaleHeight);
         setType(NinjaGameObjectType.ELF_PLAYER);
+
     }
+    private boolean isDead = false;
+
 
     @Override
     public void initializeStatus()
@@ -99,6 +103,9 @@ public class ElfPlayer extends Player
     // this would be called when it gets hit by a player
     public void takeDamage(int damage)
     {
+        // If already dead, do nothing — prevents infinite loop
+        if (isDead)
+            return;
         setCurHealth(getCurHealth() - damage);
 
         // Optional: play a hurt animation
@@ -147,8 +154,6 @@ public class ElfPlayer extends Player
                 handleCollision(go);
                 break;
             case NinjaGameObjectType.THROWN_WEAPON:
-                break;
-            case NinjaGameObjectType.NINJA_SHURIKEN:
                 break;
             default:
                 handled = super.handleObjectCollision(go);

@@ -277,7 +277,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         {
             case NinjaGameObjectType.PLAYER :
             case NinjaGameObjectType.ELF_PLAYER:
-                Knockback(go.getPosition().x < getPosition().x);//go.getDirection().compareTo(this.getDirection()) > 0);
+                knockback(go.getPosition().x < getPosition().x);//go.getDirection().compareTo(this.getDirection()) > 0);
                 // When boss collides with player, trigger an attack
                 handleCollision(go);
                 takeDamage(5);// Resolve overlap (prevents clipping)
@@ -285,7 +285,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
                 break;
 // have it takeDamage with the star
 
-            case NinjaGameObjectType.NINJA_PLAYER_KUNAI:
+            case NinjaGameObjectType.NINJA_SHURIKEN:
                 // If the boss is hit by a player attack, take damage
                 handleCollision(go);
                 System.out.println("Boss hit by kunai!");
