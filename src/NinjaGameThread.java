@@ -1,6 +1,3 @@
-import gameframework.weapons.Weapon;
-import gameframework.weapons.WeaponFactory;
-import gameweapons.ShurikenFactory;
 import hud.NinjaHUD;
 import gamecharacters.ElfPlayer;
 import gamecharacters.NinjaPlayer;
@@ -39,7 +36,7 @@ public class NinjaGameThread extends GameThread
         /* set up any required optimizations here*/
 
         // Lets make characters and objects that are offscreen only update every three update cycles
-        GameThread.OFFSCREEN_OBJECTS_UPDATE_INTERVAL = 5;
+        GameThread.OFFSCREEN_OBJECTS_UPDATE_INTERVAL = 3;
 
         // Setup object area optimization, keep objects in different areas of the screen in separate lists
         // to optimize all kinds of object interactions (like collisions, etc)
@@ -62,14 +59,11 @@ public class NinjaGameThread extends GameThread
                 130, 130);
         GameThread.addPlayableCharacter(ninjaPlayer, false);
 
-        WeaponFactory shurikenFactory = new ShurikenFactory();
-        Weapon shuriken = shurikenFactory.createWeapon(elfPlayer);
-
-        GameThread.data.addObject(shuriken);
 
         //creates the hud of the game
         NinjaHUD HUD = new NinjaHUD(50,70,500,500,display,ninjaPlayer);
         GameDisplay.setHUD(HUD);
+        elfPlayer.addCoins(1);
 
         try
         {

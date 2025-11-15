@@ -4,7 +4,6 @@ import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
-import gameframework.gameobjects.InanimateObject;
 import gameframework.inputhandlers.MouseHandler;
 
 import java.awt.*;
@@ -28,6 +27,7 @@ public class NinjaPlayerKunai extends ThrownWeapon {
     public NinjaPlayerKunai(String name, int x, int y, int z, int scaleWidth, int scaleHeight,
                             boolean thrownByPlayer, GameObject owner, Point startPosition) {
         super(name, x, y, z, scaleWidth, scaleHeight, thrownByPlayer, owner);
+        setType(NinjaGameObjectType.NINJA_PLAYER_KUNAI);
         this.startPosition = startPosition;
         this.thrownByPlayer = thrownByPlayer;
         this.targetPositon = new Point(MouseHandler.targetX, MouseHandler.targetY);
@@ -66,13 +66,13 @@ public class NinjaPlayerKunai extends ThrownWeapon {
     {
         super.update(objects);
 
-        setPosition((int)(getX() + vx), (int)(getY() + vy));
+        setPosition(getX() + (int)vx, getY() + (int)vy);
     }
 
     private void initVelocityVectors() {
         // Calculate the direction vector by getting the length to the target in X and length to the target in Y
-        double dx = targetPositon.x - startPosition.x;
-        double dy = targetPositon.y - startPosition.y;
+        double dx = targetPositon.x - (startPosition.x + 50);
+        double dy = targetPositon.y - (startPosition.y + 50);
 
         // Use the pythagorean theorem to determine the length of the hypotenuse (the distance between the start and the end point)
         double len = (sqrt(dx*dx + dy*dy));

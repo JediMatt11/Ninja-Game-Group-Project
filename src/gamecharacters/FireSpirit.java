@@ -70,7 +70,7 @@ public class FireSpirit extends GameCharacter {
 
 
         if(spawnPoint == null) {
-            spawnPoint = new Point(getX(), getY());
+            spawnPoint = new Point((int)getX(), (int)getY());
             leftPatrol = new Point(spawnPoint.x - 100, spawnPoint.y);
             rightPatrol = new Point(spawnPoint.x + 100, spawnPoint.y);
             movingRight = true;
