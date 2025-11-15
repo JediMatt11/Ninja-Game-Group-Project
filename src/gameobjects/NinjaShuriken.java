@@ -150,11 +150,14 @@ public class NinjaShuriken extends InanimateObject {
                 // Compute the difference between our current angle and the ideal angle calculated above
                 double angleDiff = targetAngle - currentAngle;
 
+                // Normalize the angle difference (prevents angle wrap-around)
+                if (angleDiff > Math.PI) angleDiff -= 2 * Math.PI;
+                if (angleDiff < -Math.PI) angleDiff += 2 * Math.PI;
+
                 // Create a clamp value and convert it to radians
-                double maxTurn = Math.toRadians(5); // convert degrees to radians
+                double maxTurn = Math.toRadians(5);
                 // If the angle difference is larger than the max or smaller than the minimum: clamp it within the set maxTurn value
-                if (angleDiff > maxTurn) angleDiff = maxTurn;
-                if (angleDiff < -maxTurn) angleDiff = -maxTurn;
+                angleDiff = Math.max(-maxTurn, Math.min(maxTurn, angleDiff));
 
                 // Creates the new angle with the calculated adjustments...
                 double newAngle = currentAngle + angleDiff;
