@@ -34,6 +34,11 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                     break;
                 case NinjaGameObjectType.PEASHOOTER_MINI_BOSS:
                     gameObject = new PeaShooterBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
+                    break;
+                case NinjaGameObjectType.COIN:
+                    gameObject = new Coin(posX, posY, 2, scaleWidth, scaleHeight);
+                    System.out.println("Created coin: " + subtype + " at (" + posX + "," + posY + ")");
+                    break;
             }
         }
         return gameObject;

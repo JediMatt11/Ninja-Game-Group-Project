@@ -64,8 +64,6 @@ public class NinjaGameThread extends GameThread
         NinjaHUD HUD = new NinjaHUD(50,70,500,500,display,ninjaPlayer);
         GameDisplay.setHUD(HUD);
 
-
-
         try
         {
             ninjaGameThread.gameRun();
