@@ -140,10 +140,21 @@ public class NinjaPlayer extends Player
         return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition());
     }
 
-   /* public void setPosition(int x, int y)
+    /* Temporary used for debugging*/
+    public boolean isNinja() { return true;}
+    public void setPosition(int x, int y)
     {
-        if (x < getX() - 300)
+        if (x != getX())
+            x = x;
+        if (x < getX() - 50)
+            x = x;
+        if (x < getX() - 70)
+            x = x;
+        if (x < getX() - 100)
+            x = x;
+        if (x < getX() - 30)
             x = x;
         super.setPosition(x, y);
-    }*/
+    }
+    /********/
 }
