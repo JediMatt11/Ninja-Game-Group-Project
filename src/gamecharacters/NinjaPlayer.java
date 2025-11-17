@@ -11,7 +11,9 @@ import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaPlayerKunai;
 import inputhandlers.NinjaKeyboardHandler;
 
+import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
+import java.util.logging.Handler;
 
 public class NinjaPlayer extends Player
 {
@@ -53,6 +55,14 @@ public class NinjaPlayer extends Player
         walkLeft.setSpeed(5);
         runLeft = walkLeft;
 
+        spritesheet = new Spritesheet("ninja_player_walk_left.png", 4, 1, 4, false);
+        walkDown = new Animation(spritesheet, scaleWidth, scaleHeight);
+//        if (true){
+//            setGravity(0.6);
+//        }
+//        else {
+//            setGravity(0.3);
+//        }
         spritesheet = new Spritesheet("ninja_player_attack_right.png", 2, 1, 2);
         attackRight = new Animation(spritesheet, scaleWidth, scaleHeight);
         attackRight.setSpeed(4);
@@ -80,7 +90,7 @@ public class NinjaPlayer extends Player
     @Override
     public Animation getMoveDownAnimation()
     {
-        return getMoveUpAnimation();
+        return walkDown;
     }
 
     @Override
