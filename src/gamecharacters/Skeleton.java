@@ -16,6 +16,8 @@ public class Skeleton extends GameCharacter {
 
 
     private ElfPlayer elfPlayer;
+    private NinjaPlayer ninja;
+    private SkeletonBone bone;
     private long lastAttackTime = 0;
     private long assualtTime = 2500;
     private boolean assualtExhausted = false;
@@ -24,10 +26,12 @@ public class Skeleton extends GameCharacter {
     private int i = 0;
 
     private int distanceToPlayer;
+    private int distanceToNinja;
     private int MAX_CHARACTER_VISION = 1000;
 
     public Skeleton(String name, int x, int y, int z, int scaleWidth, int scaleHeight) {
         super(name, NinjaGameObjectType.SKELETON, x, y, scaleWidth, scaleHeight);
+        setType(NinjaGameObjectType.SKELETON);
 
         // awarenessIndicator = new AwarenessIndicator(name, x, y, z, scaleWidth, scaleHeight, objects, x, y);
     }
@@ -61,18 +65,18 @@ public class Skeleton extends GameCharacter {
         super.update(objects);
         currentTime = System.currentTimeMillis();
 
-        if(elfPlayer == null){
+        if(ninja == null){
 
             for(GameObject objs : objects){
 
-                if(objs instanceof ElfPlayer){
+                if(objs instanceof NinjaPlayer){
 
-                    elfPlayer = (ElfPlayer) objs;
+                    ninja = (NinjaPlayer) objs;
                     break;
                 }
             }
 
-            if(elfPlayer == null);
+            if(ninja == null);
             return;
         }
 
@@ -99,7 +103,7 @@ public class Skeleton extends GameCharacter {
                 setSpeed(2);
 
                 // Check the players directional x position by determining the horizontal difference
-                int dx = elfPlayer.getX() - getX();
+                int dx = ninja.getX() - getX();
 
                 // Check if the attack timer is properly set (it equals 0)
                 if (lastAttackTime == 0) {
@@ -142,6 +146,7 @@ public class Skeleton extends GameCharacter {
                         if (currentTime - lastAttackTime >= attackDelay) {
                             GameObject newBone = spawnBone();
                             GameThread.data.addObjectWhenSafe(newBone);
+
                             lastAttackTime = currentTime;
                         }
                     }
@@ -159,13 +164,14 @@ public class Skeleton extends GameCharacter {
     }
 
     private GameObject spawnBone(){
-        return new SkeletonBone("bone_static.png", getX(), getY(), 20, 150, 150, elfPlayer.getPosition(), 3500);
+        return new SkeletonBone("bone_static.png", getX(), getY(), 20, 150, 150, ninja.getPosition(), 3500);
     }
 
 
     private boolean isPlayerNearby() {
-        distanceToPlayer = (int) calculateDistanceToObject(elfPlayer);
-        if (distanceToPlayer <= MAX_CHARACTER_VISION) {
+
+        distanceToNinja = (int) calculateDistanceToObject(ninja);
+        if (distanceToNinja <= MAX_CHARACTER_VISION) {
             return true;
         } else {
             return false;
