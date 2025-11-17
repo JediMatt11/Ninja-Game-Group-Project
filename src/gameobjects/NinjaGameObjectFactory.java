@@ -29,17 +29,16 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                 case NinjaGameObjectType.SKELETON:
                     gameObject = new Skeleton(subtype, posX, posY, 2, scaleWidth, scaleHeight);
                     break;
+                case NinjaGameObjectType.FIRE_SPIRIT:
+                    gameObject = new FireSpirit(subtype, posX, posY, 2, scaleWidth * 2, scaleHeight * 2);
+                    break;
                 case NinjaGameObjectType.PEASHOOTER_MINI_BOSS:
                     gameObject = new PeaShooterBoss(subtype, posX, posY, 2, scaleWidth, scaleHeight);
-                    break;
-                case NinjaGameObjectType.FIRE_SPIRIT:
-                    gameObject = new FireSpirit(subtype,posX,posY,2,scaleWidth,scaleHeight);
                     break;
                 case NinjaGameObjectType.COIN:
                     gameObject = new Coin(posX, posY, 2, scaleWidth, scaleHeight);
                     System.out.println("Created coin: " + subtype + " at (" + posX + "," + posY + ")");
                     break;
-
             }
         }
         return gameObject;
