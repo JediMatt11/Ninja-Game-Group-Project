@@ -209,8 +209,8 @@ public class Ninja extends GameCharacter {
                     assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
                     curAnimation = attackRight;
                     if (currentTime - lastAttackTime >= attackDelay) {
-                        //GameObject newShuriken = spawnShuriken();
-                       // GameThread.data.addObjectWhenSafe(newShuriken);
+                        GameObject newShuriken = spawnShuriken();
+                        GameThread.data.addObjectWhenSafe(newShuriken);
                         lastAttackTime = currentTime;
                     }
                 }
@@ -223,15 +223,16 @@ public class Ninja extends GameCharacter {
                     curAnimation = walkLeft;
                     //curAnimation = attackLeft;
                 }
-                // if we are not in the assualt period then it's time to attack the player
+                // if we are not in the assault period then it's time to attack the player
                 else {
                     stop();
-                    assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
+                    assualtExhausted = true; // If we get to this step we should exhaust the assault charge ability
                     curAnimation = attackLeft;
-                    if (currentTime - lastAttackTime >= attackDelay) {
-                       // GameObject newShuriken = spawnShuriken();
-                       // GameThread.data.addObjectWhenSafe(newShuriken);
-                        lastAttackTime = currentTime;
+                    if (currentTime - lastAttackTime >= attackDelay)
+                    {
+                       GameObject newShuriken = spawnShuriken();
+                       GameThread.data.addObjectWhenSafe(newShuriken);
+                       lastAttackTime = currentTime;
                     }
                 }
             }
@@ -278,7 +279,7 @@ public class Ninja extends GameCharacter {
     }
 
     /* Steve: Temporary, used for debugging*/
-    public boolean isNinja() { return true; }
+    /*public boolean isNinja() { return true; }
     public void setPosition(int x, int y)
     {
         if (this.getY() != y )
@@ -288,6 +289,6 @@ public class Ninja extends GameCharacter {
     public boolean latch(GameObject platformObject)
     {
         return super.latch(platformObject);
-    }
+    }*/
     /******/
 }

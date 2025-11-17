@@ -23,6 +23,7 @@ public class AwarenessIndicator extends InanimateObject {
         bufferX = offsetX;
         bufferY = offsetY;
         initializeAnimations();
+        disableCollision = true;
         //System.out.println("The awareness indicator was created for " + object);
     }
 

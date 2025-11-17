@@ -151,7 +151,7 @@ public class NinjaPlayer extends Player
     }
 
     /* Temporary used for debugging*/
-    public boolean isNinja() { return true;}
+    //public boolean isNinja() { return true;}
     public void setPosition(int x, int y)
     {
         if (x != getX())
