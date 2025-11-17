@@ -44,7 +44,7 @@ public class LevelBoss extends GameCharacter
         super(name, NinjaGameObjectType.LEVEL_BOSS,
                 x, y, scaleWidth, scaleHeight);
         System.out.println("LevelBoss spawned at " + x + ", " + y);
-        setKnockbackImpulse(6);
+        //setKnockbackImpulse(6);
 
     }
 
@@ -277,7 +277,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         {
             case NinjaGameObjectType.PLAYER :
             case NinjaGameObjectType.ELF_PLAYER:
-                knockback(go.getPosition().x < getPosition().x);//go.getDirection().compareTo(this.getDirection()) > 0);
+                //knockback(go.getPosition().x < getPosition().x);//go.getDirection().compareTo(this.getDirection()) > 0);
                 // When boss collides with player, trigger an attack
                 handleCollision(go);
                 takeDamage(5);// Resolve overlap (prevents clipping)
