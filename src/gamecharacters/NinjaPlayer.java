@@ -33,7 +33,6 @@ public class NinjaPlayer extends Player
     {
         //initialize character attributes
         speed = 6;
-        gravity = 2;
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
