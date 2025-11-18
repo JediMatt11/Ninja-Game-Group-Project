@@ -1,5 +1,8 @@
 package inputhandlers;
 
+import gameframework.GameThread;
+import gameframework.gamecharacters.Player;
+import gameframework.gameobjects.GameObject;
 import gameframework.inputhandlers.KeyboardHandler;
 import java.awt.event.KeyEvent;
 
@@ -75,6 +78,128 @@ public class NinjaKeyboardHandler extends KeyboardHandler
                 break;
             default:
                 super.keyReleased(ke);
+        }
+    }
+
+    protected void keyPressedActionHandler(int action, KeyEvent ke, int keyHeldId)
+    {
+        //Handle corresponding input command
+        Player player = Player.getActivePlayer();
+
+        switch (action)
+        {
+            case HANDLER_MOVE_RIGHT:
+                player.moveRight(ke.isControlDown());
+                break;
+            case HANDLER_MOVE_LEFT:
+                player.moveLeft(ke.isControlDown());
+                break;
+            case HANDLER_MOVE_UP:
+                player.moveUp(ke.isControlDown());
+                break;
+            case HANDLER_MOVE_DOWN:
+                player.moveDown(ke.isControlDown());
+                player.setGravity(20);
+                break;
+            case HANDLER_ATTACK_RIGHT:
+                break;
+            case HANDLER_ATTACK_LEFT:
+                break;
+            case HANDLER_ATTACK_UP:
+                break;
+            case HANDLER_ATTACK_DOWN:
+                break;
+            case HANDLER_RANGED_ATTACK_DOWN:
+                break;
+            case HANDLER_RANGED_ATTACK_RIGHT:
+                player.attack();
+                break;
+            case HANDLER_RANGED_ATTACK_LEFT:
+                break;
+            case HANDLER_RANGED_ATTACK_UP:
+                break;
+            case HANDLER_ATTACK:
+                player.attack();
+                break;
+            case HANDLER_INVENTORY:
+                //Toggle character inventory
+                break;
+            case HANDLER_JUMP:
+                player.jump();
+                break;
+            case HANDLER_OBJECT_ACTION:
+                break;
+            case HANDLER_NEXT_LEVEL:
+                break;
+            case HANDLER_DUMP_OBJECTS:
+                break;
+            case HANDLER_CHANGE_CHARACTER:
+                //Change between playable characters
+                GameThread.changePlayableCharacter();
+                break;
+            case HANDLER_RESTART_GAME:
+                break;
+            case HANDLER_DISPLAY_STATUS:
+                break;
+            case HANDLER_DISPLAY_FRAMERATE:
+                //Activate/Deactivate display of frame rate and update rate
+                GameThread.displayFrameUpdateRate = !GameThread.displayFrameUpdateRate;
+                break;
+            case HANDLER_BOUNDSONLY_MODE:
+                //Display only collision bound rectangles mode
+                GameObject.drawBoundsRect = !GameObject.drawBoundsRect;
+                if (GameObject.drawBoundsRect)
+                {
+                    GameObject.disableRendering = true;
+                    GameObject.drawSpriteBorders = false;
+                }
+                else
+                    GameObject.disableRendering = false;
+                break;
+            case HANDLER_BORDERSONLY_MODE:
+                //Display only sprite borders mode
+                GameObject.drawSpriteBorders = !GameObject.drawSpriteBorders;
+                if (GameObject.drawSpriteBorders)
+                {
+                    GameObject.disableRendering = true;
+                    GameObject.drawBoundsRect = false;
+                }
+                else
+                    GameObject.disableRendering = false;
+                break;
+            case HANDLER_GAME_PAUSED:
+                break;
+            case HANDLER_DEBUG_MODE:
+                //Enable/Disable debug info
+                break;
+            case HANDLER_ENABLE_SOUNDEFFECTS:
+                //Enable/Disable sound effects
+                break;
+        }
+    }
+
+    protected void keyReleasedActionHandler(int action)
+    {
+        Player player = Player.getActivePlayer();
+        switch (action)
+        {
+            case HANDLER_MOVE_RIGHT:
+                if (!keysHeld.contains(HANDLER_MOVE_LEFT)) //Make sure player isn't trying to move in the opposite direction
+                    player.stopX();
+                break;
+            case HANDLER_MOVE_LEFT:
+                if (!keysHeld.contains(HANDLER_MOVE_RIGHT)) //Make sure player isn't trying to move in the opposite direction
+                    player.stopX();
+                break;
+            case HANDLER_MOVE_UP:
+                if (!keysHeld.contains(HANDLER_MOVE_DOWN)) //Make sure player isn't trying to move in the opposite direction
+                    player.stopY();
+                break;
+            case HANDLER_MOVE_DOWN:
+                if (!keysHeld.contains(HANDLER_MOVE_UP)) //Make sure player isn't trying to move in the opposite direction
+                    player.stopY();
+                player.setGravity(0.3);
+                break;
         }
     }
 
