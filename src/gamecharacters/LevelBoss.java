@@ -125,7 +125,20 @@ public class LevelBoss extends GameCharacter
 
         The movement & behavior cycle
 
-The boss uses a counter called frameCounter to decide what to do over time.
+        */
+
+        // ====== LANCE ATTACKS ======
+        Spritesheet lanceAttackRightSheet = new Spritesheet(
+                "boss_lance/boss_lance_atack_right_sheet.png", 1, 3, 3);
+        attackRangedRight = new Animation(lanceAttackRightSheet, (int)(scaleWidth * 1.2), scaleHeight);
+        attackRangedRight.setSpeed(4);
+
+        Spritesheet lanceAttackLeftSheet = new Spritesheet(
+                "boss_lance/boss_lance_attack_left_sheet.png", 1, 3, 3, false);
+        attackRangedLeft = new Animation(lanceAttackLeftSheet, (int)(scaleWidth * 1.2), scaleHeight);
+        attackRangedLeft.setSpeed(4);
+
+/*The boss uses a counter called frameCounter to decide what to do over time.
 As the game updates every frame (usually 60 times per second), the counter goes up each frame.
 Here’s the pattern:
 Frames 0–39: Move right (velX = speed) and play the walkRight animation.
