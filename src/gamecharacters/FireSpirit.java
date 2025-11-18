@@ -5,6 +5,7 @@ import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.Player;
+import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.AwarenessIndicator;
 import gameobjects.NinjaGameObjectType;
@@ -22,6 +23,7 @@ public class FireSpirit extends GameCharacter {
     private Point leftPatrol;
     private Point rightPatrol;
     private boolean movingRight = true;
+    int i = 0;
 
 
     private Player elfPlayer;
@@ -39,7 +41,7 @@ public class FireSpirit extends GameCharacter {
         speed = 2;
         setTotalHealth(100);
         setCurHealth(100);
-        curAnimation = walkLeft;
+        curAnimation = idle;
 
     }
 
@@ -63,44 +65,31 @@ public class FireSpirit extends GameCharacter {
         runLeft = walkLeft;
 
     }
-
+    @Override
     public void update(GameObjects objects)
     {
+        System.out.println("update seen");
         super.update(objects);
-
-
-        if(spawnPoint == null) {
-            spawnPoint = new Point((int)getX(), (int)getY());
-            leftPatrol = new Point(spawnPoint.x - 100, spawnPoint.y);
-            rightPatrol = new Point(spawnPoint.x + 100, spawnPoint.y);
-            movingRight = true;
-
-        }
-
-        if (spawnPoint == null) {
-            return;
-        }
-
-
-
-        if (movingRight) {
-
-            velX = speed;
+        velY = 0;
+        i++;
+        if (i < 60) {
+            velX = 3;
             curAnimation = walkRight;
+            System.out.println("right");
 
+            if (collidesWith(objects.get(13))) {
+                i = 61; // Force switch to lft
+            }
+        } else if (i < 120) {
+            velX = -3;
+            curAnimation = walkLeft;
+            System.out.println("left");
 
-            if (getX() >= rightPatrol.x) {
-                movingRight = false;
+            if (collidesWith(objects.get(13))) {
+                i = 0; // Reset to turn right
             }
         } else {
-
-            velX = -speed;
-            curAnimation = walkLeft;
-
-
-            if (getX() <= leftPatrol.x) {
-                movingRight = true;
-            }
+            i = 0;
         }
     }
 
@@ -110,6 +99,7 @@ public class FireSpirit extends GameCharacter {
 
         int dx = elfPlayer.getX() - getX();
         int dy = elfPlayer.getY() - getY();
+
     }
 
 
