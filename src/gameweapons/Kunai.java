@@ -2,6 +2,7 @@ package gameweapons;
 
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gameobjects.GameObjects;
+import gameframework.weapons.Projectile;
 import gameframework.weapons.RangedWeapon;
 
 public class Kunai extends RangedWeapon {
@@ -16,5 +17,11 @@ public class Kunai extends RangedWeapon {
 
 
 
+    }
+
+    //need to create the kunai projectile
+    @Override
+    protected Projectile createProjectile() {
+        return null;
     }
 }
