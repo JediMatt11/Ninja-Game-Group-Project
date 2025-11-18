@@ -70,6 +70,7 @@ public class FireSpirit extends GameCharacter {
     {
         System.out.println("update seen");
         super.update(objects);
+
         velY = 0;
         i++;
         if (i < 60) {
@@ -101,9 +102,6 @@ public class FireSpirit extends GameCharacter {
         int dy = elfPlayer.getY() - getY();
 
     }
-
-
-
     }
 }
 

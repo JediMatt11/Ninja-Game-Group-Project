@@ -268,6 +268,10 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         attackCooldown = 100;
     }
 
+    private void lanceAttack() {
+
+    }
+
     @Override
     public boolean handleObjectCollision(GameObject go)
     {
@@ -285,7 +289,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
                 break;
 // have it takeDamage with the star
 
-            case NinjaGameObjectType.NINJA_PLAYER_KUNAI:
+            case NinjaGameObjectType.NINJA_SHURIKEN:
                 // If the boss is hit by a player attack, take damage
                 handleCollision(go);
                 System.out.println("Boss hit by kunai!");
