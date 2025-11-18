@@ -1,7 +1,11 @@
 package gameobjects;
 
+import gameframework.animations.Animation;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.Collectible;
+import gameframework.resourcemanagement.ResourceManager;
+
+import java.awt.image.BufferedImage;
 
 public class Key extends Collectible
 {
