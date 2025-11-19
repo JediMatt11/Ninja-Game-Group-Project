@@ -19,9 +19,4 @@ public class Kunai extends RangedWeapon {
 
     }
 
-    //need to create the kunai projectile
-    @Override
-    protected Projectile createProjectile() {
-        return null;
-    }
 }

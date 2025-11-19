@@ -24,21 +24,4 @@ public class Shuriken extends RangedWeapon {
     }
 
 
-    //create shuriken projectile
-    @Override
-    protected Projectile createProjectile() {
-        int startX = getWeaponHolder().getX();
-        int startY = getWeaponHolder().getY() + 70;
-
-        int vx;
-
-        if (getWeaponHolder().isMovingRight()) {
-            vx = 10;
-        } else {
-            vx = -10;
-        }
-
-        Projectile shuriken = new Projectile("shuriken_static.png",startX, startY,vx,vx,100,100,true,getWeaponHolder());
-        return shuriken;
-    }
 }
