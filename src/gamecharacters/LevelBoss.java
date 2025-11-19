@@ -258,7 +258,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
     private void heavyAttack() {
         curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
-        //System.out.println("Boss uses HEAVY attack!");
+        System.out.println("Boss uses HEAVY attack!");
         attackCooldown = 80;
     }
 
@@ -271,6 +271,18 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     private void lanceAttack() {
 
     }
+
+    // put the lance here
+    private GameObject spawnLance(){
+        return null;
+    }
+
+
+
+
+
+
+
 
     @Override
     public boolean handleObjectCollision(GameObject go)
