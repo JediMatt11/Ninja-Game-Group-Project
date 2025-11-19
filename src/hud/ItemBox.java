@@ -17,8 +17,6 @@ public class ItemBox
         emptyBox = GameThread.resourceManager.loadImageResource("hud/itemBox.png","");
         shuriken = GameThread.resourceManager.loadImageResource("hud/shuriken.png","");
 
-        cooldown = new Animation(new Spritesheet("hud/Cooldown.png",4,
-                2,8),3,4);
     }
 
     public BufferedImage initializeCurrentItem()

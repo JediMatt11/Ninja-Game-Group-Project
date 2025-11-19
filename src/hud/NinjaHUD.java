@@ -13,6 +13,9 @@ public class NinjaHUD extends HUDPanel
     public final int scale = 80;
 
     private NinjaPlayer player;
+
+    private int lastHealth;
+
     private ArrayList <Heart> hearts;
 
 
@@ -34,49 +37,60 @@ public class NinjaHUD extends HUDPanel
 
         hearts = new ArrayList<>();
         initializeHearts();
+
+        lastHealth = 0;
     }
 
     private void initializeHearts()
     {
         //will be used to generate the amount of hearts a player has initially
         int heartAmount = player.getTotalHealth()/HEART_VALUE;
-        Heart emptyHeart = new Heart(true);
         while (heartAmount > 0)
         {
+            Heart emptyHeart = new Heart(true);
             hearts.add(emptyHeart);
-            heartAmount -= 1;
+            heartAmount --;
         }
 
         //will be used to generate the amount of hearts that are full
+        //this is where the issue is
         int fullHeartAmount = player.getCurHealth()/HEART_VALUE;
-        while (fullHeartAmount > 0)
+        for (Heart heart: hearts)
         {
-            for (Heart heart: hearts)
-            {
+            //this is somehow setting all the hearts at the same time??
+            if (fullHeartAmount > 0)
                 heart.setHeartIsEmpty(false);
-                fullHeartAmount --;
-            }
+
+            fullHeartAmount --;
         }
     }
 
     @Override
     public void displayContents(Graphics g)
     {
+        if (!isEnabled()) return;
 
-        if (!isEnabled())
-            return;
         //display item box on screen
         ItemBox box = new ItemBox();
         g.drawImage(box.initializeCurrentItem(),convertToHUDCoords(0,'X'),
                 convertToHUDCoords(0, 'Y'),scale,scale,null);
 
-        //display hearts on screen
+        //checks to update the status of hearts and clears the hearts
+        if (player.getCurHealth() != lastHealth)
+        {
+            hearts.clear();
+            initializeHearts();
+            lastHealth = player.getCurHealth();
+
+        }
+
+        //draws the hearts
         int xPos = scale;
-        for (Heart heart: hearts)
+        for (Heart heart : hearts)
         {
             g.drawImage(heart.getSpriteState(), convertToHUDCoords(xPos, 'X'),
                     convertToHUDCoords(0, 'Y'), scale, scale, null);
-            xPos+=scale;
+            xPos += scale;
         }
     }
 }
