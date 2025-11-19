@@ -6,6 +6,7 @@ import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
+import gameframework.inputhandlers.KeyboardHandler;
 import gameframework.inputhandlers.MouseHandler;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaPlayerKunai;
@@ -21,6 +22,10 @@ public class NinjaPlayer extends Player
     private long currentTime;
     private long lastAttackTime = 0;
     private long attackDelay = 500;
+    private boolean canClipThroughLedges = true;
+    private boolean dropThroughLedge = false;
+
+
     public NinjaPlayer(String name, int x, int y,
                      int scaleWidth, int scaleHeight)
     {
@@ -107,6 +112,31 @@ public class NinjaPlayer extends Player
         return getRunUpAnimation();
     }
 
+    @Override
+    public boolean handleObjectCollision(GameObject object){
+
+        if(canClipThroughLedges && isLedge(object)){
+
+            if(dropThroughLedge)
+                return true;
+
+            if(isFalling() && isLandingOnTopOf(object))
+                return super.handleObjectCollision(object);
+            else
+                return true;
+
+        }
+        return super.handleObjectCollision(object);
+
+    }
+
+    private boolean isLedge(GameObject object)
+    {
+        String name = object.getName().toLowerCase();
+        return name.contains("ledge") || name.contains("sideledge");
+    }
+
+
     public void update(GameObjects gameObjects)
     {
         super.update(gameObjects);
@@ -126,7 +156,11 @@ public class NinjaPlayer extends Player
 
             if (ninjaPlayer == null)
                 return;
+
         }
+        if(NinjaKeyboardHandler.getDirection() == 3)
+            dropThroughLedge = true;
+
     }
 
     //handle left click attack

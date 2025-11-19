@@ -17,6 +17,7 @@ public class NinjaHUD extends HUDPanel {
     private ArrayList<Heart> hearts;
 
 
+
     public NinjaPlayer getPlayer() {
         return player;
     }
@@ -24,9 +25,11 @@ public class NinjaHUD extends HUDPanel {
     public void setPlayer(NinjaPlayer player) {
         if (player != null)
             this.player = player;
+        System.out.println(player);
 
         hearts = new ArrayList<>();
         initializeHearts();
+
     }
 
     public NinjaHUD(int posX, int posY, int width, int height,
@@ -36,6 +39,7 @@ public class NinjaHUD extends HUDPanel {
         enable(true);
 
         setTransparentBackground(true);
+
 
     }
 
@@ -75,6 +79,9 @@ public class NinjaHUD extends HUDPanel {
             xPos += scale;
         }
 
+        int lastHealth = player.getCurHealth();
+        if(player.getCurHealth() != lastHealth)
+            initializeHearts();
 
         // === Draw coin icon and text ===
         // Optional: if you have a coin sprite image, load it here
