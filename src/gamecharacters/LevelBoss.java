@@ -283,6 +283,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
 
 
+// make a mthod that takes its attachphase and fix the attack power to that and phase one attack poer should be 25 and then going up by 25
 
     @Override
     public boolean handleObjectCollision(GameObject go)
