@@ -147,7 +147,7 @@ public class NinjaPlayer extends Player
     }
 
     private GameObject spawnKunai(){
-        return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition());
+        return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
     }
 
     /* Temporary used for debugging*/
