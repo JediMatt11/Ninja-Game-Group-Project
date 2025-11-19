@@ -1,3 +1,4 @@
+import gamecharacters.FireSpirit;
 import hud.NinjaHUD;
 import gamecharacters.ElfPlayer;
 import gamecharacters.NinjaPlayer;
@@ -22,11 +23,33 @@ public class NinjaGameThread extends GameThread
 
     public static void main(String[] args)
     {
+        //Put names of objects with no collision here:
+        disableCollisionNames.add("gold-coin.png");
+        disableCollisionNames.add("silver-coin.png");
+        disableCollisionNames.add("Spikes_03.png");
+        disableCollisionNames.add("Spikes_04.png");
+        disableCollisionNames.add("Pillar_01.png");
+        disableCollisionNames.add("Pillar_02.png");
+        disableCollisionNames.add("Pillar_03.png");
+        disableCollisionNames.add("Pillar_04.png");
+        disableCollisionNames.add("gold-key.png");
+        disableCollisionNames.add("Chain_01.png");
+        disableCollisionNames.add("Chain_02.png");
+        disableCollisionNames.add("Chain_03.png");
+        disableCollisionNames.add("Chain_04.png");
+        disableCollisionNames.add("skull1.png");
+        disableCollisionNames.add("skull2.png");
+        disableCollisionNames.add("Web_01.png");
+        disableCollisionNames.add("Web_02.png");
+        disableCollisionNames.add("Web_03.png");
+        disableCollisionNames.add("Web_04.png");
+
+
         //set game resolution
         GameDisplay.setDisplayResolution(DISPLAY_WIDTH, DISPLAY_HEIGHT);
         //define all game levels
         GameLevel level1 = new GameLevel("level1", 1, "FirstLevel_BG.png",
-                "", new Point(153, 655));
+                "", new Point(500, 655));
         GameThread.addLevel(level1);
 
         //create a specific game factory for the game
@@ -52,17 +75,17 @@ public class NinjaGameThread extends GameThread
         //guest player in the game :-) (for the time being)
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 300, 300,
                 150, 150);
-        GameThread.addPlayableCharacter(elfPlayer, false);
+        GameThread.addPlayableCharacter(elfPlayer, true);
 
         //create all playable characters for the game
         NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
                 130, 130);
-        GameThread.addPlayableCharacter(ninjaPlayer, true);
-
+        GameThread.addPlayableCharacter(ninjaPlayer, false);
 
         //creates the hud of the game
         NinjaHUD HUD = new NinjaHUD(50,70,500,500,display,ninjaPlayer);
         GameDisplay.setHUD(HUD);
+
         try
         {
             ninjaGameThread.gameRun();

@@ -1,5 +1,6 @@
 package gameobjects;
 
+import gameframework.GameData;
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
@@ -39,6 +40,7 @@ public class SkeletonBone extends InanimateObject {
                         int scaleWidth, int scaleHeight, Point targetPosition, int TTL){
 
         super(name, x, y, z, scaleWidth, scaleHeight);
+        setType(NinjaGameObjectType.SKELETON_BONE);
         this.targetPosition = targetPosition;
         this.startPosition = new Point(x, y + SPAWN_Y_BUFFER); // Adds a buffer amount so that it can more accurately advance the target
         requiresUpdating = true;
@@ -47,6 +49,7 @@ public class SkeletonBone extends InanimateObject {
 
         this.targetPosition.y = this.targetPosition.y + TARGET_Y_BUFFER;
 
+        setGravity(0);
 
         initVelocityVectors();
         initializeAnimations();
@@ -73,7 +76,24 @@ public class SkeletonBone extends InanimateObject {
     }
 
     @Override
-    public boolean handleObjectCollision(GameObject object){ return true;}
+    public boolean handleObjectCollision(GameObject object){ return false;}
+
+    @Override
+    public boolean shouldIgnoreCollisionWith(GameObject other){
+        boolean shouldIgnore = false;
+
+        switch(other.getType()){
+
+            case NinjaGameObjectType.SKELETON:
+                shouldIgnore = true;
+                break;
+
+            case NinjaGameObjectType.ELF_PLAYER:
+                shouldIgnore = true;
+                break;
+        }
+        return shouldIgnore;
+    }
 
     @Override
     public boolean isUnmovable(){ return false;}
@@ -85,6 +105,7 @@ public class SkeletonBone extends InanimateObject {
         // If the projectile is at the target position then it is time to break the projectile motion loop
         if (getPosition() == targetPosition){
             atTarget = true;
+            curAnimation = disappear;
         }
 
         // get the current system time
@@ -150,6 +171,8 @@ public class SkeletonBone extends InanimateObject {
             return;
         }
     }
+
+
 
     private void initVelocityVectors() {
         // Calculate the direction vector by getting the length to the target in X and length to the target in Y
