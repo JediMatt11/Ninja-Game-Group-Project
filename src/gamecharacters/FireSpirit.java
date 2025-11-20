@@ -33,7 +33,7 @@ public class FireSpirit extends GameCharacter {
                       int scaleWidth, int scaleHeight) {
         super(name, NinjaGameObjectType.FIRE_SPIRIT,
                 x, y, scaleWidth, scaleHeight);
-        System.out.println("constructed");
+        //System.out.println("constructed");
     }
 
     @Override
@@ -68,7 +68,7 @@ public class FireSpirit extends GameCharacter {
     @Override
     public void update(GameObjects objects)
     {
-        System.out.println("update seen");
+        //System.out.println("update seen");
         super.update(objects);
 
         velY = 0;
@@ -76,7 +76,7 @@ public class FireSpirit extends GameCharacter {
         if (i < 60) {
             velX = 3;
             curAnimation = walkRight;
-            System.out.println("right");
+            //System.out.println("right");
 
             if (collidesWith(objects.get(13))) {
                 i = 61; // Force switch to lft
@@ -84,7 +84,7 @@ public class FireSpirit extends GameCharacter {
         } else if (i < 120) {
             velX = -3;
             curAnimation = walkLeft;
-            System.out.println("left");
+            //System.out.println("left");
 
             if (collidesWith(objects.get(13))) {
                 i = 0; // Reset to turn right
