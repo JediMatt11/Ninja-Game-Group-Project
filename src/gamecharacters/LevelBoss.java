@@ -25,6 +25,7 @@ public class LevelBoss extends GameCharacter
 {
     private int attackCooldown = 0; // frames until next attack allowed
     private int attackPhase = 1;// 1 = normal, 2 = enraged, etc.
+private int attackPower=25;
 
     private int frameCounter = 0;
     private boolean isDead;
@@ -206,6 +207,9 @@ The code for managing the delay between attacks (attackCooldown) is present but 
             curAnimation = idleDying;    // show death animation
             System.out.println(getName() + " has died!");
 
+            updatePhase();   // <--- REQUIRED
+            updateAttackPower();
+
         }
     }
 
@@ -216,9 +220,9 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     // =============================
     private void performAttack() {
         if (attackCooldown > 0) return;
-        //System.out.println("attacked");
-        double rng = Math.random();
+
         double healthPercent = (double) getCurHealth() / getTotalHealth();
+
         if (healthPercent > 0.6) {
             attackPhase = 1;
         } else if (healthPercent > 0.3) {
@@ -227,18 +231,21 @@ The code for managing the delay between attacks (attackCooldown) is present but 
             attackPhase = 3;
         }
 
+        updateAttackPower();  // <<< IMPORTANT — keeps attack damage correct
+
+        double rng = Math.random();
+
         switch (attackPhase) {
             case 1:
-                if (rng < 0.9) {
-                    basicAttack();
-                    //System.out.println("works");
-                }
-                    break;
-            case 2:
-                if (Math.random() < 0.5) heavyAttack();
+                if (rng < 0.9) basicAttack();
                 break;
+
+            case 2:
+                if (rng < 0.5) heavyAttack();
+                break;
+
             case 3:
-                if (Math.random() < 0.8) specialAttack();
+                if (rng < 0.8) specialAttack();
                 break;
         }
     }
@@ -260,6 +267,8 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         // Optional: set direction for consistency (helps later logic)
         direction = attackLeftSide ? Direction.LEFT : Direction.RIGHT;
 
+        System.out.println("Boss BASIC attack (" + attackPower + " dmg)");
+
         // Attack cooldown — adjust to control frequency
         attackCooldown = 40;
 
@@ -268,13 +277,16 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
     private void heavyAttack() {
         curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
+        System.out.println("Boss HEAVY attack (" + attackPower + " dmg)");
         //System.out.println("Boss uses HEAVY attack!");
         attackCooldown = 80;
     }
 
     private void specialAttack() {
         curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
-        System.out.println("Boss uses SPECIAL attack!");
+        System.out.println("Boss SPECIAL attack (" + attackPower + " dmg)");
+
+        //System.out.println("Boss uses SPECIAL attack!");
         attackCooldown = 100;
     }
 
@@ -282,6 +294,42 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
         System.out.println("Boss uses LANCE attack!");
         attackCooldown = 30;
+    }
+
+    // put the lance here
+    private GameObject spawnLance(){
+        return null;
+    }
+
+
+
+
+
+
+
+// make a mthod that takes its attachphase and fix the attack power to that and phase one attack poer should be 25 and then going up by 25
+public void updateAttackPower() {
+    attackPower = attackPhase * 25;
+    System.out.println("Boss attack power updated: " + attackPower
+            + " (phase " + attackPhase + ")");
+}
+
+    private void updatePhase() {
+
+        int max = getTotalHealth();
+        int cur = getCurHealth();
+
+        if (cur <= max * 0.33f) {
+            attackPhase = 3;
+        }
+        else if (cur <= max * 0.66f) {
+            attackPhase = 2;
+        }
+        else {
+            attackPhase = 1;
+        }
+
+        updateAttackPower();
     }
 
     @Override
@@ -296,7 +344,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
                 knockback(go.getPosition().x < getPosition().x);//go.getDirection().compareTo(this.getDirection()) > 0);
                 // When boss collides with player, trigger an attack
                 handleCollision(go);
-                takeDamage(5);// Resolve overlap (prevents clipping)
+                takeDamage(50);// Resolve overlap (prevents clipping)
                 performAttack();      // Decide what kind of attack to do
                 break;
 // have it takeDamage with the star

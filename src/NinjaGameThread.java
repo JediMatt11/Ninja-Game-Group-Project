@@ -21,6 +21,7 @@ public class NinjaGameThread extends GameThread
         super(gameObjectFactory);
     }
 
+
     public static void main(String[] args)
     {
         //Put names of objects with no collision here:
@@ -85,6 +86,10 @@ public class NinjaGameThread extends GameThread
         //creates the hud of the game
         NinjaHUD HUD = new NinjaHUD(50,70,500,500,display,ninjaPlayer);
         GameDisplay.setHUD(HUD);
+
+
+
+
 
         try
         {

@@ -25,7 +25,7 @@ public class NinjaPlayer extends Player
                      int scaleWidth, int scaleHeight)
     {
         super(name, x, y, scaleWidth, scaleHeight);
-        setType(NinjaGameObjectType.NINJA_PLAYER);
+        setType(NinjaGameObjectType.PLAYER);
     }
 
     @Override
