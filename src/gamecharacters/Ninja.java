@@ -27,7 +27,7 @@ public class Ninja extends GameCharacter {
     private long lastAttackTime = 0;
     private long currentTime;
     private double distanceToPlayer;
-    private Player elfPlayer;
+    private Player currentPlayer;
     private Point spawnPoint;
     private Point leftPatrolBounds;
     private Point rightPatrolBounds;
@@ -90,18 +90,13 @@ public class Ninja extends GameCharacter {
         currentTime = System.currentTimeMillis();
 
         // Code to grab the elf player instance from the object list
-        if (elfPlayer == null) {
-            for (GameObject obj : objects) {
-                if (obj instanceof ElfPlayer) {
-                    elfPlayer = (ElfPlayer) obj;
-                    //System.out.println("found the player!"); // Test debug statement
-                    break;
-                }
+        for (GameObject obj : objects) {
+                currentPlayer = Player.getActivePlayer();
+//                System.out.println("found the player!"); // Test debug statement
+                break;
             }
 
-            if (elfPlayer == null)
-                return;
-        }
+
         if (awarenessIndicator == null){
             awarenessIndicator = new AwarenessIndicator("suspicion_indicator.png",
                     getX(), getY(), getZ() + 10, 45, 45, this, 23, -45);
@@ -193,7 +188,7 @@ public class Ninja extends GameCharacter {
             setSpeed(2);
 
             // Check the players directional x position by determining the horizontal difference
-            int dx = elfPlayer.getX() - getX();
+            int dx = currentPlayer.getX() - getX();
 
             // Check if the attack timer is properly set (it equals 0)
             if (lastAttackTime == 0) {
@@ -214,8 +209,8 @@ public class Ninja extends GameCharacter {
                     assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
                     curAnimation = attackRight;
                     if (currentTime - lastAttackTime >= attackDelay) {
-                        //GameObject newShuriken = spawnShuriken();
-                       // GameThread.data.addObjectWhenSafe(newShuriken);
+                        GameObject newShuriken = spawnShuriken();
+                        GameThread.data.addObjectWhenSafe(newShuriken);
                         lastAttackTime = currentTime;
                     }
                 }
@@ -228,15 +223,16 @@ public class Ninja extends GameCharacter {
                     curAnimation = walkLeft;
                     //curAnimation = attackLeft;
                 }
-                // if we are not in the assualt period then it's time to attack the player
+                // if we are not in the assault period then it's time to attack the player
                 else {
                     stop();
-                    assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
+                    assualtExhausted = true; // If we get to this step we should exhaust the assault charge ability
                     curAnimation = attackLeft;
-                    if (currentTime - lastAttackTime >= attackDelay) {
-                       // GameObject newShuriken = spawnShuriken();
-                       // GameThread.data.addObjectWhenSafe(newShuriken);
-                        lastAttackTime = currentTime;
+                    if (currentTime - lastAttackTime >= attackDelay)
+                    {
+                       GameObject newShuriken = spawnShuriken();
+                       GameThread.data.addObjectWhenSafe(newShuriken);
+                       lastAttackTime = currentTime;
                     }
                 }
             }
@@ -245,12 +241,12 @@ public class Ninja extends GameCharacter {
     }
 
     private GameObject spawnShuriken(){
-        return new NinjaShuriken("shuriken_static.png", getX(), getY(), 5, 50, 50, elfPlayer, 3500);
+        return new NinjaShuriken("shuriken_static.png", getX(), getY(), 5, 50, 50, currentPlayer, 3500);
     }
 
 
     private boolean isPlayerClose() {
-        distanceToPlayer = calculateDistanceToObject(elfPlayer);
+        distanceToPlayer = calculateDistanceToObject(currentPlayer);
         if (distanceToPlayer <= MAX_CHARACTER_VISION) {
             return true;
         } else {
@@ -259,7 +255,7 @@ public class Ninja extends GameCharacter {
     };
 
     private boolean isPlayerNearby() {
-        distanceToPlayer = calculateDistanceToObject(elfPlayer);
+        distanceToPlayer = calculateDistanceToObject(currentPlayer);
         if (distanceToPlayer <= MAX_CHARACTER_SENSE) {
             return true;
         } else {
@@ -283,7 +279,7 @@ public class Ninja extends GameCharacter {
     }
 
     /* Steve: Temporary, used for debugging*/
-    public boolean isNinja() { return true; }
+    /*public boolean isNinja() { return true; }
     public void setPosition(int x, int y)
     {
         if (this.getY() != y )
@@ -293,6 +289,6 @@ public class Ninja extends GameCharacter {
     public boolean latch(GameObject platformObject)
     {
         return super.latch(platformObject);
-    }
+    }*/
     /******/
 }

@@ -27,7 +27,7 @@ public class NinjaPlayerKunai extends ThrownWeapon {
     public NinjaPlayerKunai(String name, int x, int y, int z, int scaleWidth, int scaleHeight,
                             boolean thrownByPlayer, GameObject owner, Point startPosition) {
         super(name, x, y, z, scaleWidth, scaleHeight, thrownByPlayer, owner);
-        setType(NinjaGameObjectType.NINJA_PLAYER_KUNAI);
+        setType(NinjaGameObjectType.NINJA_SHURIKEN);
         this.startPosition = startPosition;
         this.thrownByPlayer = thrownByPlayer;
         this.targetPositon = new Point(MouseHandler.targetX, MouseHandler.targetY);
