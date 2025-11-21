@@ -124,7 +124,7 @@ public class NinjaPlayer extends Player
             if(isFalling() && isLandingOnTopOf(object))
                 return super.handleObjectCollision(object);
             else
-                return true;
+                return false;
 
         }
         return super.handleObjectCollision(object);
