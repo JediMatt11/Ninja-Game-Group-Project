@@ -30,7 +30,7 @@ public class NinjaPlayer extends Player
                      int scaleWidth, int scaleHeight)
     {
         super(name, x, y, scaleWidth, scaleHeight);
-        setType(NinjaGameObjectType.NINJA_PLAYER);
+        setType(NinjaGameObjectType.PLAYER);
     }
 
     @Override
@@ -54,6 +54,7 @@ public class NinjaPlayer extends Player
         walkRight = new Animation(spritesheet, scaleWidth, scaleHeight);
         walkRight.setSpeed(5);
         runRight = walkRight;
+        //runRight.linkSoundEffect("running.wav", true, false);
 
         spritesheet = new Spritesheet("ninja_player_walk_left.png", 4, 1, 4, false);
         walkLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
@@ -123,7 +124,7 @@ public class NinjaPlayer extends Player
             if(isFalling() && isLandingOnTopOf(object))
                 return super.handleObjectCollision(object);
             else
-                return true;
+                return false;
 
         }
         return super.handleObjectCollision(object);
@@ -181,7 +182,7 @@ public class NinjaPlayer extends Player
     }
 
     private GameObject spawnKunai(){
-        return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition());
+        return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
     }
 
     /* Temporary used for debugging*/
