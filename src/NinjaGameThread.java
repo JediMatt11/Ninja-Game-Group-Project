@@ -45,12 +45,11 @@ public class NinjaGameThread extends GameThread
         disableCollisionNames.add("Web_03.png");
         disableCollisionNames.add("Web_04.png");
 
-
         //set game resolution
         GameDisplay.setDisplayResolution(DISPLAY_WIDTH, DISPLAY_HEIGHT);
         //define all game levels
         GameLevel level1 = new GameLevel("level1", 1, "FirstLevel_BG.png",
-                "", new Point(500, 655));
+                "theme-1.wav", new Point(500, 655));
         GameThread.addLevel(level1);
 
         //create a specific game factory for the game
@@ -76,20 +75,16 @@ public class NinjaGameThread extends GameThread
         //guest player in the game :-) (for the time being)
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 300, 300,
                 150, 150);
-        GameThread.addPlayableCharacter(elfPlayer, true);
+        GameThread.addPlayableCharacter(elfPlayer, false);
 
         //create all playable characters for the game
         NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
                 130, 130);
-        GameThread.addPlayableCharacter(ninjaPlayer, false);
+        GameThread.addPlayableCharacter(ninjaPlayer, true);
 
         //creates the hud of the game
         NinjaHUD HUD = new NinjaHUD(50,70,500,500,display,ninjaPlayer);
         GameDisplay.setHUD(HUD);
-
-
-
-
 
         try
         {
