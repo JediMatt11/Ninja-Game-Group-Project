@@ -103,13 +103,31 @@ public class FireSpirit extends GameCharacter {
 
     public void hometowardsPlayer() // start of the homing method, unfinished
     {   if (elfPlayer != null)
-    {
+        {
 
-        int dx = elfPlayer.getX() - getX();
-        int dy = elfPlayer.getY() - getY();
+            int dx = elfPlayer.getX() - getX();
+            int dy = elfPlayer.getY() - getY();
 
+        }
     }
-    }
+
+    private boolean isPlayerClose() {
+        distanceToPlayer = calculateDistanceToObject(currentPlayer);
+        if (distanceToPlayer <= MAX_CHARACTER_VISION) {
+            return true;
+        } else {
+            return false;
+        }
+    };
+
+    private boolean isPlayerNearby() {
+        distanceToPlayer = calculateDistanceToObject(currentPlayer);
+        if (distanceToPlayer <= MAX_CHARACTER_SENSE) {
+            return true;
+        } else {
+            return false;
+        }
+    };
 }
 
 
