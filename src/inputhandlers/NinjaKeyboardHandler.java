@@ -85,6 +85,7 @@ public class NinjaKeyboardHandler extends KeyboardHandler
     {
         //Handle corresponding input command
         Player player = Player.getActivePlayer();
+        keysHeld.add(action);
 
         switch (action)
         {
@@ -181,6 +182,8 @@ public class NinjaKeyboardHandler extends KeyboardHandler
     protected void keyReleasedActionHandler(int action)
     {
         Player player = Player.getActivePlayer();
+        keysHeld.remove(action);
+
         switch (action)
         {
             case HANDLER_MOVE_RIGHT:
