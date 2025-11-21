@@ -3,6 +3,7 @@ package gameobjects;
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
+import gameframework.collision.CollisionHandler;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.InanimateObject;
 import gameframework.gameobjects.GameObjects;
@@ -79,10 +80,10 @@ public class NinjaShuriken extends InanimateObject {
         curAnimation = spin1;
     };
 
-    @Override
-    public boolean handleObjectCollision(GameObject object) {
-        return false;
-    }
+//    @Override
+//    public boolean handleObjectCollision(GameObject object) {
+//        return false;
+//    }
 
     @Override
     public boolean isUnmovable() {
@@ -133,19 +134,40 @@ public class NinjaShuriken extends InanimateObject {
 
                 // Set animation to special spinning animation and set speed higher to catch the target
                 curAnimation = spin2;
-                speed = 10;
+                speed = 8;
 
                 // Use the pythagorean theorem to determine the length of the hypotenuse (the distance between the start and the end point)
                 double len = (sqrt(dx*dx + dy*dy));
 
                 // Normalize each point... Converts the vector into a unit that has a length of exactly one
+                double targetXDir = dx / len;
+                double targetYDir = dy / len;
 
-                double nx = dx / len;
-                double ny = dy / len;
+                // Get the current angle radian values, needed for homing calculation
+                double currentAngle = Math.atan2(vy, vx);
+                double targetAngle = Math.atan2(targetYDir, targetXDir);
 
-                // Multiply a speed and get a projectile that moves in a constant way
-                vx = nx * speed;
-                vy = ny * speed;
+                // Compute the difference between our current angle and the ideal angle calculated above
+                double angleDiff = targetAngle - currentAngle;
+
+                // Normalize the angle difference (prevents angle wrap-around)
+                if (angleDiff > Math.PI) angleDiff -= 2 * Math.PI;
+                if (angleDiff < -Math.PI) angleDiff += 2 * Math.PI;
+
+                // Create a clamp value and convert it to radians
+                double maxTurn = Math.toRadians(5);
+                // If the angle difference is larger than the max or smaller than the minimum: clamp it within the set maxTurn value
+                angleDiff = Math.max(-maxTurn, Math.min(maxTurn, angleDiff));
+
+                // Creates the new angle with the calculated adjustments...
+                double newAngle = currentAngle + angleDiff;
+
+                // Multiply a speed with the newAngle calculated vertical and horizontal movement
+                // cos(newAngle) gives the proportion of speed that goes horizontally (x-axis)
+                // sin(newAngle) gives the proportion of speed that goes vertically (y-axis)
+                vx = Math.cos(newAngle) * speed;  // horizontal velocity
+                vy = Math.sin(newAngle) * speed;  // vertical velocity
+
                 setPosition(getX() + (int)vx, getY() + (int)vy);
             }
             else{ // Regular projectile action (move in a straight line)
@@ -153,7 +175,7 @@ public class NinjaShuriken extends InanimateObject {
 
                 // Set animation to normal spinning animation, and speed to normal
                 curAnimation = spin1;
-                speed = 8;
+                speed = 6;
 
                 setPosition(currentX + (int)vx, currentY + (int)vy);
             }
@@ -170,6 +192,15 @@ public class NinjaShuriken extends InanimateObject {
         }
     }
 
+    @Override
+    public boolean handleCollision(GameObject collidingObject) {
+        if (collidingObject == currentPlayer) {
+            GameThread.data.removeObjectWhenSafe(this);
+            return true;
+        }
+        else
+            return true;
+    }
 
     private void initVelocityVectors() {
         // Calculate the direction vector by getting the length to the target in X and length to the target in Y

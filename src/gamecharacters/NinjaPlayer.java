@@ -1,6 +1,5 @@
 package gamecharacters;
 
-import gameframework.GameData;
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
@@ -8,28 +7,32 @@ import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameframework.inputhandlers.MouseHandler;
+import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaPlayerKunai;
 import inputhandlers.NinjaKeyboardHandler;
 
+import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
+import java.util.logging.Handler;
 
 public class NinjaPlayer extends Player
 {
     private Player ninjaPlayer;
     private long currentTime;
     private long lastAttackTime = 0;
-    private long attackDelay = 100;
+    private long attackDelay = 500;
     public NinjaPlayer(String name, int x, int y,
                      int scaleWidth, int scaleHeight)
     {
         super(name, x, y, scaleWidth, scaleHeight);
+        setType(NinjaGameObjectType.PLAYER);
     }
 
     @Override
     public void initializeStatus()
     {
         //initialize character attributes
-        speed = 8;
+        speed = 6;
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
@@ -52,6 +55,14 @@ public class NinjaPlayer extends Player
         walkLeft.setSpeed(5);
         runLeft = walkLeft;
 
+        spritesheet = new Spritesheet("ninja_player_walk_left.png", 4, 1, 4, false);
+        walkDown = new Animation(spritesheet, scaleWidth, scaleHeight);
+//        if (true){
+//            setGravity(0.6);
+//        }
+//        else {
+//            setGravity(0.3);
+//        }
         spritesheet = new Spritesheet("ninja_player_attack_right.png", 2, 1, 2);
         attackRight = new Animation(spritesheet, scaleWidth, scaleHeight);
         attackRight.setSpeed(4);
@@ -79,7 +90,7 @@ public class NinjaPlayer extends Player
     @Override
     public Animation getMoveDownAnimation()
     {
-        return getMoveUpAnimation();
+        return walkDown;
     }
 
     @Override
@@ -139,10 +150,21 @@ public class NinjaPlayer extends Player
         return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition());
     }
 
-   /* public void setPosition(int x, int y)
+    /* Temporary used for debugging*/
+    //public boolean isNinja() { return true;}
+    public void setPosition(int x, int y)
     {
-        if (x < getX() - 300)
+        if (x != getX())
+            x = x;
+        if (x < getX() - 50)
+            x = x;
+        if (x < getX() - 70)
+            x = x;
+        if (x < getX() - 100)
+            x = x;
+        if (x < getX() - 30)
             x = x;
         super.setPosition(x, y);
-    }*/
+    }
+    /********/
 }
