@@ -17,6 +17,10 @@ import java.util.Random;
 
 public class FireSpirit extends GameCharacter {
 
+    private final int MAX_CHARACTER_VISION = 500;
+    private final int MAX_CHARACTER_SENSE = 700;
+    private double distanceToPlayer;
+    private Player currentPlayer;
     private int dx = 1;
     private int dy = 1;
     private Point spawnPoint;
@@ -65,6 +69,8 @@ public class FireSpirit extends GameCharacter {
         runLeft = walkLeft;
 
     }
+
+
     @Override
     public void update(GameObjects objects)
     {
@@ -95,37 +101,14 @@ public class FireSpirit extends GameCharacter {
         }
     }
 
-    public void homeAndExplode(GameObjects objects) {
-        if (elfPlayer == null) {
+    public void hometowardsPlayer() // start of the homing method, unfinished
+    {   if (elfPlayer != null)
+    {
 
-            for (GameObject obj : objects) {
-                if (obj instanceof Player) {
-                    elfPlayer = (Player) obj;
-                    break;
-                }
-            }
-        }
+        int dx = elfPlayer.getX() - getX();
+        int dy = elfPlayer.getY() - getY();
 
-        if (elfPlayer != null) {
-            int dx = elfPlayer.getX() - getX();
-            int dy = elfPlayer.getY() - getY();
-            double distance = Math.sqrt(dx * dx + dy * dy);
-
-
-            if (distance > 0) {
-                velX = (int) (dx / distance * speed);
-                velY = (int) (dy / distance * speed);
-            }
-
-            if (distance <= 50) {
-                explode();
-            }
-        }
     }
-
-    private void explode() {
-        System.out.println("FireSpirit exploded!");
-        GameThread.data.removeObjectWhenSafe(this);
     }
 }
 
