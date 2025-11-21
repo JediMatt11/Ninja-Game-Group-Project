@@ -21,6 +21,7 @@ public class NinjaGameThread extends GameThread
         super(gameObjectFactory);
     }
 
+
     public static void main(String[] args)
     {
         //Put names of objects with no collision here:
@@ -44,12 +45,11 @@ public class NinjaGameThread extends GameThread
         disableCollisionNames.add("Web_03.png");
         disableCollisionNames.add("Web_04.png");
 
-
         //set game resolution
         GameDisplay.setDisplayResolution(DISPLAY_WIDTH, DISPLAY_HEIGHT);
         //define all game levels
         GameLevel level1 = new GameLevel("level1", 1, "FirstLevel_BG.png",
-                "", new Point(500, 655));
+                "theme-1.wav", new Point(500, 655));
         GameThread.addLevel(level1);
 
         //create a specific game factory for the game
