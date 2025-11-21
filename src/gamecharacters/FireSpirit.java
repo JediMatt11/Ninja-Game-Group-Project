@@ -76,11 +76,19 @@ public class FireSpirit extends GameCharacter {
     {
         //System.out.println("update seen");
         super.update(objects);
-        homeAndExplode(objects);
+        //homeAndExplode(objects);
+
+        for (GameObject obj : objects) {
+            currentPlayer = Player.getActivePlayer();
+//                System.out.println("found the player!"); // Test debug statement
+            break;
+        }
 
         velY = 0;
         i++;
-        if (i < 60) {
+        if (isPlayerClose()) {
+            homeAndExplode(objects);
+        } else if (i < 60) {
             velX = 3;
             curAnimation = walkRight;
             //System.out.println("right");
@@ -99,6 +107,7 @@ public class FireSpirit extends GameCharacter {
         } else {
             i = 0;
         }
+
     }
 
     public void homeAndExplode(GameObjects objects) {
