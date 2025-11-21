@@ -76,7 +76,7 @@ public class FireSpirit extends GameCharacter {
     {
         //System.out.println("update seen");
         super.update(objects);
-        homeAndExplode(objects);
+        //homeAndExplode(objects);
 
         velY = 0;
         i++;
