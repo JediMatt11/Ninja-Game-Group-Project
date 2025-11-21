@@ -118,7 +118,7 @@ public class NinjaPlayer extends Player
 
         if(canClipThroughLedges && isLedge(object)){
 
-            if(dropThroughLedge)
+            if(dropThroughLedge && isLedge(object))
                 return true;
 
             if(isFalling() && isLandingOnTopOf(object))
