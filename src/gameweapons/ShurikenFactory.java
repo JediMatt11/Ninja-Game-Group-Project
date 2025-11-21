@@ -15,4 +15,5 @@ public class ShurikenFactory implements WeaponFactory {
     }
 
 
+
 }

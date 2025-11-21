@@ -1,4 +1,7 @@
 import gamecharacters.FireSpirit;
+import gameframework.weapons.Weapon;
+import gameframework.weapons.WeaponFactory;
+import gameweapons.ShurikenFactory;
 import hud.NinjaHUD;
 import gamecharacters.ElfPlayer;
 import gamecharacters.NinjaPlayer;
@@ -81,6 +84,16 @@ public class NinjaGameThread extends GameThread
         NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
                 130, 130);
         GameThread.addPlayableCharacter(ninjaPlayer, false);
+
+        WeaponFactory shurikenFactory = new ShurikenFactory();
+        Weapon shuriken = shurikenFactory.createWeapon(elfPlayer);
+        elfPlayer.setWeapon(shuriken);
+
+        GameThread.data.addObject(shuriken);
+
+
+
+
 
         //creates the hud of the game
         NinjaHUD HUD = new NinjaHUD(50,70,500,500,display,ninjaPlayer);

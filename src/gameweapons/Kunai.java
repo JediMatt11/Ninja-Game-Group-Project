@@ -19,4 +19,22 @@ public class Kunai extends RangedWeapon {
 
     }
 
+    @Override
+    protected Projectile createProjectile() {
+        int startX = getWeaponHolder().getX();
+        int startY = getWeaponHolder().getY();
+
+        int vx;
+
+        if (getWeaponHolder().isMovingRight()) {
+            vx = 10;
+        } else {
+            vx = -10;
+        }
+
+        //need to initialize projectile
+
+        return null;
+    }
+
 }

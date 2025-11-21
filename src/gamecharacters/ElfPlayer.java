@@ -33,6 +33,8 @@ public class ElfPlayer extends Player
         curAnimation = idle;
     }
 
+
+
     @Override
     public void initializeAnimations()
     {
