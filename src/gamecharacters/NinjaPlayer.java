@@ -55,6 +55,7 @@ public class NinjaPlayer extends Player
         walkLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
         walkLeft.setSpeed(5);
         runLeft = walkLeft;
+        //runLeft.linkSoundEffect("running.wav", true, false);
 
         spritesheet = new Spritesheet("ninja_player_walk_left.png", 4, 1, 4, false);
         walkDown = new Animation(spritesheet, scaleWidth, scaleHeight);
