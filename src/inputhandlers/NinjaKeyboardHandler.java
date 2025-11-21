@@ -74,6 +74,13 @@ public class NinjaKeyboardHandler extends KeyboardHandler
                 keyReleasedActionHandler(HANDLER_RANGED_ATTACK_RIGHT);
                 break;
             case KeyEvent.VK_SPACE:
+                // cancel buffered jump if release occurs
+                Player playerToCancel = Player.getActivePlayer();
+                if (playerToCancel != null)
+                {
+                    playerToCancel.cancelJumpBuffer();
+                    playerToCancel.setJumpHeld(false);
+                }
                 keyReleasedActionHandler(HANDLER_JUMP);
                 break;
             default:
@@ -85,6 +92,8 @@ public class NinjaKeyboardHandler extends KeyboardHandler
     {
         //Handle corresponding input command
         Player player = Player.getActivePlayer();
+        if (player == null)
+            return;
 
         switch (action)
         {
@@ -125,7 +134,8 @@ public class NinjaKeyboardHandler extends KeyboardHandler
                 //Toggle character inventory
                 break;
             case HANDLER_JUMP:
-                player.jump();
+                // buffer the jump to allow coyote-time / jump buffering
+                player.bufferJump();
                 break;
             case HANDLER_OBJECT_ACTION:
                 break;
@@ -142,8 +152,8 @@ public class NinjaKeyboardHandler extends KeyboardHandler
             case HANDLER_DISPLAY_STATUS:
                 break;
             case HANDLER_DISPLAY_FRAMERATE:
-                //Activate/Deactivate display of frame rate and update rate
-                GameThread.displayFrameUpdateRate = !GameThread.displayFrameUpdateRate;
+                //Activate/Deactivate display of frame rate and update rate in a thread-safe way
+                GameThread.toggleDisplayFrameUpdateRate();
                 break;
             case HANDLER_BOUNDSONLY_MODE:
                 //Display only collision bound rectangles mode
