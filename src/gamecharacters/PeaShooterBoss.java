@@ -13,19 +13,11 @@ import gameobjects.PeaProjectile;
 import java.awt.image.BufferedImage;
 
 public class PeaShooterBoss extends GameCharacter {
-
-    private long lastSwitchTime;
-    private static final long SWITCH_DELAY = 3000;
-
     // shooting
     private long lastShootTime;
     private static final long SHOOT_DELAY = 1000 ;
     private static final float PROJECTILE_SPEED = 6.0f ;
     private static final float TRACKING_RANGE = 400.0f; // Max distance to track player
-
-    // position tracking
-    private int currentPosition = 0;
-    private static final int NUM_POSITIONS = 5;
 
     // diagonal animations
     private Animation attackUpRight;
@@ -34,7 +26,6 @@ public class PeaShooterBoss extends GameCharacter {
     public PeaShooterBoss(String name, int x, int y, int z, int scaleWidth, int scaleHeight) {
         super(name, NinjaGameObjectType.PEASHOOTER_MINI_BOSS, x, y, scaleWidth, scaleHeight);
         System.out.println("PeaShooterBoss created at position: " + x + ", " + y);
-        lastSwitchTime = System.currentTimeMillis();
         lastShootTime = System.currentTimeMillis();
     }
 
