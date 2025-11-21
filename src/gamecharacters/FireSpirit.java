@@ -70,6 +70,7 @@ public class FireSpirit extends GameCharacter {
     {
         //System.out.println("update seen");
         super.update(objects);
+        homeAndExplode(objects);
 
         velY = 0;
         i++;
@@ -94,14 +95,37 @@ public class FireSpirit extends GameCharacter {
         }
     }
 
-    public void hometowardsPlayer() // start of the homing method, unfinished
-    {   if (elfPlayer != null)
-    {
+    public void homeAndExplode(GameObjects objects) {
+        if (elfPlayer == null) {
 
-        int dx = elfPlayer.getX() - getX();
-        int dy = elfPlayer.getY() - getY();
+            for (GameObject obj : objects) {
+                if (obj instanceof Player) {
+                    elfPlayer = (Player) obj;
+                    break;
+                }
+            }
+        }
 
+        if (elfPlayer != null) {
+            int dx = elfPlayer.getX() - getX();
+            int dy = elfPlayer.getY() - getY();
+            double distance = Math.sqrt(dx * dx + dy * dy);
+
+
+            if (distance > 0) {
+                velX = (int) (dx / distance * speed);
+                velY = (int) (dy / distance * speed);
+            }
+
+            if (distance <= 50) {
+                explode();
+            }
+        }
     }
+
+    private void explode() {
+        System.out.println("FireSpirit exploded!");
+        GameThread.data.removeObjectWhenSafe(this);
     }
 }
 
