@@ -71,6 +71,11 @@ public class PeaShooterBoss extends GameCharacter {
     }
 
     public void update(GameObjects objects) {
+        if (isDead) {
+            //curAnimation = idleDead;
+            return;
+        }
+
         super.update(objects);
 
         velX = 0;
@@ -193,6 +198,8 @@ public class PeaShooterBoss extends GameCharacter {
 
         switch (object.getType()) {
             case NinjaGameObjectType.NINJA_SHURIKEN:
+                // mark is dead as true
+                isDead = true;
                 // take damage from player projectiles
                 takeDamage(20);
                 // remove the projectile
