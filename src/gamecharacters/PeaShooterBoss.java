@@ -25,6 +25,9 @@ public class PeaShooterBoss extends GameCharacter {
     private Animation attackUpRight;
     private Animation attackUpLeft;
 
+    // death animation
+    private Animation idleDead;
+
     public PeaShooterBoss(String name, int x, int y, int z, int scaleWidth, int scaleHeight) {
         super(name, NinjaGameObjectType.PEASHOOTER_MINI_BOSS, x, y, scaleWidth, scaleHeight);
         System.out.println("PeaShooterBoss created at position: " + x + ", " + y);
@@ -67,12 +70,16 @@ public class PeaShooterBoss extends GameCharacter {
         spritesheet = new Spritesheet("peashooter_attack/peashooter_left.png", 1, 1, 1);
         attackLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
 
+        // dead
+        spritesheet = new Spritesheet(("peashooter_attack/peashooter_dead.png"), 1, 1, 1);
+        idleDead = new Animation(spritesheet, scaleWidth, scaleHeight);
+
         curAnimation = idle;
     }
 
     public void update(GameObjects objects) {
         if (isDead) {
-            //curAnimation = idleDead;
+            curAnimation = idleDead;
             return;
         }
 
@@ -188,7 +195,7 @@ public class PeaShooterBoss extends GameCharacter {
 
         if (getCurHealth() <= 0) {
             System.out.println("PeaShooterBoss defeated!");
-            GameThread.data.removeObjectWhenSafe(this);
+            isDead = true;
         }
     }
 
@@ -198,8 +205,6 @@ public class PeaShooterBoss extends GameCharacter {
 
         switch (object.getType()) {
             case NinjaGameObjectType.NINJA_SHURIKEN:
-                // mark is dead as true
-                isDead = true;
                 // take damage from player projectiles
                 takeDamage(20);
                 // remove the projectile
