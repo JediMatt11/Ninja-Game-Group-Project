@@ -13,6 +13,8 @@ import gameobjects.PeaProjectile;
 import java.awt.image.BufferedImage;
 
 public class PeaShooterBoss extends GameCharacter {
+    private boolean isDead = false;
+
     // shooting
     private long lastShootTime;
     private static final long SHOOT_DELAY = 1000 ;
@@ -174,5 +176,33 @@ public class PeaShooterBoss extends GameCharacter {
                 break;
         }
         return shouldIgnore;
+    }
+
+    public void takeDamage(int damage) {
+        setCurHealth(getCurHealth() - damage);
+
+        if (getCurHealth() <= 0) {
+            System.out.println("PeaShooterBoss defeated!");
+            GameThread.data.removeObjectWhenSafe(this);
+        }
+    }
+
+    @Override
+    public boolean handleObjectCollision(GameObject object) {
+        boolean handled = true;
+
+        switch (object.getType()) {
+            case NinjaGameObjectType.NINJA_SHURIKEN:
+                // take damage from player projectiles
+                takeDamage(20);
+                // remove the projectile
+                GameThread.data.removeObjectWhenSafe(object);
+                break;
+
+            default:
+                handled = super.handleObjectCollision(object);
+                break;
+        }
+        return handled;
     }
 }

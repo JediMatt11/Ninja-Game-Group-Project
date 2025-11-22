@@ -18,10 +18,12 @@ public class PeaProjectile extends InanimateObject {
     private boolean atBoss = true;
     private boolean atTarget = false;
     private int speed = 6;
-    private long ttlStartTime = 0;
-    private int ttlDelay = 3500; // 3.5 seconds to live
     private double vx;
     private double vy;
+
+    // bouncing mechanics
+    private int maxBounces = 2; // max number of bounces allowed
+    private int bounceCount = 0;
 
     public PeaProjectile(String name, int x, int y, int z, int scaleWidth, int scaleHeight, GameObject player) {
         super(name, x, y, z, scaleWidth, scaleHeight);
@@ -31,7 +33,6 @@ public class PeaProjectile extends InanimateObject {
         this.targetPosition = new Point(player.getX(), player.getY());
         this.startPosition = new Point(x, y);
         requiresUpdating = true;
-        this.ttlStartTime = System.currentTimeMillis();
 
         setGravity(0);
 
@@ -67,13 +68,28 @@ public class PeaProjectile extends InanimateObject {
             case NinjaGameObjectType.PEASHOOTER_MINI_BOSS:
                 shouldIgnore = true;  // don't collide with the boss
                 break;
+
+            case NinjaGameObjectType.PEA_PROJECTILE:
+                shouldIgnore = true;  // don't collide with other pea projectiles
+                break;
         }
         return shouldIgnore;
     }
 
     @Override
     public boolean handleObjectCollision(GameObject object) {
-        return false;
+        boolean handled = true;
+
+        // hit a wall or obstacle, bounce if we haven't reached max bounces
+        if (bounceCount < maxBounces) {
+            handleBounce(object);
+            bounceCount++;
+
+        } else {
+            // max bounces reached, remove projectile
+            GameThread.data.removeObjectWhenSafe(this);
+        }
+        return handled;
     }
 
     @Override
@@ -84,8 +100,6 @@ public class PeaProjectile extends InanimateObject {
     @Override
     public void update(GameObjects objects) {
         super.update(objects);
-
-        long currentTime = System.currentTimeMillis();
 
         // if at boss position initially, move to start position
         if (atBoss) {
@@ -100,12 +114,6 @@ public class PeaProjectile extends InanimateObject {
 
             // simple straight-line movement
             setPosition(currentX + (int)vx, currentY + (int)vy);
-        }
-
-        // check if the time to live has run out
-        if (currentTime > ttlStartTime + ttlDelay) {
-            GameThread.data.removeObjectWhenSafe(this);
-            return;
         }
     }
 
@@ -123,5 +131,49 @@ public class PeaProjectile extends InanimateObject {
 
         vx = nx * speed;
         vy = ny * speed;
+    }
+
+    // bouncing logic when hitting  wall or platform
+    private void handleBounce(GameObject wall) {
+        Rectangle peaBounds = this.getCollisionBounds();
+        Rectangle wallBounds = wall.getCollisionBounds();
+
+        // calculate the overlap on each side
+        int overlapLeft = (peaBounds.x + peaBounds.width) - wallBounds.x;
+        int overlapRight = (wallBounds.x + wallBounds.width) - peaBounds.x;
+        int overlapTop = (peaBounds.y + peaBounds.height) - wallBounds.y;
+        int overlapBottom = (wallBounds.y + wallBounds.height) - peaBounds.y;
+
+        // find the smallest overlap to determine collision side
+        int minOverlap = Math.min(Math.min(overlapLeft, overlapRight),
+                Math.min(overlapTop, overlapBottom));
+
+        // bounce based on which side had the smallest overlap
+        if (minOverlap == overlapLeft || minOverlap == overlapRight) {
+            // hit left or right side, reverse horizontal velocity
+            vx = -vx;
+
+            // push the pea away from the wall to prevent getting stuck
+            if (minOverlap == overlapLeft) {
+                setPosition(wallBounds.x - peaBounds.width - 2, getY());
+            } else {
+                setPosition(wallBounds.x + wallBounds.width + 2, getY());
+            }
+        } else {
+            // hit top or bottom side, reverse vertical velocity
+            vy = -vy;
+
+            // push the pea away from the wall to prevent getting stuck
+            if (minOverlap == overlapTop) {
+                setPosition(getX(), wallBounds.y - peaBounds.height - 2);
+            } else {
+                setPosition(getX(), wallBounds.y + wallBounds.height + 2);
+            }
+        }
+
+         // reduce speed slightly on each bounce
+         // double damping = 0.9; // 90% of original speed after bounce
+         // vx *= damping;
+         // vy *= damping;
     }
 }
