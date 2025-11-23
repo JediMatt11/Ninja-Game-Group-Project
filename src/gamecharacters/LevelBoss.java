@@ -75,6 +75,7 @@ private int attackPower=25;
         idleDying = new Animation(idleDyingSheet, scaleWidth, scaleHeight);
         idleDying.setSpeed(5);
         idleDying.runOnlyOnce();
+        idleDying.linkSoundEffect("BossDeath.wav", true, false);
 
 
 // Walk right animation (temporarily we can reuse attack sprite if needed)
