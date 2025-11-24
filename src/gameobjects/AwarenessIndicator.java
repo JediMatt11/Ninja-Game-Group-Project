@@ -12,6 +12,8 @@ public class AwarenessIndicator extends InanimateObject {
     private GameObject objectToWatch;
     private int bufferX;
     private int bufferY;
+    private int alertDisplayTime = 4000;
+    private long lastRecordedTime = System.currentTimeMillis();
     private Animation empty;
     private Animation suspicion;
     private Animation alert;
@@ -64,8 +66,11 @@ public class AwarenessIndicator extends InanimateObject {
         curAnimation = suspicion;
     }
 
-    // Sets the indicator to "!"
+    // Sets the indicator to "!" but also initiates a timer so that the "!" is not on forever
     public void setAlert(){
+        if (curAnimation != alert) {        // only reset timer if we weren't already in alert
+            lastRecordedTime = System.currentTimeMillis();
+        }
         curAnimation = alert;
     }
 
@@ -84,5 +89,13 @@ public class AwarenessIndicator extends InanimateObject {
                 setPosition((objectToWatch.getX() + bufferX), (objectToWatch.getY() + bufferY) + HIDE_BUFFER);
             else // Otherwise display it above the character
                 setPosition((objectToWatch.getX() + bufferX), (objectToWatch.getY() + bufferY));
+
+        // Check if the current animation is alert, if yes then we need to track how much time has passed
+        if (curAnimation == alert){
+            long currentTime = System.currentTimeMillis(); // get the current time
+            // if the current time less the time recorded when the alert animation was set is greater than the displayTime
+            if (currentTime - lastRecordedTime > alertDisplayTime)
+                setOff(); // then set the indicator off
+        }
     }
 }
