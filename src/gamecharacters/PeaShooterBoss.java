@@ -102,10 +102,6 @@ public class PeaShooterBoss extends GameCharacter {
         gameframework.gamecharacters.Player player = gameframework.gamecharacters.Player.getActivePlayer();
         if (player == null) return;
 
-
-        int px = getX() + (scaleWidth / 2) - 6;
-        int py = getY() + (scaleHeight / 2) - 6;
-
         int playerCenterX = player.getX() + (player.getBounds().width / 2);
         int playerCenterY = player.getY() + (player.getBounds().height / 2);
 
@@ -123,9 +119,6 @@ public class PeaShooterBoss extends GameCharacter {
             return;
         }
 
-        float vx = (dx / distance) * PROJECTILE_SPEED;
-        float vy = (dy / distance) * PROJECTILE_SPEED;
-
         // Update animation to face the player
         updateAnimationTowardsPlayer(dx, dy);
 
@@ -136,10 +129,6 @@ public class PeaShooterBoss extends GameCharacter {
         // get the player
         gameframework.gamecharacters.Player player = gameframework.gamecharacters.Player.getActivePlayer();
         if (player == null) return;
-
-        // normalize direction
-        float vx = (dx / distance) * PROJECTILE_SPEED;
-        float vy = (dy / distance) * PROJECTILE_SPEED;
 
         // spawn position at a center of boss
         int spawnX = getX() + (scaleWidth / 2) - 15; // -15 to center the 30px pea
