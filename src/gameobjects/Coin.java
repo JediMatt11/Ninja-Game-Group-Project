@@ -1,39 +1,23 @@
 package gameobjects;
-import gamecharacters.ElfPlayer;
-import gameframework.GameThread;
-import gameframework.gameobjects.GameObject;
-import gameframework.gameobjects.InanimateObject;
 
-import java.awt.image.BufferedImage;
+import gameframework.gamecharacters.Player;
+import gameframework.gameobjects.Collectible;
 
-public class Coin extends InanimateObject
+public class Coin extends Collectible
 {
-    private static final String COIN_IMAGE_NAME = "gold-coin";
-
-    public Coin(int x, int y, int z, int scaleWidth, int scaleHeight)
+    public Coin(String name, int x, int y, int z, int scaleWidth, int scaleHeight)
     {
-        super(COIN_IMAGE_NAME, x, y, z, scaleWidth, scaleHeight);
-        setType(NinjaGameObjectType.COIN);
+        super(name, x, y, z, scaleWidth, scaleHeight);
     }
 
     @Override
-    protected void initializeBaseAnimation(BufferedImage image)
+    public void collect()
     {
-        if (image == null) {
-            image = GameThread.resourceManager.loadImageResource("gold-coin.png", GameThread.getCurrentLevel().getName());
-        }
-        super.initializeBaseAnimation(image);
+        super.collect();
+        Player.collectCoin();
     }
 
-    @Override
-    public boolean isUnmovable()
-    {
-        return true;  // coin doesn’t move
-    }
 
-    @Override
-    public boolean handleObjectCollision(GameObject object)
-    {
-        return true;  // coin does nothing on collision (player handles pickup)
-    }
+    //Changed coin to extend collectible, previous implementation wasn't scalable Nate F.
 }
+
