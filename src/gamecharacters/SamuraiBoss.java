@@ -3,6 +3,8 @@ package gamecharacters;
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
+import gameframework.gameai.navigation.EnemyPathing;
+import gameframework.gameai.navigation.GroundPathingEnemy;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
@@ -12,11 +14,11 @@ import gameobjects.NinjaGameObjectType;
 import java.util.LinkedList;
 import java.util.Objects;
 
-public class SamuraiBoss extends GameCharacter
+public class SamuraiBoss extends GameCharacter implements EnemyPathing
 {
     protected Animation jumpLeft;
     protected Animation jumpRight;
-    private final int visionRange = 500;
+    private final int DETECTION_RANGE = 500;
     int i=0;
 
     public SamuraiBoss(String name, int x, int y, int z, int scaleWidth, int scaleHeight)
@@ -70,19 +72,21 @@ public class SamuraiBoss extends GameCharacter
     {
         if(getCurHealth()<=0)
             GameThread.data.removeObjectWhenSafe(this);
+        if ()
+        moveLeft(false);
 
     }
 
     public void attack()
     {
-        if(calculateDistanceToObject(Player.getActivePlayer()) > 0)
+        if(Player.getActivePlayer().getX() > getX())
            curAnimation =  attackRight;
         else curAnimation =  attackLeft;
     }
 
     public void jumpAtPlayer()
     {
-        if(calculateDistanceToObject(Player.getActivePlayer()) > 0)
+        if(Player.getActivePlayer().getX() > getX())
             curAnimation = jumpRight;
         else curAnimation = jumpLeft;
 
