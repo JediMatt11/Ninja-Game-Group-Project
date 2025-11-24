@@ -41,23 +41,16 @@ public class PeaProjectile extends InanimateObject {
 
     @Override
     protected void initializeBaseAnimation(BufferedImage image) {
-        BufferedImage peaImg = GameThread.resourceManager.loadImageResource(
-                "pea_projectile.png", "level1"
-        );
+        BufferedImage peaImg = GameThread.resourceManager.loadImageResource("pea_projectile.png", "level1");
+        Animation projAnim = new Animation(peaImg, "pea_projectile", scaleWidth, scaleHeight);
+        projAnim.setSpeed(0);
 
-        if (peaImg != null) {
-            Animation projAnim = new Animation(peaImg, "pea_projectile", scaleWidth, scaleHeight);
-            projAnim.setSpeed(0);
-
-            // adjust borders for unmovable objects
-            if (isUnmovable()) {
-                projAnim.adjustFrameBordersPosition(getX(), getY());
-            }
-
-            changeActiveAnimation(projAnim, true);
-        } else {
-            System.err.println("ERROR: Could not load pea image for pea projectile!");
+        // adjust borders for unmovable objects
+        if (isUnmovable()) {
+            projAnim.adjustFrameBordersPosition(getX(), getY());
         }
+
+        changeActiveAnimation(projAnim, true);
     }
 
     @Override
