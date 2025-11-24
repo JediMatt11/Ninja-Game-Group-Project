@@ -74,6 +74,16 @@ public class NinjaPlayerKunai extends ThrownWeapon {
         setPosition(getX() + (int)vx, getY() + (int)vy);
         long currentTime = System.currentTimeMillis();
 
+        for (GameObject other : objects) {
+            if (other == this) continue;
+
+            // check collision with walls/solid objects (inanimate objects)
+            if (other.isInanimate() && getBounds().intersects(other.getBounds())) {
+                GameThread.data.removeObjectWhenSafe(this);
+                return;
+            }
+        }
+
         // Check if the TTL (Time To Live) has run out
         if (currentTime > ttlStartTime + ttlDelay) {
             // If it has then, it is time to delete the object
