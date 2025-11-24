@@ -85,7 +85,6 @@ public class NinjaKeyboardHandler extends KeyboardHandler
     {
         //Handle corresponding input command
         Player player = Player.getActivePlayer();
-        keysHeld.add(action);
 
         switch (action)
         {
@@ -182,8 +181,6 @@ public class NinjaKeyboardHandler extends KeyboardHandler
     protected void keyReleasedActionHandler(int action)
     {
         Player player = Player.getActivePlayer();
-        keysHeld.remove(action);
-
         switch (action)
         {
             case HANDLER_MOVE_RIGHT:
@@ -195,13 +192,13 @@ public class NinjaKeyboardHandler extends KeyboardHandler
                     player.stopX();
                 break;
             case HANDLER_MOVE_UP:
-                /*if (!keysHeld.contains(HANDLER_MOVE_DOWN)) //Make sure player isn't trying to move in the opposite direction
-                    player.stopY();*/
+                if (!keysHeld.contains(HANDLER_MOVE_DOWN)) //Make sure player isn't trying to move in the opposite direction
+                    player.stopY();
                 break;
             case HANDLER_MOVE_DOWN:
-                /*if (!keysHeld.contains(HANDLER_MOVE_UP)) //Make sure player isn't trying to move in the opposite direction
+                if (!keysHeld.contains(HANDLER_MOVE_UP)) //Make sure player isn't trying to move in the opposite direction
                     player.stopY();
-                player.setGravity(0.3);*/
+                player.setGravity(0.3);
                 break;
         }
     }
