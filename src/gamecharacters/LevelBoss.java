@@ -9,6 +9,7 @@ import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.Direction;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
+import gameframework.sound.GameAudio;
 import gameobjects.NinjaGameObjectType;
 
 import gameobjects.NinjaPlayerKunai;
@@ -25,10 +26,12 @@ public class LevelBoss extends GameCharacter
 {
     private int attackCooldown = 0; // frames until next attack allowed
     private int attackPhase = 1;// 1 = normal, 2 = enraged, etc.
-private int attackPower=25;
+    private int attackPower=25;
 
     private int frameCounter = 0;
     private boolean isDead;
+    private boolean deathSoundPlayed = false;
+
 
 
     // === Boss-specific animations ===
@@ -205,6 +208,14 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         if (getCurHealth() <= 0) {
             isDead = true;
             velX = 0;                    // stop movement immediately
+
+            // Play the death sound ONE TIME
+            if (!deathSoundPlayed) {
+
+                idleDying.linkSoundEffect("BossDeath.wav", true, false);
+                //GameAudio.playSound("BossDeath.wav");
+                deathSoundPlayed = true;
+            }
             curAnimation = idleDying;    // show death animation
             System.out.println(getName() + " has died!");
 

@@ -11,7 +11,6 @@ public class Heart
 
     private boolean heartIsEmpty;
 
-    public boolean getHeartIsEmpty() {return heartIsEmpty;}
     public void setHeartIsEmpty(boolean heartIsEmpty)
     {
         this.heartIsEmpty = heartIsEmpty;

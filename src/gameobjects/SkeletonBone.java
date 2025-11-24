@@ -1,5 +1,6 @@
 package gameobjects;
 
+import gamecharacters.NinjaPlayer;
 import gameframework.GameData;
 import gameframework.GameThread;
 import gameframework.animations.Animation;
@@ -16,6 +17,7 @@ import static java.lang.Math.sqrt;
 
 public class SkeletonBone extends InanimateObject {
 
+    private NinjaPlayer ninja;
     private final int TARGET_Y_BUFFER = 75;
     private final int SPAWN_Y_BUFFER = 25;
     private boolean atTarget = false;
@@ -91,6 +93,7 @@ public class SkeletonBone extends InanimateObject {
             case NinjaGameObjectType.ELF_PLAYER:
                 shouldIgnore = true;
                 break;
+
         }
         return shouldIgnore;
     }
@@ -101,6 +104,21 @@ public class SkeletonBone extends InanimateObject {
     @Override
     public void update(GameObjects objects) {
         super.update(objects);
+
+        if(ninja == null){
+
+            for(GameObject objs : objects){
+
+                if(objs instanceof NinjaPlayer){
+
+                    ninja = (NinjaPlayer) objs;
+                    break;
+                }
+            }
+
+            if(ninja == null);
+            return;
+        }
 
         // If the projectile is at the target position then it is time to break the projectile motion loop
         if (getPosition() == targetPosition){
@@ -165,9 +183,12 @@ public class SkeletonBone extends InanimateObject {
         }
 
         // Check if the TTL (Time To Live) has run out
-        if (currentTime > ttlStartTime + ttlDelay) {
+        if (currentTime > ttlStartTime + ttlDelay || collidesWith(ninja)) {
             // If it has then, it is time to delete the object
             GameThread.data.removeObjectWhenSafe(this);
+            ninja.setCurHealth(ninja.getCurHealth() - 10);
+            System.out.println(ninja.getCurHealth());
+
             return;
         }
     }
