@@ -107,7 +107,6 @@ public class FireSpirit extends GameCharacter {
         } else {
             i = 0;
         }
-
     }
 
     public void homeAndExplode(GameObjects objects) {
