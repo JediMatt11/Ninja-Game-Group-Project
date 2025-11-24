@@ -186,7 +186,7 @@ public class Ninja extends GameCharacter {
 
             //Set the awareness indicator
             awarenessIndicator.setAlert();
-            GameThread.gameAudio.playClip("EnemyAlert3.wav", true);
+            //GameThread.gameAudio.playClip("EnemyAlert3.wav", false);
 
             // Stop the ninja from patrolling, set speed higher so it can catch the player
             stop();
