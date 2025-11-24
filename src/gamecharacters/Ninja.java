@@ -23,7 +23,7 @@ public class Ninja extends GameCharacter {
     private long assualtTime = 500;
     private boolean assualtExhausted = false;
     // Attack loop variables
-    private long attackDelay = 600;
+    private long attackDelay = 1500;
     private long lastAttackTime = 0;
     private long currentTime;
     private double distanceToPlayer;
@@ -71,12 +71,12 @@ public class Ninja extends GameCharacter {
         Spritesheet spritesheetAttackLeft = new Spritesheet("ninja_attack_left.png",
                 2, 1, 2, false);
         attackLeft = new Animation(spritesheetAttackLeft, scaleWidth, scaleHeight);
-        attackLeft.setSpeed(13);
+        attackLeft.setSpeed(20);
 
         Spritesheet spritesheetAttackRight = new Spritesheet("ninja_attack_right.png",
                 2, 1, 2, false);
         attackRight = new Animation(spritesheetAttackRight, scaleWidth, scaleHeight);
-        attackRight.setSpeed(13);
+        attackRight.setSpeed(20);
 
         Spritesheet spritesheetIdle = new Spritesheet("ninja_idle.png",
                 1, 1, 1, false);
@@ -201,16 +201,19 @@ public class Ninja extends GameCharacter {
                 if ((currentTime - lastAttackTime <= assualtTime) && (!assualtExhausted)) {
                     moveRight(true);
                     curAnimation = walkRight;
-                    //curAnimation = attackRight;
                 }
                 // if we are not in the assualt period then it's time to attack the player
                 else {
                     stop();
+                    // Shoot quicker if it is the first time in the loop
+                    if (!assualtExhausted) {
+                        lastAttackTime = 900;
+                    }
                     assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
                     curAnimation = attackRight;
                     if (currentTime - lastAttackTime >= attackDelay) {
-                        GameObject newShuriken = spawnShuriken();
-                        GameThread.data.addObjectWhenSafe(newShuriken);
+                        //GameObject newShuriken = spawnShuriken();
+                        //GameThread.data.addObjectWhenSafe(newShuriken);
                         lastAttackTime = currentTime;
                     }
                 }
@@ -221,17 +224,20 @@ public class Ninja extends GameCharacter {
                 if ((currentTime - lastAttackTime <= assualtTime) && (!assualtExhausted)) {
                     moveLeft(true);
                     curAnimation = walkLeft;
-                    //curAnimation = attackLeft;
                 }
                 // if we are not in the assault period then it's time to attack the player
                 else {
                     stop();
+                    // Shoot quicker if it is the first time in the loop
+                    if (!assualtExhausted) {
+                        lastAttackTime = 900;
+                    }
                     assualtExhausted = true; // If we get to this step we should exhaust the assault charge ability
                     curAnimation = attackLeft;
                     if (currentTime - lastAttackTime >= attackDelay)
                     {
-                       GameObject newShuriken = spawnShuriken();
-                       GameThread.data.addObjectWhenSafe(newShuriken);
+                       //GameObject newShuriken = spawnShuriken();
+                       //GameThread.data.addObjectWhenSafe(newShuriken);
                        lastAttackTime = currentTime;
                     }
                 }
