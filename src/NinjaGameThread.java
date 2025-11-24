@@ -78,16 +78,17 @@ public class NinjaGameThread extends GameThread
         //guest player in the game :-) (for the time being)
         ElfPlayer elfPlayer = new ElfPlayer("elf1", 300, 300,
                 150, 150);
-        GameThread.addPlayableCharacter(elfPlayer, true);
+        GameThread.addPlayableCharacter(elfPlayer, false);
 
         //create all playable characters for the game
         NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
                 130, 130);
-        GameThread.addPlayableCharacter(ninjaPlayer, false);
+        GameThread.addPlayableCharacter(ninjaPlayer, true);
 
         WeaponFactory shurikenFactory = new ShurikenFactory();
-        Weapon shuriken = shurikenFactory.createWeapon(elfPlayer);
-        elfPlayer.setWeapon(shuriken);
+        Weapon shuriken = shurikenFactory.createWeapon(ninjaPlayer);
+        ninjaPlayer.setWeapon(shuriken);
+        System.out.println("Player weapon: " + ninjaPlayer.getWeapon().getName());
 
         GameThread.data.addObject(shuriken);
 

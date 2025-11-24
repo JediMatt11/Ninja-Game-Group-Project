@@ -1,6 +1,7 @@
 package gameweapons;
 
 import gameframework.gamecharacters.GameCharacter;
+import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameframework.weapons.Projectile;
 import gameframework.weapons.RangedWeapon;
@@ -37,9 +38,11 @@ public class Shuriken extends RangedWeapon {
 
         //need to initialize projectile
 
-        return new ShurikenProjectile("shuriken_static.png",10,10,10,10,100,100,true,getWeaponHolder());
+        return new ShurikenProjectile("shuriken_static.png",startX,startY,vx,0,100,100,true,getWeaponHolder());
 
     }
+
+
 
 
 }

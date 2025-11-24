@@ -138,8 +138,9 @@ public class NinjaPlayer extends Player
 
         //spawn kunai
         if (currentTime - lastAttackTime >= attackDelay) {
-            GameObject newKunai = spawnKunai();
-            GameThread.data.addObjectWhenSafe(newKunai);
+
+            /*GameObject newKunai = spawnKunai();
+            GameThread.data.addObjectWhenSafe(newKunai);*/
             lastAttackTime = currentTime;
             attackRight.setRunTimes(1);
             attack();
