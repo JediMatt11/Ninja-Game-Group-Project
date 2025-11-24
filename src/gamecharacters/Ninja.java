@@ -72,11 +72,15 @@ public class Ninja extends GameCharacter {
                 2, 1, 2, false);
         attackLeft = new Animation(spritesheetAttackLeft, scaleWidth, scaleHeight);
         attackLeft.setSpeed(20);
+        //attackLeft.linkSoundEffect("NinjaThrow.wav", true, false);
+
+
 
         Spritesheet spritesheetAttackRight = new Spritesheet("ninja_attack_right.png",
                 2, 1, 2, false);
         attackRight = new Animation(spritesheetAttackRight, scaleWidth, scaleHeight);
         attackRight.setSpeed(20);
+        //attackRight.linkSoundEffect("NinjaThrow.wav", true, false);
 
         Spritesheet spritesheetIdle = new Spritesheet("ninja_idle.png",
                 1, 1, 1, false);
@@ -182,6 +186,7 @@ public class Ninja extends GameCharacter {
 
             //Set the awareness indicator
             awarenessIndicator.setAlert();
+            //GameThread.gameAudio.playClip("EnemyAlert3.wav", false);
 
             // Stop the ninja from patrolling, set speed higher so it can catch the player
             stop();
@@ -212,8 +217,9 @@ public class Ninja extends GameCharacter {
                     assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
                     curAnimation = attackRight;
                     if (currentTime - lastAttackTime >= attackDelay) {
-                        //GameObject newShuriken = spawnShuriken();
-                        //GameThread.data.addObjectWhenSafe(newShuriken);
+                        GameThread.gameAudio.playClip("NinjaThrow1.wav", true);
+                        GameObject newShuriken = spawnShuriken();
+                        GameThread.data.addObjectWhenSafe(newShuriken);
                         lastAttackTime = currentTime;
                     }
                 }
@@ -236,8 +242,9 @@ public class Ninja extends GameCharacter {
                     curAnimation = attackLeft;
                     if (currentTime - lastAttackTime >= attackDelay)
                     {
-                       //GameObject newShuriken = spawnShuriken();
-                       //GameThread.data.addObjectWhenSafe(newShuriken);
+                        GameThread.gameAudio.playClip("NinjaThrow1.wav", true);
+                       GameObject newShuriken = spawnShuriken();
+                       GameThread.data.addObjectWhenSafe(newShuriken);
                        lastAttackTime = currentTime;
                     }
                 }
