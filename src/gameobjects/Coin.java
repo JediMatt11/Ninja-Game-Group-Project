@@ -25,8 +25,6 @@ public class Coin extends InanimateObject
         super.initializeBaseAnimation(image);
     }
 
-
-
     @Override
     public boolean isUnmovable()
     {

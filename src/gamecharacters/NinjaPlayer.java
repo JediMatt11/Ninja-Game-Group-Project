@@ -6,6 +6,7 @@ import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
+import gameframework.inputhandlers.KeyboardHandler;
 import gameframework.inputhandlers.MouseHandler;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaPlayerKunai;
@@ -21,6 +22,10 @@ public class NinjaPlayer extends Player
     private long currentTime;
     private long lastAttackTime = 0;
     private long attackDelay = 500;
+    private boolean canClipThroughLedges = true;
+    private boolean dropThroughLedge = false;
+
+
     public NinjaPlayer(String name, int x, int y,
                      int scaleWidth, int scaleHeight)
     {
@@ -49,6 +54,7 @@ public class NinjaPlayer extends Player
         walkRight = new Animation(spritesheet, scaleWidth, scaleHeight);
         walkRight.setSpeed(5);
         runRight = walkRight;
+        runRight.linkSoundEffect("running.wav", true, false);
 
         spritesheet = new Spritesheet("ninja_player_walk_left.png", 4, 1, 4, false);
         walkLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
@@ -107,6 +113,31 @@ public class NinjaPlayer extends Player
         return getRunUpAnimation();
     }
 
+    @Override
+    public boolean handleObjectCollision(GameObject object){
+
+        if(canClipThroughLedges && isLedge(object)){
+
+            if(dropThroughLedge && isLedge(object))
+                return true;
+
+            if(isFalling() && isLandingOnTopOf(object))
+                return super.handleObjectCollision(object);
+            else
+                return false;
+
+        }
+        return super.handleObjectCollision(object);
+
+    }
+
+    private boolean isLedge(GameObject object)
+    {
+        String name = object.getName().toLowerCase();
+        return name.contains("ledge") || name.contains("sideledge");
+    }
+
+
     public void update(GameObjects gameObjects)
     {
         super.update(gameObjects);
@@ -126,7 +157,11 @@ public class NinjaPlayer extends Player
 
             if (ninjaPlayer == null)
                 return;
+
         }
+        if(NinjaKeyboardHandler.getDirection() == 3)
+            dropThroughLedge = true;
+
     }
 
     //handle left click attack
@@ -147,7 +182,7 @@ public class NinjaPlayer extends Player
     }
 
     private GameObject spawnKunai(){
-        return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition());
+        return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
     }
 
     /* Temporary used for debugging*/
