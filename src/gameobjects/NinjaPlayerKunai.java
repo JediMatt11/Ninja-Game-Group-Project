@@ -46,21 +46,6 @@ public class NinjaPlayerKunai extends ThrownWeapon {
         return false;
     }
 
-    public void initializeAnimations(){
-//        Spritesheet emptySpritesheet = new Spritesheet("kunai.png",
-//                1, 1, 1, false);
-//        Animation empty = new Animation(emptySpritesheet, scaleWidth, scaleHeight); // ISSUE IS HOW IMAGE IS HANDLED WITHIN SPRITESHEET
-//        empty.setSpeed(0);
-//        disappear = empty;
-//
-//        Spritesheet staticSpritesheet = new Spritesheet("kunai.png",
-//                1, 1, 1, false);
-//        Animation staticImage = new Animation(staticSpritesheet, scaleWidth, scaleHeight);
-//        empty.setSpeed(0);
-//        staticView = staticImage;
-//        curAnimation = staticImage;
-    };
-
     @Override
     public boolean isUnmovable() {
         return false;
