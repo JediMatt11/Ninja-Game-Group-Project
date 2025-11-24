@@ -36,8 +36,7 @@ public class Shuriken extends RangedWeapon {
             vx = -10;
         }
 
-        //need to initialize projectile
-
+        // initialize projectile
         return new ShurikenProjectile("shuriken_static.png",startX,startY,vx,0,100,100,true,getWeaponHolder());
 
     }
