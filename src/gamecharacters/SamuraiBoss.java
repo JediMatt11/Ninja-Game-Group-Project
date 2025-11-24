@@ -16,6 +16,7 @@ public class SamuraiBoss extends GameCharacter
 {
     protected Animation jumpLeft;
     protected Animation jumpRight;
+    private final int visionRange = 500;
     int i=0;
 
     public SamuraiBoss(String name, int x, int y, int z, int scaleWidth, int scaleHeight)
@@ -40,14 +41,10 @@ public class SamuraiBoss extends GameCharacter
         spritesheet = new Spritesheet("samurai_walk_right.png",1,4,4);
         walkRight = new Animation(spritesheet, scaleWidth,scaleHeight);
         walkRight.setSpeed(3);
-        runRight = walkRight;
-        runRight.setSpeed(6);
 
         spritesheet = new Spritesheet("samurai_walk_left.png", 4,1,4);
         walkLeft = new Animation(spritesheet,scaleWidth,scaleHeight);
         walkLeft.setSpeed(3);
-        runLeft = walkLeft;
-        runLeft.setSpeed(6);
 
         spritesheet = new Spritesheet("samurai_idle.png",3,1,3);
         idle = new Animation(spritesheet,scaleWidth,scaleHeight);
@@ -71,21 +68,24 @@ public class SamuraiBoss extends GameCharacter
 
     public void update(GameObjects objects)
     {
-        super.update((GameObjects) objects);
-        if(i<30)
-        {
-            velX = 3;
-            curAnimation = walkRight;
-        }
-        else
-        {
-            velX = -3;
-            curAnimation = walkLeft;
-        }
-        i++;
-        if (i == 60)
-            i=0;
-
+        if(getCurHealth()<=0)
+            GameThread.data.removeObjectWhenSafe(this);
 
     }
+
+    public void attack()
+    {
+        if(calculateDistanceToObject(Player.getActivePlayer()) > 0)
+           curAnimation =  attackRight;
+        else curAnimation =  attackLeft;
+    }
+
+    public void jumpAtPlayer()
+    {
+        if(calculateDistanceToObject(Player.getActivePlayer()) > 0)
+            curAnimation = jumpRight;
+        else curAnimation = jumpLeft;
+
+    }
+
 }
