@@ -109,7 +109,7 @@ public class NinjaShuriken extends InanimateObject {
                 hone = true;
                 lastRecordedTime = currentTime;
                 // RESET the delay so that the hone period has a different delay number than the original
-                honeDelay = rand.nextInt(500, 750);
+                honeDelay = 500;
                 honePeriodExhausted = true; // then set the hone period used flag to true so that we cannot use it again
             }
             else { // If we get here it means it's time to shutoff the honing, because the random hone period has ended

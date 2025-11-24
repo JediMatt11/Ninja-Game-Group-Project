@@ -113,9 +113,9 @@ private int attackPower=25;
         specialAttackRight = new Animation(specialRightSheet, (int)(scaleWidth * 1.4), scaleHeight);
         specialAttackRight.setSpeed(100);*/
 
-/*
+    /*
 
-// ====== HEAVY ATTACK (Phase 2) ======
+        // ====== HEAVY ATTACK (Phase 2) ======
         Spritesheet heavyRightSheet = new Spritesheet("boss_attack/boss_heavy_right.png", 3, 1, 3);
         heavyAttackRight = new Animation(heavyRightSheet, (int)(scaleWidth * 1.3), scaleHeight);
         heavyAttackRight.setSpeed(3);
@@ -140,7 +140,17 @@ When it hits 120, it resets to 0 — meaning the boss repeats this same 120-fram
 Attack cooldown (commented out)
 
 The code for managing the delay between attacks (attackCooldown) is present but commented out — so it’s not doing anything right now.
-*/
+
+        // ====== LANCE ATTACKS ======
+        Spritesheet lanceAttackRightSheet = new Spritesheet(
+                "boss_lance/boss_lance_atack_right_sheet.png", 1, 3, 3);
+        attackRangedRight = new Animation(lanceAttackRightSheet, (int)(scaleWidth * 1.2), scaleHeight);
+        attackRangedRight.setSpeed(4);
+
+        Spritesheet lanceAttackLeftSheet = new Spritesheet(
+                "boss_lance/boss_lance_attack_left_sheet.png", 1, 3, 3, false);
+        attackRangedLeft = new Animation(lanceAttackLeftSheet, (int)(scaleWidth * 1.2), scaleHeight);
+        attackRangedLeft.setSpeed(4);*/
     }
 
 
@@ -281,7 +291,9 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     }
 
     private void lanceAttack() {
-
+        curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
+        System.out.println("Boss uses LANCE attack!");
+        attackCooldown = 30;
     }
 
     // put the lance here
