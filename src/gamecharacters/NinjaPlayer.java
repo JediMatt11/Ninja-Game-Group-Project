@@ -11,9 +11,7 @@ import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaPlayerKunai;
 import inputhandlers.NinjaKeyboardHandler;
 
-import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
-import java.util.logging.Handler;
 
 public class NinjaPlayer extends Player
 {
@@ -21,11 +19,33 @@ public class NinjaPlayer extends Player
     private long currentTime;
     private long lastAttackTime = 0;
     private long attackDelay = 500;
+    //added by Yoyo
+    private int coins;
+    private int keys;
+
+    public int getCoins() {return coins;}
+    public void setCoins(int coins)
+    {
+        if (coins > 0)
+            this.coins = coins;
+    }
+
+    public int getKeys() {return keys;}
+    public void setKeys(int keys)
+    {
+        if (keys > 0)
+            this.keys = keys;
+    }
+
     public NinjaPlayer(String name, int x, int y,
                      int scaleWidth, int scaleHeight)
     {
         super(name, x, y, scaleWidth, scaleHeight);
         setType(NinjaGameObjectType.NINJA_PLAYER);
+
+        //added by Yoyo
+        setCoins(0);
+        setKeys(0);
     }
 
     @Override
