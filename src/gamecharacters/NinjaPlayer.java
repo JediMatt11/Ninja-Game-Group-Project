@@ -24,6 +24,23 @@ public class NinjaPlayer extends Player
     private long attackDelay = 500;
     private boolean canClipThroughLedges = true;
     private boolean dropThroughLedge = false;
+    //added by Yoyo
+    private int coins;
+    private int keys;
+
+    public int getCoins() {return coins;}
+    public void setCoins(int coins)
+    {
+        if (coins > 0)
+            this.coins = coins;
+    }
+
+    public int getKeys() {return keys;}
+    public void setKeys(int keys)
+    {
+        if (keys > 0)
+            this.keys = keys;
+    }
 
 
     public NinjaPlayer(String name, int x, int y,
@@ -31,6 +48,10 @@ public class NinjaPlayer extends Player
     {
         super(name, x, y, scaleWidth, scaleHeight);
         setType(NinjaGameObjectType.PLAYER);
+
+        //Added by yoyo
+        setKeys(0);
+        setCoins(0);
     }
 
     @Override

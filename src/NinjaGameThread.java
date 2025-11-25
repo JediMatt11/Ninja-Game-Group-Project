@@ -21,7 +21,6 @@ public class NinjaGameThread extends GameThread
         super(gameObjectFactory);
     }
 
-
     public static void main(String[] args)
     {
         //Put names of objects with no collision here:
