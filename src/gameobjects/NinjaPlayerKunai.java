@@ -1,5 +1,6 @@
 package gameobjects;
 
+import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gameobjects.GameObject;
@@ -23,14 +24,18 @@ public class NinjaPlayerKunai extends ThrownWeapon {
     private Animation staticView;
     private Random rand = new Random();
     private boolean thrownByPlayer;
+    private long ttlStartTime = 0;
+    private int ttlDelay;
 
     public NinjaPlayerKunai(String name, int x, int y, int z, int scaleWidth, int scaleHeight,
-                            boolean thrownByPlayer, GameObject owner, Point startPosition) {
+                            boolean thrownByPlayer, GameObject owner, Point startPosition, int TTL) {
         super(name, x, y, z, scaleWidth, scaleHeight, thrownByPlayer, owner);
         setType(NinjaGameObjectType.NINJA_SHURIKEN);
         this.startPosition = startPosition;
         this.thrownByPlayer = thrownByPlayer;
         this.targetPositon = new Point(MouseHandler.targetX, MouseHandler.targetY);
+        this.ttlDelay = TTL;
+        this.ttlStartTime = System.currentTimeMillis();
         requiresUpdating = true;
         initVelocityVectors();
     }
@@ -67,6 +72,14 @@ public class NinjaPlayerKunai extends ThrownWeapon {
         super.update(objects);
 
         setPosition(getX() + (int)vx, getY() + (int)vy);
+        long currentTime = System.currentTimeMillis();
+
+        // Check if the TTL (Time To Live) has run out
+        if (currentTime > ttlStartTime + ttlDelay) {
+            // If it has then, it is time to delete the object
+            GameThread.data.removeObjectWhenSafe(this);
+            return;
+        }
     }
 
     private void initVelocityVectors() {
