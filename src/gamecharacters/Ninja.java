@@ -285,7 +285,7 @@ public class Ninja extends GameCharacter {
     }
 
     /* Steve: Temporary, used for debugging*/
-    /*public boolean isNinja() { return true; }
+    /* public boolean isNinja() { return true; }
     public void setPosition(int x, int y)
     {
         if (this.getY() != y )
@@ -295,6 +295,14 @@ public class Ninja extends GameCharacter {
     public boolean latch(GameObject platformObject)
     {
         return super.latch(platformObject);
+    }
+
+    public void setInMidAir(boolean onAir)
+    {
+        if (onAir == true)
+            onAir = onAir;
+        super.setInMidAir(onAir);
+
     }*/
     /******/
 }

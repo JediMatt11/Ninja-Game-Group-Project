@@ -24,7 +24,23 @@ public class NinjaPlayer extends Player
     private long attackDelay = 500;
     private boolean canClipThroughLedges = true;
     private boolean dropThroughLedge = false;
+    //added by Yoyo
+    private int coins;
+    private int keys;
 
+    public int getCoins() {return coins;}
+    public void setCoins(int coins)
+    {
+        if (coins > 0)
+            this.coins = coins;
+    }
+
+    public int getKeys() {return keys;}
+    public void setKeys(int keys)
+    {
+        if (keys > 0)
+            this.keys = keys;
+    }
 
     public NinjaPlayer(String name, int x, int y,
                      int scaleWidth, int scaleHeight)
@@ -41,6 +57,9 @@ public class NinjaPlayer extends Player
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
+        //Added by yoyo
+        setKeys(0);
+        setCoins(0);
     }
 
     @Override
@@ -186,7 +205,7 @@ public class NinjaPlayer extends Player
     }
 
     /* Temporary used for debugging*/
-    //public boolean isNinja() { return true;}
+    public boolean isNinja() { return true;}
     public void setPosition(int x, int y)
     {
         if (x != getX())
