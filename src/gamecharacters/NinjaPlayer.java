@@ -11,6 +11,7 @@ import gameframework.inputhandlers.KeyboardHandler;
 import gameframework.inputhandlers.MouseHandler;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaPlayerKunai;
+import gameobjects.NinjaShuriken;
 import inputhandlers.NinjaKeyboardHandler;
 
 import java.awt.event.KeyEvent;
@@ -25,7 +26,7 @@ public class NinjaPlayer extends Player
     private long attackDelay = 500;
     private boolean canClipThroughLedges = true;
     private boolean dropThroughLedge = false;
-    private int meleeDamage = 50;
+    private final int MELEEDAMAGE = 50;
     //added by Yoyo
     private int coins;
     private int keys;
@@ -67,6 +68,7 @@ public class NinjaPlayer extends Player
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
+        setDamage(MELEEDAMAGE);
         //Added by yoyo
         setKeys(0);
         setCoins(0);
@@ -145,7 +147,8 @@ public class NinjaPlayer extends Player
 
     @Override
     public boolean handleObjectCollision(GameObject object){
-        if(object.getType() == NinjaGameObjectType.NINJA_SHURIKEN){
+        if(object.getType() == NinjaGameObjectType.NINJA_SHURIKEN || object.getType() == NinjaGameObjectType.SKELETON_BONE || object.getType() == NinjaGameObjectType.PEA_PROJECTILE){
+            setCurHealth(getCurHealth() - object.getDamage());
             GameThread.data.removeObjectWhenSafe(object);
         }
 
@@ -261,10 +264,6 @@ public class NinjaPlayer extends Player
         if (x < getX() - 30)
             x = x;
         super.setPosition(x, y);
-    }
-
-    public int getMeleeDamage() {
-        return meleeDamage;
     }
     /********/
 }
