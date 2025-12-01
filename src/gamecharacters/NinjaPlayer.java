@@ -149,6 +149,8 @@ public class NinjaPlayer extends Player
     public boolean handleObjectCollision(GameObject object){
         if(object.getType() == NinjaGameObjectType.NINJA_SHURIKEN || object.getType() == NinjaGameObjectType.SKELETON_BONE || object.getType() == NinjaGameObjectType.PEA_PROJECTILE){
             setCurHealth(getCurHealth() - object.getDamage());
+            /*System.out.println("\n\n" + object.getDamage() + " has been received, new health is: " + getCurHealth() +
+                     " The object that hit was NinjaGameObjectType: " + object.getType() + "\n\n");*/
             GameThread.data.removeObjectWhenSafe(object);
         }
 
