@@ -1,6 +1,7 @@
 package gamecharacters;
 
 
+
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
@@ -11,6 +12,8 @@ import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameframework.sound.GameAudio;
 import gameobjects.NinjaGameObjectType;
+import gameobjects.BossLance;
+import java.awt.Point;
 
 import gameobjects.NinjaPlayerKunai;
 
@@ -38,6 +41,7 @@ public class LevelBoss extends GameCharacter
     private Animation heavyAttackLeft, heavyAttackRight;
     private Animation specialAttackLeft, specialAttackRight;
     private Animation idleDying;
+    private Animation attackRangedLeft, getAttackRangedRight;
 
 
 
@@ -78,6 +82,7 @@ public class LevelBoss extends GameCharacter
         idleDying = new Animation(idleDyingSheet, scaleWidth, scaleHeight);
         idleDying.setSpeed(5);
         idleDying.runOnlyOnce();
+        idleDying.linkSoundEffect("BossDeath.wav", true, false);
 
 
 // Walk right animation (temporarily we can reuse attack sprite if needed)
@@ -143,7 +148,7 @@ When it hits 120, it resets to 0 — meaning the boss repeats this same 120-fram
 Attack cooldown (commented out)
 
 The code for managing the delay between attacks (attackCooldown) is present but commented out — so it’s not doing anything right now.
-
+*/
         // ====== LANCE ATTACKS ======
         Spritesheet lanceAttackRightSheet = new Spritesheet(
                 "boss_lance/boss_lance_atack_right_sheet.png", 1, 3, 3);
@@ -153,7 +158,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         Spritesheet lanceAttackLeftSheet = new Spritesheet(
                 "boss_lance/boss_lance_attack_left_sheet.png", 1, 3, 3, false);
         attackRangedLeft = new Animation(lanceAttackLeftSheet, (int)(scaleWidth * 1.2), scaleHeight);
-        attackRangedLeft.setSpeed(4);*/
+        attackRangedLeft.setSpeed(4);
     }
 
 
@@ -258,6 +263,10 @@ The code for managing the delay between attacks (attackCooldown) is present but 
             case 3:
                 if (rng < 0.8) specialAttack();
                 break;
+
+            case 4:
+                if(rng < 0.3) lanceAttack();
+                break;
         }
     }
 
@@ -282,8 +291,6 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
         // Attack cooldown — adjust to control frequency
         attackCooldown = 40;
-
-
     }
 
     private void heavyAttack() {
@@ -302,18 +309,53 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     }
 
     private void lanceAttack() {
-        curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
-        System.out.println("Boss uses LANCE attack!");
-        attackCooldown = 30;
+        if (direction == Direction.LEFT && attackRangedLeft != null) {
+            curAnimation = attackRangedLeft;
+        }
+        else if(attackRangedRight != null) {
+            curAnimation = attackRangedRight;
+        }
+        else{
+            curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
+        }
+
+        GameObject lance = spawnLance();
+
+        if(lance != null) {
+            GameThread.data.addObjectWhenSafe(lance);
+        }
+
+        attackCooldown = 60;
     }
 
-    // put the lance here
-    private GameObject spawnLance(){
-        return null;
+    private GameObject spawnLance() {
+        Player player = Player.getActivePlayer();
+        if(player == null){
+            return null;
+        }
+
+        int startX;
+        if(direction == Direction.RIGHT){
+            startX = getX() + getBounds().width;
+        }
+        else{
+            startX = getX();
+        }
+
+        int startY = getY() + getBounds().height / 2;
+
+        int targetX = player.getX() + player.getBounds().width / 2;
+        int targetY = player.getX() + player.getBounds().width / 2;
+
+        Point target = new Point(targetX, targetY);
+
+        int ttlMs = 3500;
+
+        int projWidth = 50;
+        int projHeight = 50;
+
+        return new BossLance("boss_lance", startX, startY, 5, projWidth, projHeight, target, ttlMs);
     }
-
-
-
 
 
 
