@@ -10,6 +10,7 @@ public class Coin extends Collectible
     public Coin(String name, int x, int y, int z, int scaleWidth, int scaleHeight)
     {
         super(name, x, y, z, scaleWidth, scaleHeight);
+        setGravity(0);
         score_value = DEFAULT_SCORE_VALUE;
     }
 
