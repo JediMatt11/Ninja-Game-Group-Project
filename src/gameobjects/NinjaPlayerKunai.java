@@ -30,7 +30,7 @@ public class NinjaPlayerKunai extends ThrownWeapon {
     public NinjaPlayerKunai(String name, int x, int y, int z, int scaleWidth, int scaleHeight,
                             boolean thrownByPlayer, GameObject owner, Point startPosition, int TTL) {
         super(name, x, y, z, scaleWidth, scaleHeight, thrownByPlayer, owner);
-        setType(NinjaGameObjectType.NINJA_SHURIKEN);
+        setType(NinjaGameObjectType.NINJA_PLAYER_KUNAI);
         this.startPosition = startPosition;
         this.thrownByPlayer = thrownByPlayer;
         this.targetPositon = new Point(MouseHandler.targetX, MouseHandler.targetY);
@@ -46,21 +46,6 @@ public class NinjaPlayerKunai extends ThrownWeapon {
         return false;
     }
 
-    public void initializeAnimations(){
-//        Spritesheet emptySpritesheet = new Spritesheet("kunai.png",
-//                1, 1, 1, false);
-//        Animation empty = new Animation(emptySpritesheet, scaleWidth, scaleHeight); // ISSUE IS HOW IMAGE IS HANDLED WITHIN SPRITESHEET
-//        empty.setSpeed(0);
-//        disappear = empty;
-//
-//        Spritesheet staticSpritesheet = new Spritesheet("kunai.png",
-//                1, 1, 1, false);
-//        Animation staticImage = new Animation(staticSpritesheet, scaleWidth, scaleHeight);
-//        empty.setSpeed(0);
-//        staticView = staticImage;
-//        curAnimation = staticImage;
-    };
-
     @Override
     public boolean isUnmovable() {
         return false;
@@ -73,6 +58,16 @@ public class NinjaPlayerKunai extends ThrownWeapon {
 
         setPosition(getX() + (int)vx, getY() + (int)vy);
         long currentTime = System.currentTimeMillis();
+
+        for (GameObject other : objects) {
+            if (other == this) continue;
+
+            // check collision with walls/solid objects (inanimate objects)
+            if (other.isInanimate() && getBounds().intersects(other.getBounds())) {
+                GameThread.data.removeObjectWhenSafe(this);
+                return;
+            }
+        }
 
         // Check if the TTL (Time To Live) has run out
         if (currentTime > ttlStartTime + ttlDelay) {

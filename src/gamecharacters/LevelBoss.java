@@ -150,15 +150,15 @@ Attack cooldown (commented out)
 The code for managing the delay between attacks (attackCooldown) is present but commented out — so it’s not doing anything right now.
 */
         // ====== LANCE ATTACKS ======
-        //Spritesheet lanceAttackRightSheet = new Spritesheet(
-          //      "boss_lance/boss_lance_atack_right_sheet.png", 1, 3, 3);
-        //attackRangedRight = new Animation(lanceAttackRightSheet, (int)(scaleWidth * 1.2), scaleHeight);
-        //attackRangedRight.setSpeed(4);
+        Spritesheet lanceAttackRightSheet = new Spritesheet(
+                "boss_lance/boss_lance_atack_right_sheet.png", 1, 3, 3);
+        attackRangedRight = new Animation(lanceAttackRightSheet, (int)(scaleWidth * 1.2), scaleHeight);
+        attackRangedRight.setSpeed(4);
 
-        //Spritesheet lanceAttackLeftSheet = new Spritesheet(
-          //      "boss_lance/boss_lance_attack_left_sheet.png", 1, 3, 3, false);
-        //attackRangedLeft = new Animation(lanceAttackLeftSheet, (int)(scaleWidth * 1.2), scaleHeight);
-        //attackRangedLeft.setSpeed(4);
+        Spritesheet lanceAttackLeftSheet = new Spritesheet(
+                "boss_lance/boss_lance_attack_left_sheet.png", 1, 3, 3, false);
+        attackRangedLeft = new Animation(lanceAttackLeftSheet, (int)(scaleWidth * 1.2), scaleHeight);
+        attackRangedLeft.setSpeed(4);
     }
 
 

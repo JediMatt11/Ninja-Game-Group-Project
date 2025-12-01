@@ -218,7 +218,7 @@ public class NinjaPlayer extends Player
         keyList.add(key);
     }
 
-    public static boolean useKey()
+    private static boolean useKey()
     {
         if (!keyList.isEmpty())
         {

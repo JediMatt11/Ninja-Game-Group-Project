@@ -13,28 +13,24 @@ import gameobjects.PeaProjectile;
 import java.awt.image.BufferedImage;
 
 public class PeaShooterBoss extends GameCharacter {
-    
-    private long lastSwitchTime;
-    private static final long SWITCH_DELAY = 3000; 
+    private boolean isDead = false;
 
     // shooting
     private long lastShootTime;
-    private static final long SHOOT_DELAY = 1000 ; 
+    private static final long SHOOT_DELAY = 1000 ;
     private static final float PROJECTILE_SPEED = 6.0f ;
     private static final float TRACKING_RANGE = 400.0f; // Max distance to track player
-
-    // position tracking
-    private int currentPosition = 0; 
-    private static final int NUM_POSITIONS = 5;
 
     // diagonal animations
     private Animation attackUpRight;
     private Animation attackUpLeft;
 
+    // death animation
+    private Animation idleDead;
+
     public PeaShooterBoss(String name, int x, int y, int z, int scaleWidth, int scaleHeight) {
         super(name, NinjaGameObjectType.PEASHOOTER_MINI_BOSS, x, y, scaleWidth, scaleHeight);
         System.out.println("PeaShooterBoss created at position: " + x + ", " + y);
-        lastSwitchTime = System.currentTimeMillis();
         lastShootTime = System.currentTimeMillis();
     }
 
@@ -74,44 +70,52 @@ public class PeaShooterBoss extends GameCharacter {
         spritesheet = new Spritesheet("peashooter_attack/peashooter_left.png", 1, 1, 1);
         attackLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
 
+        // dead
+        spritesheet = new Spritesheet(("peashooter_attack/peashooter_dead.png"), 1, 1, 1);
+        idleDead = new Animation(spritesheet, scaleWidth, scaleHeight);
+
         curAnimation = idle;
     }
 
     public void update(GameObjects objects) {
+        if (isDead) {
+            curAnimation = idleDead;
+            return;
+        }
+
         super.update(objects);
 
         velX = 0;
         velY = 0;
 
         long currentTime = System.currentTimeMillis();
-        shoot();
 
         // projectile shooting
-//        if (currentTime - lastShootTime >= SHOOT_DELAY) {
-//            shoot();
-//            lastShootTime = currentTime;
-//        }
+        if (currentTime - lastShootTime >= SHOOT_DELAY) {
+            shoot();
+            lastShootTime = currentTime;
+        }
     }
 
     private void shoot() {
         // Get the active player
         gameframework.gamecharacters.Player player = gameframework.gamecharacters.Player.getActivePlayer();
-        if (player == null) return; 
-        
-        
+        if (player == null) return;
+
+
         int px = getX() + (scaleWidth / 2) - 6;
         int py = getY() + (scaleHeight / 2) - 6;
-        
+
         int playerCenterX = player.getX() + (player.getBounds().width / 2);
         int playerCenterY = player.getY() + (player.getBounds().height / 2);
-        
+
         float dx = (float)(playerCenterX - (getX() + scaleWidth / 2));
         float dy = (float)(playerCenterY - (getY() + scaleHeight / 2));
-        
+
         // Calculate distance to player
         float distance = (float) Math.sqrt(dx * dx + dy * dy);
         if (distance == 0) return; // player is at same position
-        
+
         // Check if player is within tracking range
         if (distance > TRACKING_RANGE) {
             // Player is out of range, return to idle animation
@@ -121,62 +125,96 @@ public class PeaShooterBoss extends GameCharacter {
 
         float vx = (dx / distance) * PROJECTILE_SPEED;
         float vy = (dy / distance) * PROJECTILE_SPEED;
-        
+
         // Update animation to face the player
         updateAnimationTowardsPlayer(dx, dy);
+
+        spawnPeaProjectile(dx, dy, distance);
     }
-    
+
+    private void spawnPeaProjectile(float dx, float dy, float distance) {
+        // get the player
+        gameframework.gamecharacters.Player player = gameframework.gamecharacters.Player.getActivePlayer();
+        if (player == null) return;
+
+        // normalize direction
+        float vx = (dx / distance) * PROJECTILE_SPEED;
+        float vy = (dy / distance) * PROJECTILE_SPEED;
+
+        // spawn position at a center of boss
+        int spawnX = getX() + (scaleWidth / 2) - 15; // -15 to center the 30px pea
+        int spawnY = getY() + (scaleHeight / 2) - 15;
+
+        // create and add projectile
+        PeaProjectile pea = new PeaProjectile("pea_projectile", spawnX, spawnY, 5, 30, 30, player);
+
+        GameThread.data.addObjectWhenSafe(pea);
+        System.out.println("PeaShooter fired projectile at player!");
+    }
+
     private void updateAnimationTowardsPlayer(float dx, float dy) {
         double angle = Math.atan2(dy, dx);
         double degrees = Math.toDegrees(angle);
-        
+
         if (degrees < 0) degrees += 360;
-        
+
         // Choose animation based on angle (8 directions, but we only have 5)
         if (degrees >= 337.5 || degrees < 22.5) {
-            curAnimation = attackRight; 
+            curAnimation = attackRight;
         } else if (degrees >= 22.5 && degrees < 67.5) {
-            curAnimation = attackUpRight; 
+            curAnimation = attackUpRight;
         } else if (degrees >= 67.5 && degrees < 112.5) {
             curAnimation = attackUp;
         } else if (degrees >= 112.5 && degrees < 157.5) {
-            curAnimation = attackUpLeft; 
+            curAnimation = attackUpLeft;
         } else if (degrees >= 157.5 && degrees < 202.5) {
-            curAnimation = attackLeft; 
+            curAnimation = attackLeft;
         } else if (degrees >= 202.5 && degrees < 247.5) {
-            curAnimation = attackUpLeft; 
+            curAnimation = attackUpLeft;
         } else if (degrees >= 247.5 && degrees < 292.5) {
-            curAnimation = attackUp; 
+            curAnimation = attackUp;
         } else {
-            curAnimation = attackUpRight; 
+            curAnimation = attackUpRight;
         }
     }
 
-    private void switchPositions() {
-        // cycle through positions
-        currentPosition++;
-        if (currentPosition >= NUM_POSITIONS) {
-            currentPosition = 0;
-        }
+    @Override
+    public boolean shouldIgnoreCollisionWith(GameObject other) {
+        boolean shouldIgnore = false;
 
-        // update animation based on the current position
-        switch (currentPosition) {
-            case 0: // Right
-                curAnimation = attackRight;
-                break;
-            case 1: // UpRight
-                curAnimation = attackUpRight;
-                
-                break;
-            case 2: // Up
-                curAnimation = attackUp;
-                break;
-            case 3: // UpLeft
-                curAnimation = attackUpLeft;
-                break;
-            case 4: // Left
-                curAnimation = attackLeft;
+        switch (other.getType()) {
+            case NinjaGameObjectType.PEA_PROJECTILE:
+                shouldIgnore = true;  // doesn't collide with own projectiles
                 break;
         }
+        return shouldIgnore;
+    }
+
+    public void takeDamage(int damage) {
+        setCurHealth(getCurHealth() - damage);
+
+        if (getCurHealth() <= 0) {
+            System.out.println("PeaShooterBoss defeated!");
+            isDead = true;
+        }
+    }
+
+    @Override
+    public boolean handleObjectCollision(GameObject object) {
+        boolean handled = true;
+
+        switch (object.getType()) {
+            case NinjaGameObjectType.NINJA_SHURIKEN:
+                // take damage from player projectiles
+                takeDamage(20);
+                // remove the projectile
+                GameThread.data.removeObjectWhenSafe(object);
+                break;
+
+            default:
+                handled = super.handleObjectCollision(object);
+                break;
+        }
+        return handled;
     }
 }
