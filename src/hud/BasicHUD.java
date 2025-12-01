@@ -36,7 +36,7 @@ public class BasicHUD extends HUDPanel
         g.drawRect(convertToHUDCoords(0, 'X'), convertToHUDCoords(0, 'Y'), 200, 80);
 
         // Draw text
-        g.setFont(new Font("Arial", Font.BOLD, 14));
+        g.setFont(new Font("Times New Roman", Font.BOLD, 14));
         g.setColor(Color.GREEN);
         g.drawString("HUD ACTIVE", convertToHUDCoords(10, 'X'), convertToHUDCoords(20, 'Y'));
         g.setColor(Color.WHITE);

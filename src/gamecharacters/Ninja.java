@@ -212,8 +212,8 @@ public class Ninja extends GameCharacter {
                     assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
                     curAnimation = attackRight;
                     if (currentTime - lastAttackTime >= attackDelay) {
-                        //GameObject newShuriken = spawnShuriken();
-                        //GameThread.data.addObjectWhenSafe(newShuriken);
+                        GameObject newShuriken = spawnShuriken();
+                        GameThread.data.addObjectWhenSafe(newShuriken);
                         lastAttackTime = currentTime;
                     }
                 }
@@ -236,8 +236,8 @@ public class Ninja extends GameCharacter {
                     curAnimation = attackLeft;
                     if (currentTime - lastAttackTime >= attackDelay)
                     {
-                       //GameObject newShuriken = spawnShuriken();
-                       //GameThread.data.addObjectWhenSafe(newShuriken);
+                       GameObject newShuriken = spawnShuriken();
+                       GameThread.data.addObjectWhenSafe(newShuriken);
                        lastAttackTime = currentTime;
                     }
                 }
@@ -285,7 +285,7 @@ public class Ninja extends GameCharacter {
     }
 
     /* Steve: Temporary, used for debugging*/
-    /*public boolean isNinja() { return true; }
+    /* public boolean isNinja() { return true; }
     public void setPosition(int x, int y)
     {
         if (this.getY() != y )
@@ -295,6 +295,14 @@ public class Ninja extends GameCharacter {
     public boolean latch(GameObject platformObject)
     {
         return super.latch(platformObject);
+    }
+
+    public void setInMidAir(boolean onAir)
+    {
+        if (onAir == true)
+            onAir = onAir;
+        super.setInMidAir(onAir);
+
     }*/
     /******/
 }
