@@ -145,6 +145,9 @@ public class NinjaPlayer extends Player
 
     @Override
     public boolean handleObjectCollision(GameObject object){
+        if(object.getType() == NinjaGameObjectType.NINJA_SHURIKEN){
+            GameThread.data.removeObjectWhenSafe(object);
+        }
 
         if(canClipThroughLedges && isLedge(object)){
 
