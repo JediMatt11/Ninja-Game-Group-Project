@@ -121,17 +121,17 @@ public class LevelBoss extends GameCharacter
         specialAttackRight = new Animation(specialRightSheet, (int)(scaleWidth * 1.4), scaleHeight);
         specialAttackRight.setSpeed(100);*/
 
-    /*
+
 
         // ====== HEAVY ATTACK (Phase 2) ======
-        Spritesheet heavyRightSheet = new Spritesheet("boss_attack/boss_heavy_right.png", 3, 1, 3);
+        Spritesheet heavyRightSheet = new Spritesheet("boss_attack/bossHeavyAttackSheetRight.png", 3, 1, 3);
         heavyAttackRight = new Animation(heavyRightSheet, (int)(scaleWidth * 1.3), scaleHeight);
         heavyAttackRight.setSpeed(3);
 
-        Spritesheet heavyLeftSheet = new Spritesheet("boss_attack/boss_heavy_left.png", 3, 1, 3, false);
+        Spritesheet heavyLeftSheet = new Spritesheet("boss_attack/bossHeavyAttackSheetLeft.png", 3, 1, 3, false);
         heavyAttackLeft = new Animation(heavyLeftSheet, (int)(scaleWidth * 1.3), scaleHeight);
         heavyAttackLeft.setSpeed(3);
-
+/*
         The movement & behavior cycle
 
 The boss uses a counter called frameCounter to decide what to do over time.
@@ -294,7 +294,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     }
 
     private void heavyAttack() {
-        curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
+        curAnimation = (direction == Direction.LEFT) ? heavyAttackLeft : heavyAttackRight;
         System.out.println("Boss HEAVY attack (" + attackPower + " dmg)");
         //System.out.println("Boss uses HEAVY attack!");
         attackCooldown = 80;
