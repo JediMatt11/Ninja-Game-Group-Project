@@ -220,7 +220,14 @@ public class NinjaPlayer extends Player
     }
 
     private GameObject spawnKunai(){
-        return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
+        if (MouseHandler.targetX > ninjaPlayer.getX()){
+            return new NinjaPlayerKunai("kunai_right.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
+        }
+        if (MouseHandler.targetX < ninjaPlayer.getX()){
+            return new NinjaPlayerKunai("kunai_left.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
+        }
+        else
+            return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
     }
 
     public static void addKey(Collectible key)
