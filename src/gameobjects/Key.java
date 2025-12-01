@@ -13,6 +13,7 @@ public class Key extends Collectible
     public Key(String name, int x, int y, int z, int scaleWidth, int scaleHeight)
     {
         super(name, x, y, z, scaleWidth, scaleHeight);
+        setGravity(0);
     }
 
     @Override
