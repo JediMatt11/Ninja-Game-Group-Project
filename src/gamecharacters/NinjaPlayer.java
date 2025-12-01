@@ -25,6 +25,7 @@ public class NinjaPlayer extends Player
     private long attackDelay = 500;
     private boolean canClipThroughLedges = true;
     private boolean dropThroughLedge = false;
+    private int meleeDamage = 50;
     //added by Yoyo
     private int coins;
     private int keys;
@@ -257,6 +258,10 @@ public class NinjaPlayer extends Player
         if (x < getX() - 30)
             x = x;
         super.setPosition(x, y);
+    }
+
+    public int getMeleeDamage() {
+        return meleeDamage;
     }
     /********/
 }

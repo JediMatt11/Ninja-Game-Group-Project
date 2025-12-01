@@ -26,6 +26,7 @@ public class NinjaPlayerKunai extends ThrownWeapon {
     private boolean thrownByPlayer;
     private long ttlStartTime = 0;
     private int ttlDelay;
+    private int damage = 25;
 
     public NinjaPlayerKunai(String name, int x, int y, int z, int scaleWidth, int scaleHeight,
                             boolean thrownByPlayer, GameObject owner, Point startPosition, int TTL) {
@@ -63,7 +64,7 @@ public class NinjaPlayerKunai extends ThrownWeapon {
             if (other == this) continue;
 
             // check collision with walls/solid objects (inanimate objects)
-            if (other.isInanimate() && getBounds().intersects(other.getBounds())) {
+            if (other.isInanimate() && getBounds().intersects(other.getBounds()) && other.getType() != NinjaGameObjectType.NINJA_PLAYER_KUNAI && other.getType() != NinjaGameObjectType.NINJA_SHURIKEN && other.getType() != NinjaGameObjectType.COIN && other.getType() != NinjaGameObjectType.KEY && other.getType() != NinjaGameObjectType.PEA_PROJECTILE) {
                 GameThread.data.removeObjectWhenSafe(this);
                 return;
             }
@@ -93,4 +94,8 @@ public class NinjaPlayerKunai extends ThrownWeapon {
         vx = nx * speed;
         vy = ny * speed;
     };
+
+    public int getDamage() {
+        return damage;
+    }
 }
