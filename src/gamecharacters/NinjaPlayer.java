@@ -4,6 +4,7 @@ import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.Player;
+import gameframework.gameobjects.Collectible;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameframework.inputhandlers.KeyboardHandler;
@@ -28,6 +29,10 @@ public class NinjaPlayer extends Player
     private int coins;
     private int keys;
 
+    //Nate
+    private static int score;
+    private static GameObjects keyList;
+
     public int getCoins() {return coins;}
     public void setCoins(int coins)
     {
@@ -47,6 +52,9 @@ public class NinjaPlayer extends Player
     {
         super(name, x, y, scaleWidth, scaleHeight);
         setType(NinjaGameObjectType.PLAYER);
+        //Nate
+        if (keyList==null)
+            keyList=new GameObjects(false);
     }
 
     @Override
@@ -54,6 +62,7 @@ public class NinjaPlayer extends Player
     {
         //initialize character attributes
         speed = 6;
+        score = 0;
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
@@ -203,6 +212,34 @@ public class NinjaPlayer extends Player
     private GameObject spawnKunai(){
         return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
     }
+
+    public static void addKey(Collectible key)
+    {
+        keyList.add(key);
+    }
+
+    private static boolean useKey()
+    {
+        if (!keyList.isEmpty())
+        {
+            keyList.removeFirst();
+            return true;
+        }
+        return false;
+    }
+
+    public static void addScore(int scoreToAdd){
+        score+=scoreToAdd;
+        //BasicHUD.setScore(score);
+    }
+    public static void removeScore(int scoreToRemove){
+        score-=scoreToRemove;
+        //BasicHUD.setScore(score);
+    }
+    public static int getScore(){
+        return score;
+    }
+
 
     /* Temporary used for debugging*/
     public boolean isNinja() { return true;}
