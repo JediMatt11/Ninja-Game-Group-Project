@@ -82,7 +82,7 @@ public class NinjaPlayer extends Player
         walkRight = new Animation(spritesheet, scaleWidth, scaleHeight);
         walkRight.setSpeed(5);
         runRight = walkRight;
-        runRight.linkSoundEffect("running.wav", true, false);
+        //runRight.linkSoundEffect("running.wav", true, false);
 
         spritesheet = new Spritesheet("ninja_player_walk_left.png", 4, 1, 4, false);
         walkLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
@@ -218,7 +218,7 @@ public class NinjaPlayer extends Player
         keyList.add(key);
     }
 
-    private static boolean useKey()
+    public static boolean useKey()
     {
         if (!keyList.isEmpty())
         {
