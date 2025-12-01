@@ -1,16 +1,23 @@
 package hud;
 
 import gamecharacters.NinjaPlayer;
+import gameframework.GameThread;
 import gameframework.display.GameDisplay;
 import gameframework.display.HUDPanel;
 
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.util.ArrayList;
 
 public class NinjaHUD extends HUDPanel
 {
+    private BufferedImage coinSprite;
+    private BufferedImage keySprite;
+    private Font pixelifySans;
+
     public final int HEART_VALUE = 100;
-    public final int scale = 80;
+    private final int scale = 80;
 
     private NinjaPlayer player;
 
@@ -39,6 +46,11 @@ public class NinjaHUD extends HUDPanel
         initializeHearts();
 
         lastHealth = 0;
+
+        coinSprite=GameThread.resourceManager.loadImageResource("hud/Coin.png","");
+        keySprite = GameThread.resourceManager.loadImageResource("hud/Key.png","");
+
+        pixelifySans = new Font("Pixelify Sans",Font.PLAIN,60);
     }
 
     private void initializeHearts()
@@ -83,7 +95,6 @@ public class NinjaHUD extends HUDPanel
             lastHealth = player.getCurHealth();
 
         }
-
         //draws the hearts
         int xPos = scale;
         for (Heart heart : hearts)
@@ -92,5 +103,22 @@ public class NinjaHUD extends HUDPanel
                     convertToHUDCoords(0, 'Y'), scale, scale, null);
             xPos += scale;
         }
+
+        //sets properties of the text
+        g.setFont(pixelifySans);
+        g.setColor(Color.orange);
+
+        //draws amount of coins a player has.
+        g.drawImage(coinSprite,convertToHUDCoords(0,'X'),
+                convertToHUDCoords(scale+scale/8,'Y'),scale/2,scale/2,null);
+
+        g.drawString(":"+player.getCoins(),convertToHUDCoords(scale/2,'X'),
+                convertToHUDCoords(scale+48,'Y'));
+
+        //draws the amount of keys that the player has
+        g.drawImage(keySprite,convertToHUDCoords(scale+scale,'X'),
+                convertToHUDCoords(scale+scale/8,'Y'),scale,scale/2,null);
+        g.drawString(":"+player.getKeys(),convertToHUDCoords(scale*3,'X'),
+                convertToHUDCoords(scale+48,'Y'));
     }
 }
