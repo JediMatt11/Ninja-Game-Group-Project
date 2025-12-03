@@ -11,6 +11,7 @@ import gameframework.inputhandlers.KeyboardHandler;
 import gameframework.inputhandlers.MouseHandler;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaPlayerKunai;
+import gameobjects.NinjaShuriken;
 import inputhandlers.NinjaKeyboardHandler;
 
 import java.awt.event.KeyEvent;
@@ -25,6 +26,7 @@ public class NinjaPlayer extends Player
     private long attackDelay = 500;
     private boolean canClipThroughLedges = true;
     private boolean dropThroughLedge = false;
+    private final int MELEEDAMAGE = 50;
     //added by Yoyo
     private int coins;
     private int keys;
@@ -66,6 +68,7 @@ public class NinjaPlayer extends Player
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
+        setDamage(MELEEDAMAGE);
         //Added by yoyo
         setKeys(0);
         setCoins(0);
@@ -88,6 +91,7 @@ public class NinjaPlayer extends Player
         walkLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
         walkLeft.setSpeed(5);
         runLeft = walkLeft;
+        //runLeft.linkSoundEffect("running.wav", true, false);
 
         spritesheet = new Spritesheet("ninja_player_walk_left.png", 4, 1, 4, false);
         walkDown = new Animation(spritesheet, scaleWidth, scaleHeight);
@@ -143,6 +147,12 @@ public class NinjaPlayer extends Player
 
     @Override
     public boolean handleObjectCollision(GameObject object){
+        if(object.getType() == NinjaGameObjectType.NINJA_SHURIKEN || object.getType() == NinjaGameObjectType.SKELETON_BONE || object.getType() == NinjaGameObjectType.PEA_PROJECTILE){
+            setCurHealth(getCurHealth() - object.getDamage());
+            /*System.out.println("\n\n" + object.getDamage() + " has been received, new health is: " + getCurHealth() +
+                     " The object that hit was NinjaGameObjectType: " + object.getType() + "\n\n");*/
+            GameThread.data.removeObjectWhenSafe(object);
+        }
 
         if(canClipThroughLedges && isLedge(object)){
 
@@ -210,7 +220,14 @@ public class NinjaPlayer extends Player
     }
 
     private GameObject spawnKunai(){
-        return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
+        if (MouseHandler.targetX > ninjaPlayer.getX()){
+            return new NinjaPlayerKunai("kunai_right.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
+        }
+        if (MouseHandler.targetX < ninjaPlayer.getX()){
+            return new NinjaPlayerKunai("kunai_left.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
+        }
+        else
+            return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
     }
 
     public static void addKey(Collectible key)

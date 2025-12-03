@@ -35,6 +35,9 @@ public class SkeletonBone extends InanimateObject {
     private int speed = 10;
     private Animation disappear;
     private Animation staticView;
+    //Added By Logan
+    private final int DAMAGE = 10;
+    //
 
     private Random rand = new Random();
     public SkeletonBone(String name,
@@ -52,6 +55,9 @@ public class SkeletonBone extends InanimateObject {
         this.targetPosition.y = this.targetPosition.y + TARGET_Y_BUFFER;
 
         setGravity(0);
+        //Added By Logan
+        setDamage(DAMAGE);
+        //
 
         initVelocityVectors();
         initializeAnimations();

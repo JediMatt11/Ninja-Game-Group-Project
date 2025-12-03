@@ -81,6 +81,7 @@ public class NinjaKeyboardHandler extends KeyboardHandler
         }
     }
 
+    @Override
     protected void keyPressedActionHandler(int action, KeyEvent ke, int keyHeldId)
     {
         //Handle corresponding input command
@@ -179,6 +180,7 @@ public class NinjaKeyboardHandler extends KeyboardHandler
         }
     }
 
+    @Override
     protected void keyReleasedActionHandler(int action)
     {
         Player player = Player.getActivePlayer();
