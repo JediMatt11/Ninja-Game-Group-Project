@@ -215,8 +215,8 @@ public class Ninja extends GameCharacter {
                     curAnimation = attackRight;
                     if (currentTime - lastAttackTime >= attackDelay) {
                         GameThread.gameAudio.playClip("NinjaThrow1.wav");
-                        GameObject newShuriken = spawnShuriken();
-                        GameThread.data.addObjectWhenSafe(newShuriken);
+                       // GameObject newShuriken = spawnShuriken();
+                        //GameThread.data.addObjectWhenSafe(newShuriken);
                         lastAttackTime = currentTime;
                     }
                 }
@@ -240,8 +240,8 @@ public class Ninja extends GameCharacter {
                     if (currentTime - lastAttackTime >= attackDelay)
                     {
                        GameThread.gameAudio.playClip("NinjaThrow1.wav");
-                       GameObject newShuriken = spawnShuriken();
-                       GameThread.data.addObjectWhenSafe(newShuriken);
+                       //GameObject newShuriken = spawnShuriken();
+                       //GameThread.data.addObjectWhenSafe(newShuriken);
                        lastAttackTime = currentTime;
                     }
                 }
@@ -250,9 +250,9 @@ public class Ninja extends GameCharacter {
         }
     }
 
-    private GameObject spawnShuriken(){
-        return new NinjaShuriken("shuriken_static.png", getX(), getY(), 5, 50, 50, currentPlayer, 3500);
-    }
+//    private GameObject spawnShuriken(){
+//        return new NinjaShuriken("shuriken_static.png", getX(), getY(), 5, 50, 50, currentPlayer, 3500);
+//    }
 
 
     private boolean isPlayerClose() {

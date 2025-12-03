@@ -109,8 +109,8 @@ public class Skeleton extends GameCharacter {
 
             if (Math.abs(dx) <= 500) {
                 if (currentTime - lastAttackTime >= attackDelay) {
-                    GameObject bone = spawnBone();
-                    GameThread.data.addObjectWhenSafe(bone);
+                    //GameObject bone = spawnBone();
+                    //GameThread.data.addObjectWhenSafe(bone);
                     curAnimation = jump;
                     playingAttackAnimation = true;
 
@@ -125,8 +125,8 @@ public class Skeleton extends GameCharacter {
             playingAttackAnimation = false;
         }
     }
-
-    private GameObject spawnBone() {
-        return new SkeletonBone("bone_static.png", getX(), getY(), 20, 150, 150, ninja.getPosition(), 3500);
-    }
+//
+//    private GameObject spawnBone() {
+//        return new SkeletonBone("bone_static.png", getX(), getY(), 20, 150, 150, ninja.getPosition(), 3500);
+//    }
 }
