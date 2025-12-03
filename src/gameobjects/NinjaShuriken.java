@@ -51,6 +51,9 @@ public class NinjaShuriken extends InanimateObject {
         this.ttlStartTime = System.currentTimeMillis();
 
         setGravity(0);
+        //Added By Logan
+        setDamage(DAMAGE);
+        //
 
         //Added By Logan
         setDamage(DAMAGE);
@@ -59,7 +62,6 @@ public class NinjaShuriken extends InanimateObject {
         // Make buffer adjustments to the target and spawn points
 //        this.targetPositon.x =- TARGET_X_BUFFER;
         this.targetPositon.y = this.targetPositon.y + TARGET_Y_BUFFER;
-
 
         initVelocityVectors();
         initializeAnimations();
@@ -201,7 +203,10 @@ public class NinjaShuriken extends InanimateObject {
 
     @Override
     public boolean handleCollision(GameObject collidingObject) {
-        if (collidingObject == currentPlayer) {
+        // If the object is not one of the category "disable collision" then remove (despawn) the shuriken on touch
+        if (!collidingObject.isDisableCollision()) {
+            if (collidingObject == currentPlayer)
+                GameThread.gameAudio.playClip("EnemyAlert3.wav");
             GameThread.data.removeObjectWhenSafe(this);
             return true;
         }

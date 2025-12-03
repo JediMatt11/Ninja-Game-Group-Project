@@ -38,6 +38,9 @@ public class PeaProjectile extends InanimateObject {
         requiresUpdating = true;
 
         setGravity(0);
+        //Added By Logan
+        setDamage(DAMAGE);
+        //
 
         //Added By Logan
         setDamage(DAMAGE);
