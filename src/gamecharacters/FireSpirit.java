@@ -52,6 +52,10 @@ public class FireSpirit extends GameCharacter {
         walkLeft = new Animation(spritesheet2, scaleWidth, scaleHeight);
         walkLeft.setSpeed(10);
         runLeft = walkLeft;
+
+        Spritesheet spritesheet3 = new Spritesheet("fire_explode.png", 2, 3, 5,false);
+        dieDown = new Animation(spritesheet3, scaleWidth, scaleHeight);
+
     }
 
 
@@ -117,6 +121,7 @@ public class FireSpirit extends GameCharacter {
     }
 
     private void explode() {
+        curAnimation = dieDown;
         if (isDead) return;
 
         isDead = true;
