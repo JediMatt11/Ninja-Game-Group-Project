@@ -72,24 +72,19 @@ public class FireSpirit extends GameCharacter {
 
 
     @Override
-    public void update(GameObjects objects)
-    {
+    public void update(GameObjects objects) {
         //System.out.println("update seen");
         super.update(objects);
-        //homeAndExplode(objects);
+        currentPlayer = Player.getActivePlayer();
 
-        for (GameObject obj : objects) {
-            currentPlayer = Player.getActivePlayer();
-//                System.out.println("found the player!"); // Test debug statement
-            break;
+
+        if (isPlayerClose()) {
+            homeAndExplode(objects);
         }
-
 
         velY = 0;
         i++;
-        if (isPlayerClose()) {
-            homeAndExplode(objects);
-        } else if (i < 60) {
+        if (i < 60) {
             velX = 3;
             curAnimation = walkRight;
             //System.out.println("right");
@@ -108,7 +103,6 @@ public class FireSpirit extends GameCharacter {
         } else {
             i = 0;
         }
-
     }
 
     public void homeAndExplode(GameObjects objects) {
@@ -143,6 +137,35 @@ public class FireSpirit extends GameCharacter {
         System.out.println("FireSpirit exploded!");
         GameThread.data.removeObjectWhenSafe(this);
     }
+
+    public void hometowardsPlayer() // start of the homing method, unfinished
+    {   if (elfPlayer != null)
+    {
+
+        int dx = elfPlayer.getX() - getX();
+        int dy = elfPlayer.getY() - getY();
+
+    }
+    }
+
+    private boolean isPlayerClose() {
+        distanceToPlayer = calculateDistanceToObject(currentPlayer);
+        if (distanceToPlayer <= MAX_CHARACTER_VISION) {
+            return true;
+        } else {
+            return false;
+        }
+    };
+
+    private boolean isPlayerNearby() {
+        distanceToPlayer = calculateDistanceToObject(currentPlayer);
+        if (distanceToPlayer <= MAX_CHARACTER_SENSE) {
+            return true;
+        } else {
+            return false;
+        }
+    };
+
 
 
 }
