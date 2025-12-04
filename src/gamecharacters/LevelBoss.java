@@ -1,7 +1,6 @@
 package gamecharacters;
 
 
-
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
@@ -10,10 +9,7 @@ import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.Direction;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
-import gameframework.sound.GameAudio;
 import gameobjects.NinjaGameObjectType;
-import gameobjects.BossLance;
-import java.awt.Point;
 
 import gameobjects.NinjaPlayerKunai;
 
@@ -29,19 +25,16 @@ public class LevelBoss extends GameCharacter
 {
     private int attackCooldown = 0; // frames until next attack allowed
     private int attackPhase = 1;// 1 = normal, 2 = enraged, etc.
-    private int attackPower=25;
+private int attackPower=25;
 
     private int frameCounter = 0;
     private boolean isDead;
-    private boolean deathSoundPlayed = false;
-
 
 
     // === Boss-specific animations ===
     private Animation heavyAttackLeft, heavyAttackRight;
     private Animation specialAttackLeft, specialAttackRight;
     private Animation idleDying;
-    private Animation attackRangedLeft, getAttackRangedRight;
 
 
 
@@ -82,7 +75,6 @@ public class LevelBoss extends GameCharacter
         idleDying = new Animation(idleDyingSheet, scaleWidth, scaleHeight);
         idleDying.setSpeed(5);
         idleDying.runOnlyOnce();
-        idleDying.linkSoundEffect("BossDeath.wav", true, false);
 
 
 // Walk right animation (temporarily we can reuse attack sprite if needed)
@@ -121,9 +113,9 @@ public class LevelBoss extends GameCharacter
         specialAttackRight = new Animation(specialRightSheet, (int)(scaleWidth * 1.4), scaleHeight);
         specialAttackRight.setSpeed(100);*/
 
-    /*
+/*
 
-        // ====== HEAVY ATTACK (Phase 2) ======
+// ====== HEAVY ATTACK (Phase 2) ======
         Spritesheet heavyRightSheet = new Spritesheet("boss_attack/boss_heavy_right.png", 3, 1, 3);
         heavyAttackRight = new Animation(heavyRightSheet, (int)(scaleWidth * 1.3), scaleHeight);
         heavyAttackRight.setSpeed(3);
@@ -149,16 +141,6 @@ Attack cooldown (commented out)
 
 The code for managing the delay between attacks (attackCooldown) is present but commented out — so it’s not doing anything right now.
 */
-        // ====== LANCE ATTACKS ======
-      //  Spritesheet lanceAttackRightSheet = new Spritesheet(
-             //   "boss_attack/boss_lance_atack_right_sheet.png", 1, 3, 3);
-        //attackRangedRight = new Animation(lanceAttackRightSheet, (int)(scaleWidth * 1.2), scaleHeight);
-       // attackRangedRight.setSpeed(4);
-
-       // Spritesheet lanceAttackLeftSheet = new Spritesheet(
-            //    "boss_attack/boss_lance_attack_left_sheet.png", 1, 3, 3, false);
-      //  attackRangedLeft = new Animation(lanceAttackLeftSheet, (int)(scaleWidth * 1.2), scaleHeight);
-       // attackRangedLeft.setSpeed(4);
     }
 
 
@@ -212,14 +194,6 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         if (getCurHealth() <= 0) {
             isDead = true;
             velX = 0;                    // stop movement immediately
-
-            // Play the death sound ONE TIME
-            if (!deathSoundPlayed) {
-
-                idleDying.linkSoundEffect("BossDeath.wav", true, false);
-                //GameAudio.playSound("BossDeath.wav");
-                deathSoundPlayed = true;
-            }
             curAnimation = idleDying;    // show death animation
             System.out.println(getName() + " has died!");
 
@@ -263,10 +237,6 @@ The code for managing the delay between attacks (attackCooldown) is present but 
             case 3:
                 if (rng < 0.8) specialAttack();
                 break;
-
-            case 4:
-                if(rng < 0.3) lanceAttack();
-                break;
         }
     }
 
@@ -291,6 +261,8 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
         // Attack cooldown — adjust to control frequency
         attackCooldown = 40;
+
+
     }
 
     private void heavyAttack() {
@@ -309,53 +281,16 @@ The code for managing the delay between attacks (attackCooldown) is present but 
     }
 
     private void lanceAttack() {
-        if (direction == Direction.LEFT && attackRangedLeft != null) {
-            curAnimation = attackRangedLeft;
-        }
-        else if(attackRangedRight != null) {
-            curAnimation = attackRangedRight;
-        }
-        else{
-            curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
-        }
 
-        GameObject lance = spawnLance();
-
-        if(lance != null) {
-            GameThread.data.addObjectWhenSafe(lance);
-        }
-
-        attackCooldown = 60;
     }
 
-    private GameObject spawnLance() {
-        Player player = Player.getActivePlayer();
-        if(player == null){
-            return null;
-        }
-
-        int startX;
-        if(direction == Direction.RIGHT){
-            startX = getX() + getBounds().width;
-        }
-        else{
-            startX = getX();
-        }
-
-        int startY = getY() + getBounds().height / 2;
-
-        int targetX = player.getX() + player.getBounds().width / 2;
-        int targetY = player.getX() + player.getBounds().width / 2;
-
-        Point target = new Point(targetX, targetY);
-
-        int ttlMs = 3500;
-
-        int projWidth = 50;
-        int projHeight = 50;
-
-        return new BossLance("boss_lance", startX, startY, 5, projWidth, projHeight, target, ttlMs);
+    // put the lance here
+    private GameObject spawnLance(){
+        return null;
     }
+
+
+
 
 
 
