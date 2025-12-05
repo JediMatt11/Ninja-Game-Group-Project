@@ -9,7 +9,6 @@ import gameframework.gameai.navigation.RangedChaseBehavior;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
-
 import gameobjects.AwarenessIndicator;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.SkeletonBone;
@@ -25,6 +24,7 @@ public class Skeleton extends GameCharacter {
     private long attackDelay = 1200;
     private long currentTime;
     private boolean playingAttackAnimation = false;
+    private boolean wasChasing = false;
 
     // AI components
     private EnemyMovementAI movementAI;
@@ -120,10 +120,17 @@ public class Skeleton extends GameCharacter {
             }
         } else {
             setSpeed(3);
+            
+            if (wasChasing) {
+                setInMidAir(false);
+            }
+            
             if (velX > 0) curAnimation = walkRight;
             else if (velX < 0) curAnimation = walkLeft;
+            else curAnimation = idle;
             playingAttackAnimation = false;
         }
+        wasChasing = chasing;
     }
 
     private GameObject spawnBone() {
