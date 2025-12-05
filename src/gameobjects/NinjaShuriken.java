@@ -35,6 +35,9 @@ public class NinjaShuriken extends InanimateObject {
     private Animation spin1;
     private Animation spin2;
     private Random rand = new Random();
+    //Added by Logan (DO NOT REMOVE IF YOU ARE GONNA USE THIS, IF YOU DO MAKE SURE TO ADD THE DAMAGE)
+    private final int DAMAGE = 10;
+    //
 
     public NinjaShuriken(String name, int x, int y, int z, int scaleWidth, int scaleHeight, GameObject player, int TTL) {
         super(name, x, y, z, scaleWidth, scaleHeight);

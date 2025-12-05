@@ -9,6 +9,8 @@ import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameframework.inputhandlers.KeyboardHandler;
 import gameframework.inputhandlers.MouseHandler;
+import gameframework.sound.GameAudio;
+import gameframework.sound.GameClip;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaPlayerKunai;
 import gameobjects.NinjaShuriken;
@@ -27,6 +29,7 @@ public class NinjaPlayer extends Player
     private boolean canClipThroughLedges = true;
     private boolean dropThroughLedge = false;
     private final int MELEEDAMAGE = 50;
+    private GameAudio gameAudio = new GameAudio();
     //added by Yoyo
     private int coins;
     private int keys;
@@ -104,7 +107,8 @@ public class NinjaPlayer extends Player
         spritesheet = new Spritesheet("ninja_player_attack_right.png", 2, 1, 2);
         attackRight = new Animation(spritesheet, scaleWidth, scaleHeight);
         attackRight.setSpeed(4);
-        attackRight.setRunTimes(4);
+        attackRight.setRunTimes(1);
+        attackRight.linkSoundEffect("player-melee-attack.wav", true, false);
 
         if(NinjaKeyboardHandler.getDirection() == 2)
             spritesheet = new Spritesheet("ninja_player_jump_right.png", 1, 1, 1);
@@ -152,6 +156,10 @@ public class NinjaPlayer extends Player
             /*System.out.println("\n\n" + object.getDamage() + " has been received, new health is: " + getCurHealth() +
                      " The object that hit was NinjaGameObjectType: " + object.getType() + "\n\n");*/
             GameThread.data.removeObjectWhenSafe(object);
+            if(getCurHealth() <= 0){
+                GameThread.data.removeObjectWhenSafe(ninjaPlayer);
+                gameAudio.playClip("game-over.wav", false);
+            } else gameAudio.playClip("death-hit-sound.wav", false);
         }
 
         if(canClipThroughLedges && isLedge(object)){
