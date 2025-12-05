@@ -35,9 +35,6 @@ public class NinjaShuriken extends InanimateObject {
     private Animation spin1;
     private Animation spin2;
     private Random rand = new Random();
-    //Added By Logan
-    private final int DAMAGE = 10;
-    //
 
     public NinjaShuriken(String name, int x, int y, int z, int scaleWidth, int scaleHeight, GameObject player, int TTL) {
         super(name, x, y, z, scaleWidth, scaleHeight);
@@ -51,13 +48,12 @@ public class NinjaShuriken extends InanimateObject {
         this.ttlStartTime = System.currentTimeMillis();
 
         setGravity(0);
-        //Added By Logan
-        setDamage(DAMAGE);
-        //
 
         // Make buffer adjustments to the target and spawn points
 //        this.targetPositon.x =- TARGET_X_BUFFER;
         this.targetPositon.y = this.targetPositon.y + TARGET_Y_BUFFER;
+
+        GameThread.gameAudio.playClip("NinjaThrow2.wav");
 
         initVelocityVectors();
         initializeAnimations();
@@ -111,6 +107,7 @@ public class NinjaShuriken extends InanimateObject {
         if (currentTime - lastRecordedTime > honeDelay){ // Check if we have passed the initial delay
             if (!honePeriodExhausted) { // Check if the shuriken hone period has already been used
                 // if it has not been used yet, then it's time to use it...
+                GameThread.gameAudio.playClip("NinjaHone1.wav");
                 hone = true;
                 lastRecordedTime = currentTime;
                 // RESET the delay so that the hone period has a different delay number than the original
