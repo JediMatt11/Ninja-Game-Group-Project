@@ -53,6 +53,7 @@ public class NinjaShuriken extends InanimateObject {
 //        this.targetPositon.x =- TARGET_X_BUFFER;
         this.targetPositon.y = this.targetPositon.y + TARGET_Y_BUFFER;
 
+        GameThread.gameAudio.playClip("NinjaThrow2.wav");
 
         initVelocityVectors();
         initializeAnimations();
@@ -106,6 +107,7 @@ public class NinjaShuriken extends InanimateObject {
         if (currentTime - lastRecordedTime > honeDelay){ // Check if we have passed the initial delay
             if (!honePeriodExhausted) { // Check if the shuriken hone period has already been used
                 // if it has not been used yet, then it's time to use it...
+                GameThread.gameAudio.playClip("NinjaHone1.wav");
                 hone = true;
                 lastRecordedTime = currentTime;
                 // RESET the delay so that the hone period has a different delay number than the original
@@ -194,7 +196,10 @@ public class NinjaShuriken extends InanimateObject {
 
     @Override
     public boolean handleCollision(GameObject collidingObject) {
-        if (collidingObject == currentPlayer) {
+        // If the object is not one of the category "disable collision" then remove (despawn) the shuriken on touch
+        if (!collidingObject.isDisableCollision()) {
+            if (collidingObject == currentPlayer)
+                GameThread.gameAudio.playClip("EnemyAlert3.wav");
             GameThread.data.removeObjectWhenSafe(this);
             return true;
         }

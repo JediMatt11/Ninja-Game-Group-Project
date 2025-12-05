@@ -5,6 +5,7 @@ import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.Player;
+import gameframework.gameobjects.Direction;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.AwarenessIndicator;
@@ -81,7 +82,7 @@ public class Ninja extends GameCharacter {
         Spritesheet spritesheetIdle = new Spritesheet("ninja_idle.png",
                 1, 1, 1, false);
         idle = new Animation(spritesheetIdle, scaleWidth, scaleHeight);
-        idle.setSpeed(5);
+        idle.setSpeed(0);
     }
 
     public void update(GameObjects objects) {
@@ -165,6 +166,7 @@ public class Ninja extends GameCharacter {
                     moveDelay = rand.nextInt(2000);
                     lastMoveTime = currentTime;
                     stop();
+                    targetVelX = 0;
                     curAnimation = idle;
                 }
 
@@ -285,7 +287,7 @@ public class Ninja extends GameCharacter {
     }
 
     /* Steve: Temporary, used for debugging*/
-    /* public boolean isNinja() { return true; }
+    /*public boolean isNinja() { return true; }
     public void setPosition(int x, int y)
     {
         if (this.getY() != y )
@@ -295,14 +297,6 @@ public class Ninja extends GameCharacter {
     public boolean latch(GameObject platformObject)
     {
         return super.latch(platformObject);
-    }
-
-    public void setInMidAir(boolean onAir)
-    {
-        if (onAir == true)
-            onAir = onAir;
-        super.setInMidAir(onAir);
-
     }*/
     /******/
 }
