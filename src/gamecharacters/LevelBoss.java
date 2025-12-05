@@ -375,16 +375,16 @@ public void updateAttackPower() {
                 knockback(go.getPosition().x < getPosition().x);//go.getDirection().compareTo(this.getDirection()) > 0);
                 // When boss collides with player, trigger an attack
                 handleCollision(go);
-                takeDamage(50);// Resolve overlap (prevents clipping)
+                takeDamage(5);// Resolve overlap (prevents clipping)
                 performAttack();      // Decide what kind of attack to do
                 break;
 // have it takeDamage with the star
 
-            case NinjaGameObjectType.NINJA_SHURIKEN:
+            case NinjaGameObjectType.NINJA_PLAYER_KUNAI:
                 // If the boss is hit by a player attack, take damage
                 handleCollision(go);
                 System.out.println("Boss hit by kunai!");
-                takeDamage(10);       // You can adjust the damage value or read it from the attack
+                takeDamage(25);       // You can adjust the damage value or read it from the attack
                 performAttack();      // Recalculate attack phase after taking damage
                 break;
 
