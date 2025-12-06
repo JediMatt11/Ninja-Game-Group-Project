@@ -1,19 +1,15 @@
 package gamecharacters;
 
-import gameframework.GameData;
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
-import gameframework.gameai.navigation.EnemyPathing;
-import gameframework.gameai.navigation.GroundPathingEnemy;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
 
-import java.util.LinkedList;
-import java.util.Objects;
+
 
 public class SamuraiBoss extends GameCharacter
 {
@@ -23,7 +19,6 @@ public class SamuraiBoss extends GameCharacter
     private boolean canSeePlayer;
     private final int PATROL_WAIT_TIMER = 500;
     private int patrol_timer;
-    private boolean patrol_left;
     private int stored_x_position;
     private int frame_count;
     private final int JUMP_COOLDOWN = 10000;
@@ -44,11 +39,9 @@ public class SamuraiBoss extends GameCharacter
         curAnimation = idle;
         canSeePlayer=false;
         patrol_timer=0;
-        patrol_left = true;
         stored_x_position = getX();
         frame_count = 0;
         last_jump_used = 0;
-        jumpImpulse = 5;
     }
 
     @Override
@@ -127,9 +120,12 @@ public class SamuraiBoss extends GameCharacter
         {
             if (getDistanceFromPlayer()>JUMP_RANGE && (System.currentTimeMillis()-last_jump_used) > JUMP_COOLDOWN)
             {
+                System.out.println("Jump");
+                System.out.println(System.currentTimeMillis()-last_jump_used);
                 last_jump_used = System.currentTimeMillis();
                 jumpAtPlayer();
             }
+            System.out.println(velY);
         }
         stored_x_position = getX();
 
@@ -152,22 +148,26 @@ public class SamuraiBoss extends GameCharacter
 
     public void attack()
     {
-        if(Player.getActivePlayer().getX() > getX())
-            curAnimation =  attackRight;
-        else curAnimation =  attackLeft;
+        //if(Player.getActivePlayer().getX() > getX())
+           // curAnimation =  attackRight;
+       // else curAnimation =  attackLeft;
     }
 
     public void jumpAtPlayer()
     {
+        velY=jumpImpulse;
+        setInMidAir(true);
         if(Player.getActivePlayer().getX() > getX())
         {
-            curAnimation = jumpRight;
-            performJump();
+            changeActiveAnimation(jumpRight,false);
+            System.out.println("\n"+velY+"\n");
+            velX = speed;
         }
         else
         {
-            curAnimation = jumpLeft;
-            performJump();
+            changeActiveAnimation(jumpLeft,false);
+            System.out.println("\n"+velY+"\n");
+            velX = -speed;
         }
 
     }
@@ -175,6 +175,13 @@ public class SamuraiBoss extends GameCharacter
     public double getDistanceFromPlayer()
     {
         return calculateDistanceToObject(Player.getActivePlayer());
+    }
+
+    public boolean latch(GameObject platformObject)
+    {
+        System.out.println("samurai latched to floor.");
+        return super.latch(platformObject);
+
     }
 
 
