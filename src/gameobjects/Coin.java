@@ -19,6 +19,7 @@ public class Coin extends Collectible
     {
         super.collect();
         NinjaPlayer.addScore(score_value);
+        NinjaPlayer.setCoins(NinjaPlayer.getCoins()+1);
     }
 
     public void setScore_value(int new_score_value)

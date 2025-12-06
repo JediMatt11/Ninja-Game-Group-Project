@@ -164,18 +164,18 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
             // Movement & behavior cycle
             if (frameCounter < 20) {
-                velX = speed;
+                setVelX(speed);
                 curAnimation = walkRight;
                 direction = Direction.RIGHT;
             } else if (frameCounter < 40) {
-                velX = -speed;
+                setVelX(-speed);
                 curAnimation = walkLeft;
                 direction = Direction.LEFT;
             } else if (frameCounter < 60) {
-                velX = 0;
+                setVelX(0);
                 curAnimation = idle;
             } else if (frameCounter == 80) {
-                velX = 0;
+                setVelX(0);
                 curAnimation = idle;
                 performAttack();
             }
@@ -200,7 +200,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
         if (getCurHealth() <= 0) {
             isDead = true;
-            velX = 0;                    // stop movement immediately
+            setVelX(0);                    // stop movement immediately
 
             // Play the death sound ONE TIME
             if (!deathSoundPlayed) {
@@ -249,11 +249,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
                 if (rng < 0.5) heavyAttack();
                 break;
 
-            case 3:
-                if (rng < 0.8) specialAttack();
-                break;
-
-            case 4:
+            case 3 :
                 if(rng < 0.3) lanceAttack();
                 break;
         }
@@ -289,13 +285,6 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         attackCooldown = 80;
     }
 
-    private void specialAttack() {
-        curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
-        System.out.println("Boss SPECIAL attack (" + attackPower + " dmg)");
-
-        //System.out.println("Boss uses SPECIAL attack!");
-        attackCooldown = 100;
-    }
 
     private void lanceAttack() {
         if (direction == Direction.LEFT && attackRangedLeft != null) {
@@ -386,16 +375,16 @@ public void updateAttackPower() {
                 knockback(go.getPosition().x < getPosition().x);//go.getDirection().compareTo(this.getDirection()) > 0);
                 // When boss collides with player, trigger an attack
                 handleCollision(go);
-                takeDamage(50);// Resolve overlap (prevents clipping)
+                takeDamage(5);// Resolve overlap (prevents clipping)
                 performAttack();      // Decide what kind of attack to do
                 break;
 // have it takeDamage with the star
 
-            case NinjaGameObjectType.NINJA_SHURIKEN:
+            case NinjaGameObjectType.NINJA_PLAYER_KUNAI:
                 // If the boss is hit by a player attack, take damage
                 handleCollision(go);
                 System.out.println("Boss hit by kunai!");
-                takeDamage(10);       // You can adjust the damage value or read it from the attack
+                takeDamage(25);       // You can adjust the damage value or read it from the attack
                 performAttack();      // Recalculate attack phase after taking damage
                 break;
 

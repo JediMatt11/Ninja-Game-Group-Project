@@ -77,16 +77,16 @@ public class FireSpirit extends GameCharacter {
             chasePlayer(objects);
         } else {
             // Patrol Logic
-            velY = 0;
+            setVelY(0);
             i++;
             if (i < 60) {
-                velX = 3;
+                setVelX(3);
                 curAnimation = walkRight;
                 if (objects.size() > 13 && collidesWith(objects.get(13))) {
                     i = 61;
                 }
             } else if (i < 120) {
-                velX = -3;
+                setVelX(-3);
                 curAnimation = walkLeft;
                 if (objects.size() > 13 && collidesWith(objects.get(13))) {
                     i = 0;
@@ -103,12 +103,12 @@ public class FireSpirit extends GameCharacter {
         double distance = Math.sqrt(diffX * diffX + diffY * diffY);
 
         if (distance > 0) {
-            velX = (int) Math.round((diffX / distance) * speed);
-            velY = (int) Math.round((diffY / distance) * speed);
+            setVelX((int) Math.round((diffX / distance) * speed));
+            setVelY((int) Math.round((diffY / distance) * speed));
         }
 
-        if (velX > 0) curAnimation = runRight;
-        else if (velX < 0) curAnimation = runLeft;
+        if (getVelX() > 0) curAnimation = runRight;
+        else if (getVelX() < 0) curAnimation = runLeft;
 
         if (distance <= 50) {
             explode();
