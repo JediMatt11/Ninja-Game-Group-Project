@@ -433,7 +433,7 @@
 < 6291 952 13 Skeleton_Enemy 80 91 >
 < 5591 954 13 Skeleton_Enemy 80 91 >
 < 5066 953 13 Skeleton_Enemy 80 91 >
-< 6509 920 15 MiniBoss_1 109 124 >
+< 6509 850 15 MiniBoss_1 109 124 >
 < 6451 1227 3 Spikes_01 81 41 >
 < 6535 1228 3 Spikes_01 81 41 >
 < 6803 1182 3 big-treasure-chest-closed 127 87 >
