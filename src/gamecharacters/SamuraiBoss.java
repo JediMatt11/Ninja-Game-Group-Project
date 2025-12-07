@@ -20,7 +20,7 @@ public class SamuraiBoss extends GameCharacter
     protected Animation jumpLeft;
     protected Animation jumpRight;
     private final int DETECTION_RANGE = 500;
-    private boolean canSeePlayer;
+    private final int ATTACK_RANGE = 250;
     private final int PATROL_WAIT_TIMER = 500;
     private int patrol_timer;
     private boolean patrol_left;
@@ -42,7 +42,6 @@ public class SamuraiBoss extends GameCharacter
         setTotalHealth(200);
         setCurHealth(200);
         curAnimation = idle;
-        canSeePlayer=false;
         patrol_timer=0;
         patrol_left = true;
         stored_x_position = getX();
@@ -76,11 +75,13 @@ public class SamuraiBoss extends GameCharacter
         jumpLeft = new Animation(spritesheet,scaleWidth,scaleHeight);
         jumpLeft.setSpeed(3);
 
-        spritesheet = new Spritesheet("samurai_attack_right.png",1,1,1);
-        attackRight = new Animation(spritesheet,scaleWidth,scaleHeight);
+        spritesheet = new Spritesheet("samurai_sword_attack_right.png",1,7,7);
+        attackRight = new Animation(spritesheet,scaleWidth * 3,scaleHeight * 2);
+        attackRight.setSpeed(6);
 
-        spritesheet = new Spritesheet("samurai_attack_left.png",1,1,1);
-        attackLeft = new Animation(spritesheet,scaleWidth,scaleHeight);
+        spritesheet = new Spritesheet("samurai_sword_attack_left.png",1,7,7);
+        attackLeft = new Animation(spritesheet,scaleWidth * 4,scaleHeight * 4);
+        attackLeft.setSpeed(6);
 
     }
 
@@ -91,14 +92,15 @@ public class SamuraiBoss extends GameCharacter
 
         if(getCurHealth()<=0)
             GameThread.data.removeObjectWhenSafe(this);
-        setCanSeePlayer();
-        if (!canSeePlayer)
+
+        if (!canSeePlayer())
         {
             if (patrol_timer < (PATROL_WAIT_TIMER / 2))
             {
                 velX = -speed;
                 curAnimation = walkLeft;
-            } else
+            }
+            else
             {
                 velX = speed;
                 curAnimation = walkRight;
@@ -125,21 +127,40 @@ public class SamuraiBoss extends GameCharacter
         }
         else
         {
-            if (getDistanceFromPlayer()>JUMP_RANGE && (System.currentTimeMillis()-last_jump_used) > JUMP_COOLDOWN)
+            // Leaving this here for use when jump functionality is ready
+
+            /*if (getDistanceFromPlayer()>JUMP_RANGE && (System.currentTimeMillis()-last_jump_used) > JUMP_COOLDOWN)
             {
                 last_jump_used = System.currentTimeMillis();
                 jumpAtPlayer();
+            }*/
+
+            if (getDistanceFromPlayer() < ATTACK_RANGE) // Swing at the player if they are close enough
+                attack();
+            else // Otherwise move toward the player as long as they are within the detection range
+            {
+                if (Player.getActivePlayer().getX() < getX())
+                {
+                    velX = -speed;
+                    curAnimation = walkLeft;
+                }
+                else
+                {
+                    velX = speed;
+                    curAnimation = walkRight;
+                }
             }
         }
         stored_x_position = getX();
 
     }
 
-    public void setCanSeePlayer()
+    public boolean canSeePlayer()
     {
-        if (getDistanceFromPlayer()<DETECTION_RANGE)
-            canSeePlayer=true;
-        else canSeePlayer=false;
+        if (Player.getActivePlayer().getY() > getY())
+            return false;
+
+        return getDistanceFromPlayer() < DETECTION_RANGE;
     }
 
     public boolean didXValueUpdate(int new_x)
@@ -153,8 +174,9 @@ public class SamuraiBoss extends GameCharacter
     public void attack()
     {
         if(Player.getActivePlayer().getX() > getX())
-            curAnimation =  attackRight;
-        else curAnimation =  attackLeft;
+            curAnimation = attackRight;
+        else
+            curAnimation = attackLeft;
     }
 
     public void jumpAtPlayer()
