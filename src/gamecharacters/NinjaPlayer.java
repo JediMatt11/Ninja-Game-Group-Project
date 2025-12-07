@@ -124,7 +124,7 @@ public class NinjaPlayer extends Player
     @Override
     public Animation getMoveUpAnimation()
     {
-        if (velX < 0)
+        if (getVelX() < 0)
             return walkLeft;
         else return walkRight;
     }
@@ -138,7 +138,7 @@ public class NinjaPlayer extends Player
     @Override
     public Animation getRunUpAnimation()
     {
-        if (velX < 0)
+        if (getVelX() < 0)
             return runLeft;
         else return runRight;
     }
