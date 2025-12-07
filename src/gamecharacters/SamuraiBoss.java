@@ -74,12 +74,12 @@ public class SamuraiBoss extends GameCharacter
         super.update((GameObjects) objects);
         if(i<30)
         {
-            velX = 3;
+            setVelX(3);
             curAnimation = walkRight;
         }
         else
         {
-            velX = -3;
+            setVelX(-3);
             curAnimation = walkLeft;
         }
         i++;

@@ -81,6 +81,7 @@ public class NinjaKeyboardHandler extends KeyboardHandler
         }
     }
 
+   /* @Override
     protected void keyPressedActionHandler(int action, KeyEvent ke, int keyHeldId)
     {
         //Handle corresponding input command
@@ -179,6 +180,7 @@ public class NinjaKeyboardHandler extends KeyboardHandler
         }
     }
 
+    @Override
     protected void keyReleasedActionHandler(int action)
     {
         Player player = Player.getActivePlayer();
@@ -195,14 +197,50 @@ public class NinjaKeyboardHandler extends KeyboardHandler
                     player.stopX();
                 break;
             case HANDLER_MOVE_UP:
-                /*if (!keysHeld.contains(HANDLER_MOVE_DOWN)) //Make sure player isn't trying to move in the opposite direction
-                    player.stopY();*/
+                if (!keysHeld.contains(HANDLER_MOVE_DOWN)) //Make sure player isn't trying to move in the opposite direction
+                    player.stopY();
                 break;
             case HANDLER_MOVE_DOWN:
-                /*if (!keysHeld.contains(HANDLER_MOVE_UP)) //Make sure player isn't trying to move in the opposite direction
+                if (!keysHeld.contains(HANDLER_MOVE_UP)) //Make sure player isn't trying to move in the opposite direction
                     player.stopY();
-                player.setGravity(0.3);*/
+                player.setGravity(0.3);
                 break;
+        }
+    }*/
+
+    @Override
+    protected void keyPressedActionHandler(int action, KeyEvent ke, int keyHeldId)
+    {
+        //Handle corresponding input command
+        Player player = Player.getActivePlayer();
+        keysHeld.add(action);
+
+        switch (action)
+        {
+            case HANDLER_MOVE_DOWN:
+                player.moveDown(ke.isControlDown());
+                player.setGravity(20);
+                break;
+            default:
+                super.keyPressedActionHandler(action, ke, keyHeldId);
+        }
+    }
+
+    @Override
+    protected void keyReleasedActionHandler(int action)
+    {
+        Player player = Player.getActivePlayer();
+        keysHeld.remove(action);
+
+        switch (action)
+        {
+            case HANDLER_MOVE_DOWN:
+                if (!keysHeld.contains(HANDLER_MOVE_UP)) //Make sure player isn't trying to move in the opposite direction
+                    player.stopY();
+                player.setGravity(0.3);
+                break;
+            default:
+                super.keyReleasedActionHandler(action);
         }
     }
 

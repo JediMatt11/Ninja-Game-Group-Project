@@ -5,6 +5,7 @@ import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.Player;
+import gameframework.gameobjects.Direction;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.AwarenessIndicator;
@@ -81,7 +82,7 @@ public class Ninja extends GameCharacter {
         Spritesheet spritesheetIdle = new Spritesheet("ninja_idle.png",
                 1, 1, 1, false);
         idle = new Animation(spritesheetIdle, scaleWidth, scaleHeight);
-        idle.setSpeed(5);
+        idle.setSpeed(0);
     }
 
     public void update(GameObjects objects) {
@@ -165,6 +166,7 @@ public class Ninja extends GameCharacter {
                     moveDelay = rand.nextInt(2000);
                     lastMoveTime = currentTime;
                     stop();
+                    targetVelX = 0;
                     curAnimation = idle;
                 }
 
@@ -212,8 +214,8 @@ public class Ninja extends GameCharacter {
                     assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
                     curAnimation = attackRight;
                     if (currentTime - lastAttackTime >= attackDelay) {
-                        //GameObject newShuriken = spawnShuriken();
-                        //GameThread.data.addObjectWhenSafe(newShuriken);
+                        GameObject newShuriken = spawnShuriken();
+                        GameThread.data.addObjectWhenSafe(newShuriken);
                         lastAttackTime = currentTime;
                     }
                 }
@@ -236,8 +238,8 @@ public class Ninja extends GameCharacter {
                     curAnimation = attackLeft;
                     if (currentTime - lastAttackTime >= attackDelay)
                     {
-                       //GameObject newShuriken = spawnShuriken();
-                       //GameThread.data.addObjectWhenSafe(newShuriken);
+                       GameObject newShuriken = spawnShuriken();
+                       GameThread.data.addObjectWhenSafe(newShuriken);
                        lastAttackTime = currentTime;
                     }
                 }

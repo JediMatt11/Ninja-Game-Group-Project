@@ -1,39 +1,32 @@
 package gameobjects;
-import gamecharacters.ElfPlayer;
-import gameframework.GameThread;
-import gameframework.gameobjects.GameObject;
-import gameframework.gameobjects.InanimateObject;
 
-import java.awt.image.BufferedImage;
+import gamecharacters.NinjaPlayer;
+import gameframework.gameobjects.Collectible;
 
-public class Coin extends InanimateObject
+public class Coin extends Collectible
 {
-    private static final String COIN_IMAGE_NAME = "gold-coin";
-
-    public Coin(int x, int y, int z, int scaleWidth, int scaleHeight)
+    private final int DEFAULT_SCORE_VALUE = 100;
+    private int score_value;
+    public Coin(String name, int x, int y, int z, int scaleWidth, int scaleHeight)
     {
-        super(COIN_IMAGE_NAME, x, y, z, scaleWidth, scaleHeight);
-        setType(NinjaGameObjectType.COIN);
+        super(name, x, y, z, scaleWidth, scaleHeight);
+        setGravity(0);
+        score_value = DEFAULT_SCORE_VALUE;
     }
 
     @Override
-    protected void initializeBaseAnimation(BufferedImage image)
+    public void collect()
     {
-        if (image == null) {
-            image = GameThread.resourceManager.loadImageResource("gold-coin.png", GameThread.getCurrentLevel().getName());
-        }
-        super.initializeBaseAnimation(image);
+        super.collect();
+        NinjaPlayer.addScore(score_value);
+        NinjaPlayer.setCoins(NinjaPlayer.getCoins()+1);
     }
 
-    @Override
-    public boolean isUnmovable()
+    public void setScore_value(int new_score_value)
     {
-        return true;  // coin doesn’t move
+        if (new_score_value>0)
+            score_value = new_score_value;
     }
 
-    @Override
-    public boolean handleObjectCollision(GameObject object)
-    {
-        return true;  // coin does nothing on collision (player handles pickup)
-    }
 }
+

@@ -4,12 +4,16 @@ import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.Player;
+import gameframework.gameobjects.Collectible;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameframework.inputhandlers.KeyboardHandler;
 import gameframework.inputhandlers.MouseHandler;
+import gameframework.sound.GameAudio;
+import gameframework.sound.GameClip;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaPlayerKunai;
+import gameobjects.NinjaShuriken;
 import inputhandlers.NinjaKeyboardHandler;
 
 import java.awt.event.KeyEvent;
@@ -24,13 +28,38 @@ public class NinjaPlayer extends Player
     private long attackDelay = 500;
     private boolean canClipThroughLedges = true;
     private boolean dropThroughLedge = false;
+    private final int MELEEDAMAGE = 50;
+    private GameAudio gameAudio = new GameAudio();
+    //added by Yoyo
+    private static int coins;
+    private int keys;
 
+    //Nate
+    private static int score;
+    private static GameObjects keyList;
+
+    public static int getCoins() {return coins;}
+    public static void setCoins(int newCoins)
+    {
+        if (coins > 0)
+            coins = newCoins;
+    }
+
+    public int getKeys() {return keyList.size();}
+    public void setKeys(int keys)
+    {
+        if (keys > 0)
+            this.keys = keys;
+    }
 
     public NinjaPlayer(String name, int x, int y,
                      int scaleWidth, int scaleHeight)
     {
         super(name, x, y, scaleWidth, scaleHeight);
         setType(NinjaGameObjectType.PLAYER);
+        //Nate
+        if (keyList==null)
+            keyList=new GameObjects(false);
     }
 
     @Override
@@ -38,9 +67,14 @@ public class NinjaPlayer extends Player
     {
         //initialize character attributes
         speed = 6;
+        score = 0;
         setTotalHealth(400);
         setCurHealth(400);
         curAnimation = idle;
+        setDamage(MELEEDAMAGE);
+        //Added by yoyo
+        setKeys(0);
+        setCoins(0);
     }
 
     @Override
@@ -60,6 +94,7 @@ public class NinjaPlayer extends Player
         walkLeft = new Animation(spritesheet, scaleWidth, scaleHeight);
         walkLeft.setSpeed(5);
         runLeft = walkLeft;
+        //runLeft.linkSoundEffect("running.wav", true, false);
 
         spritesheet = new Spritesheet("ninja_player_walk_left.png", 4, 1, 4, false);
         walkDown = new Animation(spritesheet, scaleWidth, scaleHeight);
@@ -72,7 +107,8 @@ public class NinjaPlayer extends Player
         spritesheet = new Spritesheet("ninja_player_attack_right.png", 2, 1, 2);
         attackRight = new Animation(spritesheet, scaleWidth, scaleHeight);
         attackRight.setSpeed(4);
-        attackRight.setRunTimes(4);
+        attackRight.setRunTimes(1);
+        attackRight.linkSoundEffect("player-melee-attack.wav", true, false);
 
         if(NinjaKeyboardHandler.getDirection() == 2)
             spritesheet = new Spritesheet("ninja_player_jump_right.png", 1, 1, 1);
@@ -88,7 +124,7 @@ public class NinjaPlayer extends Player
     @Override
     public Animation getMoveUpAnimation()
     {
-        if (velX < 0)
+        if (getVelX() < 0)
             return walkLeft;
         else return walkRight;
     }
@@ -102,7 +138,7 @@ public class NinjaPlayer extends Player
     @Override
     public Animation getRunUpAnimation()
     {
-        if (velX < 0)
+        if (getVelX() < 0)
             return runLeft;
         else return runRight;
     }
@@ -115,6 +151,16 @@ public class NinjaPlayer extends Player
 
     @Override
     public boolean handleObjectCollision(GameObject object){
+        if(object.getType() == NinjaGameObjectType.NINJA_SHURIKEN || object.getType() == NinjaGameObjectType.SKELETON_BONE || object.getType() == NinjaGameObjectType.PEA_PROJECTILE){
+            setCurHealth(getCurHealth() - object.getDamage());
+            /*System.out.println("\n\n" + object.getDamage() + " has been received, new health is: " + getCurHealth() +
+                     " The object that hit was NinjaGameObjectType: " + object.getType() + "\n\n");*/
+            GameThread.data.removeObjectWhenSafe(object);
+            if(getCurHealth() <= 0){
+                GameThread.data.removeObjectWhenSafe(ninjaPlayer);
+                gameAudio.playClip("game-over.wav", false);
+            } else gameAudio.playClip("death-hit-sound.wav", false);
+        }
 
         if(canClipThroughLedges && isLedge(object)){
 
@@ -182,11 +228,46 @@ public class NinjaPlayer extends Player
     }
 
     private GameObject spawnKunai(){
-        return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
+        if (MouseHandler.targetX > ninjaPlayer.getX()){
+            return new NinjaPlayerKunai("kunai_right.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
+        }
+        if (MouseHandler.targetX < ninjaPlayer.getX()){
+            return new NinjaPlayerKunai("kunai_left.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
+        }
+        else
+            return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
     }
 
+    public static void addKey(Collectible key)
+    {
+        keyList.add(key);
+    }
+
+    private static boolean useKey()
+    {
+        if (!keyList.isEmpty())
+        {
+            keyList.removeFirst();
+            return true;
+        }
+        return false;
+    }
+
+    public static void addScore(int scoreToAdd){
+        score+=scoreToAdd;
+        //BasicHUD.setScore(score);
+    }
+    public static void removeScore(int scoreToRemove){
+        score-=scoreToRemove;
+        //BasicHUD.setScore(score);
+    }
+    public static int getScore(){
+        return score;
+    }
+
+
     /* Temporary used for debugging*/
-    //public boolean isNinja() { return true;}
+    public boolean isNinja() { return true;}
     public void setPosition(int x, int y)
     {
         if (x != getX())

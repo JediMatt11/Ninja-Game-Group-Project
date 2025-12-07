@@ -1,23 +1,27 @@
 package hud;
 
 import gamecharacters.NinjaPlayer;
+import gameframework.GameThread;
 import gameframework.display.GameDisplay;
 import gameframework.display.HUDPanel;
 
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 
 public class NinjaHUD extends HUDPanel
 {
     public final int HEART_VALUE = 100;
-    public final int scale = 80;
 
+    private static BufferedImage COIN_SPRITE;
+    private static BufferedImage KEY_SPRITE;
+    private Font PIXELIFY_SANS;
+
+    private ArrayList<Heart> hearts;
     private NinjaPlayer player;
-
     private int lastHealth;
-
-    private ArrayList <Heart> hearts;
-
 
     public NinjaPlayer getPlayer() {return player;}
     public void setPlayer(NinjaPlayer player)
@@ -39,6 +43,11 @@ public class NinjaHUD extends HUDPanel
         initializeHearts();
 
         lastHealth = 0;
+
+        COIN_SPRITE =GameThread.resourceManager.loadImageResource("hud/Coin.png","");
+        KEY_SPRITE = GameThread.resourceManager.loadImageResource("hud/Key.png","");
+
+        PIXELIFY_SANS = new Font("fonts/PixelifySans.ttf",Font.PLAIN,60);
     }
 
     private void initializeHearts()
@@ -68,12 +77,15 @@ public class NinjaHUD extends HUDPanel
     @Override
     public void displayContents(Graphics g)
     {
+        int scale = 80;
+        int subscale = 48;
+
         if (!isEnabled()) return;
 
         //display item box on screen
         ItemBox box = new ItemBox();
         g.drawImage(box.initializeCurrentItem(),convertToHUDCoords(0,'X'),
-                convertToHUDCoords(0, 'Y'),scale,scale,null);
+                convertToHUDCoords(0, 'Y'), scale, scale,null);
 
         //checks to update the status of hearts and clears the hearts
         if (player.getCurHealth() != lastHealth)
@@ -81,9 +93,7 @@ public class NinjaHUD extends HUDPanel
             hearts.clear();
             initializeHearts();
             lastHealth = player.getCurHealth();
-
         }
-
         //draws the hearts
         int xPos = scale;
         for (Heart heart : hearts)
@@ -92,5 +102,22 @@ public class NinjaHUD extends HUDPanel
                     convertToHUDCoords(0, 'Y'), scale, scale, null);
             xPos += scale;
         }
+
+        //sets properties of the text
+        g.setFont(PIXELIFY_SANS);
+        g.setColor(Color.orange);
+
+        //draws amount of coins a player has.
+        g.drawImage(COIN_SPRITE,convertToHUDCoords(0,'X'),
+                convertToHUDCoords(scale + scale /8,'Y'), scale /2, scale /2,null);
+
+        g.drawString(":"+player.getCoins(),convertToHUDCoords(scale /2,'X'),
+                convertToHUDCoords(scale + subscale,'Y'));
+
+        //draws the amount of keys that the player has
+        g.drawImage(KEY_SPRITE,convertToHUDCoords(scale + scale,'X'),
+                convertToHUDCoords(scale + scale /8,'Y'), scale, scale /2,null);
+        g.drawString(":"+player.getKeys(),convertToHUDCoords(scale *3,'X'),
+                convertToHUDCoords(scale +subscale,'Y'));
     }
 }
