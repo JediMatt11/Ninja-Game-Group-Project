@@ -17,7 +17,7 @@ public class PeaProjectile extends InanimateObject {
     Point startPosition;
     private boolean atBoss = true;
     private boolean atTarget = false;
-    private int speed = 6;
+    private int speed = 8;
     private double vx;
     private double vy;
     //Added By Logan
@@ -178,8 +178,8 @@ public class PeaProjectile extends InanimateObject {
         }
 
          // reduce speed slightly on each bounce
-         // double damping = 0.9; // 90% of original speed after bounce
-         // vx *= damping;
-         // vy *= damping;
+         double damping = 0.85; // 85% of original speed after bounce
+         vx *= damping;
+         vy *= damping;
     }
 }
