@@ -204,9 +204,9 @@ public class PeaShooterBoss extends GameCharacter {
         boolean handled = true;
 
         switch (object.getType()) {
-            case NinjaGameObjectType.NINJA_SHURIKEN:
+            case NinjaGameObjectType.NINJA_PLAYER_KUNAI:
                 // take damage from player projectiles
-                takeDamage(20);
+                takeDamage(object.getDamage());
                 // remove the projectile
                 GameThread.data.removeObjectWhenSafe(object);
                 break;
