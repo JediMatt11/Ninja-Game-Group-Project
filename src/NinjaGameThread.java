@@ -8,6 +8,10 @@ import gameframework.display.GameDisplay;
 import gameframework.gameobjects.GameObjectFactory;
 import gameobjects.NinjaGameObjectFactory;
 import inputhandlers.NinjaKeyboardHandler;
+import gameframework.weapons.Weapon;
+import gameframework.weapons.WeaponFactory;
+import gameweapons.ShurikenFactory;
+//import gameweapons.SpecialStarFactory;
 
 import java.awt.*;
 
@@ -81,6 +85,18 @@ public class NinjaGameThread extends GameThread
         NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
                 130, 130);
         GameThread.addPlayableCharacter(ninjaPlayer, true);
+
+        //RANGED WEAPON TESTING
+        WeaponFactory shurikenFactory = new ShurikenFactory();
+        Weapon shuriken = shurikenFactory.createWeapon(ninjaPlayer);
+        ninjaPlayer.setWeapon(shuriken);
+        GameThread.data.addObjectWhenSafe(shuriken);
+
+        //MELEE WEAPON TESTING
+        /*WeaponFactory specialStarFactory = new SpecialStarFactory();
+        Weapon specialStar = specialStarFactory.createWeapon(ninjaPlayer);
+        ninjaPlayer.setWeapon(specialStar);
+        GameThread.data.addObjectWhenSafe(specialStar);*/
 
         //creates the hud of the game
         NinjaHUD HUD = new NinjaHUD(50,70,500,500,display,ninjaPlayer);

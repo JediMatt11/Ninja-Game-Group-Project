@@ -125,8 +125,8 @@ public class Skeleton extends GameCharacter {
                 setInMidAir(false);
             }
             
-            if (velX > 0) curAnimation = walkRight;
-            else if (velX < 0) curAnimation = walkLeft;
+            if (getVelX() > 0) curAnimation = walkRight;
+            else if (getVelX() < 0) curAnimation = walkLeft;
             else curAnimation = idle;
             playingAttackAnimation = false;
         }

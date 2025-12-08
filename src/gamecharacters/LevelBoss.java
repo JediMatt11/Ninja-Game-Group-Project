@@ -13,6 +13,7 @@ import gameframework.gameobjects.GameObjects;
 import gameframework.sound.GameAudio;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.BossLance;
+import gameobjects.Key;
 import java.awt.Point;
 
 import gameobjects.NinjaPlayerKunai;
@@ -164,18 +165,18 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
             // Movement & behavior cycle
             if (frameCounter < 20) {
-                velX = speed;
+                setVelX(speed);
                 curAnimation = walkRight;
                 direction = Direction.RIGHT;
             } else if (frameCounter < 40) {
-                velX = -speed;
+                setVelX(-speed);
                 curAnimation = walkLeft;
                 direction = Direction.LEFT;
             } else if (frameCounter < 60) {
-                velX = 0;
+                setVelX(0);
                 curAnimation = idle;
             } else if (frameCounter == 80) {
-                velX = 0;
+                setVelX(0);
                 curAnimation = idle;
                 performAttack();
             }
@@ -193,6 +194,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 // this would be called when it gets hit by a player
     public void takeDamage(int damage)
     {
+        Player player = Player.getActivePlayer();
         setCurHealth(getCurHealth() - damage);
 
         // Optional: play a hurt animation
@@ -200,7 +202,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
         if (getCurHealth() <= 0) {
             isDead = true;
-            velX = 0;                    // stop movement immediately
+            setVelX(0);                    // stop movement immediately
 
             // Play the death sound ONE TIME
             if (!deathSoundPlayed) {
@@ -214,7 +216,8 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
             updatePhase();   // <--- REQUIRED
             updateAttackPower();
-
+            if (player instanceof NinjaPlayer)
+                ((NinjaPlayer)player).addKey(new Key("boss_key",-1,-1,-1,0,0));
         }
     }
 

@@ -9,6 +9,8 @@ import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameframework.inputhandlers.KeyboardHandler;
 import gameframework.inputhandlers.MouseHandler;
+import gameframework.sound.GameAudio;
+import gameframework.sound.GameClip;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaPlayerKunai;
 import gameobjects.NinjaShuriken;
@@ -27,22 +29,24 @@ public class NinjaPlayer extends Player
     private boolean canClipThroughLedges = true;
     private boolean dropThroughLedge = false;
     private final int MELEEDAMAGE = 50;
+    private GameAudio gameAudio = new GameAudio();
     //added by Yoyo
     private int coins;
     private int keys;
+    private final int DEFAULT_NINJA_JUMP_IMPULSE=-13;
 
     //Nate
     private static int score;
     private static GameObjects keyList;
 
     public int getCoins() {return coins;}
-    public void setCoins(int coins)
+    public void setCoins(int newCoins)
     {
         if (coins > 0)
-            this.coins = coins;
+            coins = newCoins;
     }
 
-    public int getKeys() {return keys;}
+    public int getKeys() {return keyList.size();}
     public void setKeys(int keys)
     {
         if (keys > 0)
@@ -72,6 +76,8 @@ public class NinjaPlayer extends Player
         //Added by yoyo
         setKeys(0);
         setCoins(0);
+        jumpImpulse = DEFAULT_NINJA_JUMP_IMPULSE;
+
     }
 
     @Override
@@ -104,7 +110,8 @@ public class NinjaPlayer extends Player
         spritesheet = new Spritesheet("ninja_player_attack_right.png", 2, 1, 2);
         attackRight = new Animation(spritesheet, scaleWidth, scaleHeight);
         attackRight.setSpeed(4);
-        attackRight.setRunTimes(4);
+        attackRight.setRunTimes(1);
+        attackRight.linkSoundEffect("player-melee-attack.wav", true, false);
 
         if(NinjaKeyboardHandler.getDirection() == 2)
             spritesheet = new Spritesheet("ninja_player_jump_right.png", 1, 1, 1);
@@ -120,7 +127,7 @@ public class NinjaPlayer extends Player
     @Override
     public Animation getMoveUpAnimation()
     {
-        if (velX < 0)
+        if (getVelX() < 0)
             return walkLeft;
         else return walkRight;
     }
@@ -134,7 +141,7 @@ public class NinjaPlayer extends Player
     @Override
     public Animation getRunUpAnimation()
     {
-        if (velX < 0)
+        if (getVelX() < 0)
             return runLeft;
         else return runRight;
     }
@@ -152,6 +159,10 @@ public class NinjaPlayer extends Player
             /*System.out.println("\n\n" + object.getDamage() + " has been received, new health is: " + getCurHealth() +
                      " The object that hit was NinjaGameObjectType: " + object.getType() + "\n\n");*/
             GameThread.data.removeObjectWhenSafe(object);
+            if(getCurHealth() <= 0){
+                GameThread.data.removeObjectWhenSafe(ninjaPlayer);
+                gameAudio.playClip("game-over.wav", false);
+            } else gameAudio.playClip("death-hit-sound.wav", false);
         }
 
         if(canClipThroughLedges && isLedge(object)){
@@ -230,12 +241,12 @@ public class NinjaPlayer extends Player
             return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
     }
 
-    public static void addKey(Collectible key)
+    public void addKey(Collectible key)
     {
         keyList.add(key);
     }
 
-    private static boolean useKey()
+    public boolean useKey()
     {
         if (!keyList.isEmpty())
         {
@@ -244,19 +255,6 @@ public class NinjaPlayer extends Player
         }
         return false;
     }
-
-    public static void addScore(int scoreToAdd){
-        score+=scoreToAdd;
-        //BasicHUD.setScore(score);
-    }
-    public static void removeScore(int scoreToRemove){
-        score-=scoreToRemove;
-        //BasicHUD.setScore(score);
-    }
-    public static int getScore(){
-        return score;
-    }
-
 
     /* Temporary used for debugging*/
     public boolean isNinja() { return true;}
