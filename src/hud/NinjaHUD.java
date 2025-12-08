@@ -111,7 +111,7 @@ public class NinjaHUD extends HUDPanel
         g.drawImage(COIN_SPRITE,convertToHUDCoords(0,'X'),
                 convertToHUDCoords(scale + scale /8,'Y'), scale /2, scale /2,null);
 
-        g.drawString(":"+player.getCoins(),convertToHUDCoords(scale /2,'X'),
+        g.drawString(":"+ player.getScore()/*getCoins()*/,convertToHUDCoords(scale /2,'X'),
                 convertToHUDCoords(scale + subscale,'Y'));
 
         //draws the amount of keys that the player has

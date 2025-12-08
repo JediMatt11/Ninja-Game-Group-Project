@@ -13,6 +13,7 @@ import gameframework.gameobjects.GameObjects;
 import gameframework.sound.GameAudio;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.BossLance;
+import gameobjects.Key;
 import java.awt.Point;
 
 import gameobjects.NinjaPlayerKunai;
@@ -193,6 +194,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 // this would be called when it gets hit by a player
     public void takeDamage(int damage)
     {
+        Player player = Player.getActivePlayer();
         setCurHealth(getCurHealth() - damage);
 
         // Optional: play a hurt animation
@@ -214,7 +216,8 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
             updatePhase();   // <--- REQUIRED
             updateAttackPower();
-
+            if (player instanceof NinjaPlayer)
+                ((NinjaPlayer)player).addKey(new Key("boss_key",-1,-1,-1,0,0));
         }
     }
 

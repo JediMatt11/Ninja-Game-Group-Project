@@ -31,15 +31,16 @@ public class NinjaPlayer extends Player
     private final int MELEEDAMAGE = 50;
     private GameAudio gameAudio = new GameAudio();
     //added by Yoyo
-    private static int coins;
+    private int coins;
     private int keys;
+    private final int DEFAULT_NINJA_JUMP_IMPULSE=-13;
 
     //Nate
     private static int score;
     private static GameObjects keyList;
 
-    public static int getCoins() {return coins;}
-    public static void setCoins(int newCoins)
+    public int getCoins() {return coins;}
+    public void setCoins(int newCoins)
     {
         if (coins > 0)
             coins = newCoins;
@@ -75,6 +76,8 @@ public class NinjaPlayer extends Player
         //Added by yoyo
         setKeys(0);
         setCoins(0);
+        jumpImpulse = DEFAULT_NINJA_JUMP_IMPULSE;
+
     }
 
     @Override
@@ -238,12 +241,12 @@ public class NinjaPlayer extends Player
             return new NinjaPlayerKunai("kunai.png", getX() + 50, getY() + 50, 5, 30, 30, true, ninjaPlayer, ninjaPlayer.getPosition(), 5000);
     }
 
-    public static void addKey(Collectible key)
+    public void addKey(Collectible key)
     {
         keyList.add(key);
     }
 
-    private static boolean useKey()
+    public boolean useKey()
     {
         if (!keyList.isEmpty())
         {
@@ -252,19 +255,6 @@ public class NinjaPlayer extends Player
         }
         return false;
     }
-
-    public static void addScore(int scoreToAdd){
-        score+=scoreToAdd;
-        //BasicHUD.setScore(score);
-    }
-    public static void removeScore(int scoreToRemove){
-        score-=scoreToRemove;
-        //BasicHUD.setScore(score);
-    }
-    public static int getScore(){
-        return score;
-    }
-
 
     /* Temporary used for debugging*/
     public boolean isNinja() { return true;}

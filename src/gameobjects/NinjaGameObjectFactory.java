@@ -45,6 +45,9 @@ public class NinjaGameObjectFactory extends GameObjectFactory
                 case NinjaGameObjectType.COIN:
                     gameObject = new Coin(subtype+".png", posX, posY, 2, scaleWidth, scaleHeight);
                     break;
+                case NinjaGameObjectType.CHEST:
+                    gameObject = new Chest(subtype+".png",posX,posY,2,scaleWidth,scaleHeight);
+                    break;
 
             }
         }
