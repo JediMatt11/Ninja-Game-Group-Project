@@ -1,19 +1,15 @@
 package gamecharacters;
 
-import gameframework.GameData;
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
-import gameframework.gameai.navigation.EnemyPathing;
-import gameframework.gameai.navigation.GroundPathingEnemy;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
 
-import java.util.LinkedList;
-import java.util.Objects;
+
 
 public class SamuraiBoss extends GameCharacter
 {
@@ -21,10 +17,12 @@ public class SamuraiBoss extends GameCharacter
     protected Animation jumpRight;
 
     private final int DETECTION_RANGE = 500;
-    private final int ATTACK_RANGE = 300;
+    private final int ATTACK_RANGE = 100;
 
     private final int ATTACK_DELAY = 100;
     private int attackTimer;
+    private final int DEFAULT_DAMAGE = 50;
+
 
     private final int PATROL_WAIT_TIMER = 500;
     private int patrol_timer;
@@ -54,7 +52,7 @@ public class SamuraiBoss extends GameCharacter
         stored_x_position = getX();
         frame_count = 0;
         last_jump_used = 0;
-        jumpImpulse = 5;
+        jumpImpulse = -5;
     }
 
     @Override
@@ -148,13 +146,14 @@ public class SamuraiBoss extends GameCharacter
                 jumpAtPlayer();
             }*/
 
-            if (getDistanceFromPlayer() < ATTACK_RANGE) // Swing at the player if they are close enough
+            if (Math.abs(NinjaPlayer.getActivePlayer().getX()-getX()) < ATTACK_RANGE) // Swing at the player if they are close enough
             {
                 if (attackTimer >= ATTACK_DELAY)
                 {
                     setDisableCollision(true);
                     attack();
                     attackTimer = 0;
+                    System.out.println("attack ----------------------------");
                 }
             }
             else // Otherwise move toward the player as long as they are within the detection range
@@ -223,5 +222,12 @@ public class SamuraiBoss extends GameCharacter
         return calculateDistanceToObject(Player.getActivePlayer());
     }
 
-
+    @Override
+    public boolean handleCollision(GameObject collidingObject)
+    {
+        if (collidingObject.isNinja())
+            return false;
+        else
+            return super.handleCollision(collidingObject);
+    }
 }

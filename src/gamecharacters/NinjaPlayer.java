@@ -151,6 +151,9 @@ public class NinjaPlayer extends Player
             setCurHealth(getCurHealth() - object.getDamage());
             /*System.out.println("\n\n" + object.getDamage() + " has been received, new health is: " + getCurHealth() +
                      " The object that hit was NinjaGameObjectType: " + object.getType() + "\n\n");*/
+            if (object.getType() == NinjaGameObjectType.SAMURAI_MINI_BOSS)
+                return false;
+
             GameThread.data.removeObjectWhenSafe(object);
         }
 
