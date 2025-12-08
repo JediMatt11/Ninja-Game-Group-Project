@@ -39,6 +39,7 @@ public class NinjaPlayer extends Player
     private static int score;
     private static GameObjects keyList;
 
+
     public int getCoins() {return coins;}
     public void setCoins(int newCoins)
     {
@@ -62,6 +63,12 @@ public class NinjaPlayer extends Player
         if (keyList==null)
             keyList=new GameObjects(false);
     }
+    public static void addScore(int scoreToAdd) {
+        score += scoreToAdd;
+        //BasicHUD.setScore(score);
+    }
+
+
 
     @Override
     public void initializeStatus()
