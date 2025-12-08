@@ -24,6 +24,7 @@ public class NinjaGameObjectType extends GameObjectType
     public static final int KEY = 26;
     public static final int SKELETON_BONE = 27;
     public static final int BossLance = 28;
+    public static final int CHEST = 30;
 
 
 }

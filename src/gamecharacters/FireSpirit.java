@@ -7,169 +7,131 @@ import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
-import gameobjects.AwarenessIndicator;
 import gameobjects.NinjaGameObjectType;
 
-
-import java.awt.*;
-import java.awt.image.BufferedImage;
-import java.util.Random;
+// Updated as of 12/03/2025
 
 public class FireSpirit extends GameCharacter {
 
     private final int MAX_CHARACTER_VISION = 500;
-    private final int MAX_CHARACTER_SENSE = 700;
     private double distanceToPlayer;
     private Player currentPlayer;
-    private int dx = 1;
-    private int dy = 1;
-    private Point spawnPoint;
-    private Point leftPatrol;
-    private Point rightPatrol;
-    private boolean movingRight = true;
+
+    private boolean isDead = false;
+
     int i = 0;
-
-
-    private Player elfPlayer;
 
     public FireSpirit(String name,
                       int x, int y, int z,
                       int scaleWidth, int scaleHeight) {
         super(name, NinjaGameObjectType.FIRE_SPIRIT,
                 x, y, scaleWidth, scaleHeight);
-        //System.out.println("constructed");
     }
 
     @Override
     public void initializeStatus() {
-        speed = 2;
+        speed = 5;
         setTotalHealth(100);
         setCurHealth(100);
         curAnimation = idle;
-
     }
 
     @Override
     public void initializeAnimations() {
-
         Spritesheet spritesheet = new Spritesheet("fire_idle.png", 1, 2, 2, false);
         idle = new Animation(spritesheet, scaleWidth, scaleHeight);
         idle.setSpeed(8);
-
 
         Spritesheet spritesheet1 = new Spritesheet("fire_right.png", 2, 1, 2,false);
         walkRight = new Animation(spritesheet1, scaleWidth, scaleHeight);
         walkRight.setSpeed(10);
         runRight = walkRight;
 
-
         Spritesheet spritesheet2 = new Spritesheet("fire_left.png", 2, 1, 2,false);
         walkLeft = new Animation(spritesheet2, scaleWidth, scaleHeight);
         walkLeft.setSpeed(10);
         runLeft = walkLeft;
-
     }
 
 
     @Override
     public void update(GameObjects objects) {
-        //System.out.println("update seen");
+        if (isDead) return;
+
         super.update(objects);
-        currentPlayer = Player.getActivePlayer();
 
-
-        if (isPlayerClose()) {
-            homeAndExplode(objects);
-        }
-
-        velY = 0;
-        i++;
-        if (i < 60) {
-            velX = 3;
-            curAnimation = walkRight;
-            //System.out.println("right");
-
-            if (collidesWith(objects.get(13))) {
-                i = 61; // Force switch to lft
-            }
-        } else if (i < 120) {
-            velX = -3;
-            curAnimation = walkLeft;
-            //System.out.println("left");
-
-            if (collidesWith(objects.get(13))) {
-                i = 0; // Reset to turn right
-            }
-        } else {
-            i = 0;
-        }
-    }
-
-    public void homeAndExplode(GameObjects objects) {
-        if (elfPlayer == null) {
-
-            for (GameObject obj : objects) {
-                if (obj instanceof Player) {
-                    elfPlayer = (Player) obj;
-                    break;
+        // Safety check to find the player if not set
+        if (currentPlayer == null) {
+            currentPlayer = Player.getActivePlayer();
+            if (currentPlayer == null) {
+                for (GameObject obj : objects) {
+                    if (obj instanceof Player) {
+                        currentPlayer = (Player) obj;
+                        break;
+                    }
                 }
             }
         }
 
-        if (elfPlayer != null) {
-            int dx = elfPlayer.getX() - getX();
-            int dy = elfPlayer.getY() - getY();
-            double distance = Math.sqrt(dx * dx + dy * dy);
-
-
-            if (distance > 0) {
-                velX = (int) (dx / distance * speed);
-                velY = (int) (dy / distance * speed);
+        if (currentPlayer != null && isPlayerClose()) {
+            chasePlayer(objects);
+        } else {
+            // Patrol Logic
+            setVelY(0);
+            i++;
+            if (i < 60) {
+                setVelX(3);
+                curAnimation = walkRight;
+                if (objects.size() > 13 && collidesWith(objects.get(13))) {
+                    i = 61;
+                }
+            } else if (i < 120) {
+                setVelX(-3);
+                curAnimation = walkLeft;
+                if (objects.size() > 13 && collidesWith(objects.get(13))) {
+                    i = 0;
+                }
+            } else {
+                i = 0;
             }
+        }
+    }
 
-            if (distance <= 50) {
-                explode();
-            }
+    public void chasePlayer(GameObjects objects) {
+        double diffX = currentPlayer.getX() - getX();
+        double diffY = currentPlayer.getY() - getY();
+        double distance = Math.sqrt(diffX * diffX + diffY * diffY);
+
+        if (distance > 0) {
+            setVelX((int) Math.round((diffX / distance) * speed));
+            setVelY((int) Math.round((diffY / distance) * speed));
+        }
+
+        if (getVelX() > 0) curAnimation = runRight;
+        else if (getVelX() < 0) curAnimation = runLeft;
+
+        if (distance <= 50) {
+            explode();
         }
     }
 
     private void explode() {
+        if (isDead) return;
+
+        isDead = true;
         System.out.println("FireSpirit exploded!");
+
+        setCurHealth(0);
+
+        setX(-10000);
+        setY(-10000);
+
         GameThread.data.removeObjectWhenSafe(this);
-    }
-
-    public void hometowardsPlayer() // start of the homing method, unfinished
-    {   if (elfPlayer != null)
-    {
-
-        int dx = elfPlayer.getX() - getX();
-        int dy = elfPlayer.getY() - getY();
-
-    }
     }
 
     private boolean isPlayerClose() {
         distanceToPlayer = calculateDistanceToObject(currentPlayer);
-        if (distanceToPlayer <= MAX_CHARACTER_VISION) {
-            return true;
-        } else {
-            return false;
-        }
-    };
-
-    private boolean isPlayerNearby() {
-        distanceToPlayer = calculateDistanceToObject(currentPlayer);
-        if (distanceToPlayer <= MAX_CHARACTER_SENSE) {
-            return true;
-        } else {
-            return false;
-        }
-    };
-
-
+        return distanceToPlayer <= MAX_CHARACTER_VISION;
+    }
 
 }
-
-
-
-

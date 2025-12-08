@@ -67,7 +67,7 @@ public class ElfPlayer extends Player
     @Override
     public Animation getMoveUpAnimation()
     {
-        if (velX < 0)
+        if (getVelX() < 0)
             return walkLeft;
         else return walkRight;
     }
@@ -93,7 +93,7 @@ public class ElfPlayer extends Player
     @Override
     public Animation getRunUpAnimation()
     {
-        if (velX < 0)
+        if (getVelX() < 0)
             return runLeft;
         else return runRight;
     }
@@ -112,7 +112,7 @@ public class ElfPlayer extends Player
         if (getCurHealth() <= 0)
         {
             //isDead = true;
-            velX = 0;                    // stop movement immediately
+            setVelX(0);                    // stop movement immediately
             //curAnimation = idleDying;    // show death animation
             System.out.println(getName() + " has died!");
 

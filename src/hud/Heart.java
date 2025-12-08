@@ -6,8 +6,8 @@ import gameframework.GameThread;
 
 public class Heart
 {
-    private BufferedImage fullHeart;
-    private BufferedImage emptyHeart;
+    private static BufferedImage fullHeart;
+    private static BufferedImage emptyHeart;
 
     private boolean heartIsEmpty;
 
