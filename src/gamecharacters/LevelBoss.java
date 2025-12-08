@@ -380,7 +380,7 @@ public void updateAttackPower() {
                 break;
 // have it takeDamage with the star
 
-            case NinjaGameObjectType.NINJA_PLAYER_KUNAI::
+            case NinjaGameObjectType.NINJA_PLAYER_KUNAI:
                 // If the boss is hit by a player attack, take damage
                 handleCollision(go);
                 System.out.println("Boss hit by kunai!");
