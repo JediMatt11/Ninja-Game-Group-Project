@@ -42,6 +42,9 @@ public class NinjaKeyboardHandler extends KeyboardHandler
             case KeyEvent.VK_SPACE:
                 keyPressedActionHandler(HANDLER_JUMP, ke, keyHeldId);
                 break;
+            case KeyEvent.VK_SHIFT:
+                keyPressedActionHandler(HANDLER_DASH, ke, keyHeldId);
+                break;
             /*******/
             default:
                 //any non overriden keys use the engine default
@@ -128,6 +131,9 @@ public class NinjaKeyboardHandler extends KeyboardHandler
                 break;
             case HANDLER_JUMP:
                 player.jump();
+                break;
+            case HANDLER_DASH:
+                player.dash();
                 break;
             case HANDLER_OBJECT_ACTION:
                 break;
