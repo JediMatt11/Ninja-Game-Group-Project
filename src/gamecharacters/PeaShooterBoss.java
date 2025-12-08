@@ -21,6 +21,16 @@ public class PeaShooterBoss extends GameCharacter {
     private static final float PROJECTILE_SPEED = 6.0f ;
     private static final float TRACKING_RANGE = 400.0f; // Max distance to track player
 
+    // phase system variables
+    private boolean hasTriggeredBurstMode = false;
+    private boolean hasTriggeredSpreadMode = false;
+    private boolean burstModeActive = false;
+    private boolean spreadModeActive = false;
+
+    // health thresholds
+    private static final int BURST_MODE_HEALTH = 264; // 66% of 400
+    private static final int SPREAD_MODE_HEALTH = 132; // 33% of 400
+
     // diagonal animations
     private Animation attackUpRight;
     private Animation attackUpLeft;
@@ -90,9 +100,15 @@ public class PeaShooterBoss extends GameCharacter {
 
         long currentTime = System.currentTimeMillis();
 
-        // projectile shooting
+        // projectile shooting - select mode based on current phase
         if (currentTime - lastShootTime >= SHOOT_DELAY) {
-            shoot();
+            if (spreadModeActive) {
+                shootSpreadMode();
+            } else if (burstModeActive) {
+                shootBurstMode();
+            } else {
+                shoot();
+            }
             lastShootTime = currentTime;
         }
     }
@@ -101,10 +117,6 @@ public class PeaShooterBoss extends GameCharacter {
         // Get the active player
         gameframework.gamecharacters.Player player = gameframework.gamecharacters.Player.getActivePlayer();
         if (player == null) return;
-
-
-        int px = getX() + (scaleWidth / 2) - 6;
-        int py = getY() + (scaleHeight / 2) - 6;
 
         int playerCenterX = player.getX() + (player.getBounds().width / 2);
         int playerCenterY = player.getY() + (player.getBounds().height / 2);
@@ -122,9 +134,6 @@ public class PeaShooterBoss extends GameCharacter {
             curAnimation = attackRight;
             return;
         }
-
-        float vx = (dx / distance) * PROJECTILE_SPEED;
-        float vy = (dy / distance) * PROJECTILE_SPEED;
 
         // Update animation to face the player
         updateAnimationTowardsPlayer(dx, dy);
@@ -150,6 +159,128 @@ public class PeaShooterBoss extends GameCharacter {
 
         GameThread.data.addObjectWhenSafe(pea);
         System.out.println("PeaShooter fired projectile at player!");
+    }
+
+     // performs a rotating attack - fires 12 projectiles in a complete circle
+     // this is triggered once when entering burst mode at 66% health
+    private void performRotatingAttack() {
+        gameframework.gamecharacters.Player player = gameframework.gamecharacters.Player.getActivePlayer();
+        if (player == null) return;
+
+        int numberOfProjectiles = 12;
+        double angleStep = 360.0 / numberOfProjectiles;
+
+        // spawn position at center of boss
+        int spawnX = getX() + (scaleWidth / 2) - 15;
+        int spawnY = getY() + (scaleHeight / 2) - 15;
+
+        for (int i = 0; i < numberOfProjectiles; i++) {
+            double angleInDegrees = i * angleStep;
+            double angleInRadians = Math.toRadians(angleInDegrees);
+
+            // calculate direction vector for this angle
+            double dx = Math.cos(angleInRadians);
+            double dy = Math.sin(angleInRadians);
+
+            // create projectile in this direction with custom velocity
+            PeaProjectile pea = new PeaProjectile("pea_projectile", spawnX, spawnY, 5, 30, 30, player, dx, dy);
+            GameThread.data.addObjectWhenSafe(pea);
+        }
+    }
+
+     // burst mode shooting - fires 3 consecutive projectiles one after another
+     // active between 66% and 33% health
+    private void shootBurstMode() {
+        // Get the active player
+        gameframework.gamecharacters.Player player = gameframework.gamecharacters.Player.getActivePlayer();
+        if (player == null) return;
+
+        int playerCenterX = player.getX() + (player.getBounds().width / 2);
+        int playerCenterY = player.getY() + (player.getBounds().height / 2);
+
+        float dx = (float)(playerCenterX - (getX() + scaleWidth / 2));
+        float dy = (float)(playerCenterY - (getY() + scaleHeight / 2));
+
+        // Calculate distance to player
+        float distance = (float) Math.sqrt(dx * dx + dy * dy);
+        if (distance == 0) return; // player is at same position
+
+        // Check if player is within tracking range
+        if (distance > TRACKING_RANGE) {
+            curAnimation = attackRight;
+            return;
+        }
+
+        // Update animation to face the player
+        updateAnimationTowardsPlayer(dx, dy);
+
+        // normalize direction for offsetting
+        float dirX = dx / distance;
+        float dirY = dy / distance;
+
+        // base spawn position at center of boss
+        int baseSpawnX = getX() + (scaleWidth / 2) - 15;
+        int baseSpawnY = getY() + (scaleHeight / 2) - 15;
+
+        // fire 3 projectiles with spacing between them (40 pixels apart)
+        int spacing = 40;
+        for (int i = 0; i < 3; i++) {
+            // offset each projectile along the firing direction
+            int offsetDistance = i * spacing;
+            int spawnX = baseSpawnX + (int)(dirX * offsetDistance);
+            int spawnY = baseSpawnY + (int)(dirY * offsetDistance);
+
+            PeaProjectile pea = new PeaProjectile("pea_projectile", spawnX, spawnY, 5, 30, 30, player);
+            GameThread.data.addObjectWhenSafe(pea);
+        }
+        // System.out.println("PeaShooterBoss fired BURST (3 consecutive peas)!");
+    }
+
+     // spread mode shooting - fires 5 projectiles in a wide spread pattern
+     // active below 33% health
+    private void shootSpreadMode() {
+        gameframework.gamecharacters.Player player = gameframework.gamecharacters.Player.getActivePlayer();
+        if (player == null) return;
+
+        int playerCenterX = player.getX() + (player.getBounds().width / 2);
+        int playerCenterY = player.getY() + (player.getBounds().height / 2);
+
+        float dx = (float)(playerCenterX - (getX() + scaleWidth / 2));
+        float dy = (float)(playerCenterY - (getY() + scaleHeight / 2));
+
+        float distance = (float) Math.sqrt(dx * dx + dy * dy);
+        if (distance == 0 || distance > TRACKING_RANGE) return;
+
+        // update animation to face the player
+        updateAnimationTowardsPlayer(dx, dy);
+
+        // calculate base angle toward player
+        double baseAngle = Math.atan2(dy, dx);
+
+        // wide spread angle (45 degrees total spread)
+        double spreadAngle = Math.toRadians(45.0 / 2);
+
+        // fire 5 projectiles in a spread pattern
+        double[] angles = {
+            baseAngle - spreadAngle,      // far left
+            baseAngle - spreadAngle / 2,  // left
+            baseAngle,                     // center
+            baseAngle + spreadAngle / 2,  // right
+            baseAngle + spreadAngle        // far right
+        };
+
+        int spawnX = getX() + (scaleWidth / 2) - 15;
+        int spawnY = getY() + (scaleHeight / 2) - 15;
+
+        for (double angle : angles) {
+            double projDx = Math.cos(angle);
+            double projDy = Math.sin(angle);
+
+            PeaProjectile pea = new PeaProjectile("pea_projectile", spawnX, spawnY, 5, 30, 30, player, projDx, projDy);
+            GameThread.data.addObjectWhenSafe(pea);
+        }
+
+        // System.out.println("PeaShooterBoss fired SPREAD (5 peas)!");
     }
 
     private void updateAnimationTowardsPlayer(float dx, float dy) {
@@ -191,9 +322,29 @@ public class PeaShooterBoss extends GameCharacter {
     }
 
     public void takeDamage(int damage) {
+        int previousHealth = getCurHealth();
         setCurHealth(getCurHealth() - damage);
+        int currentHealth = getCurHealth();
 
-        if (getCurHealth() <= 0) {
+        // check for phase transitions
+        // trigger burst mode at 66% health
+        if (!hasTriggeredBurstMode && currentHealth <= BURST_MODE_HEALTH && previousHealth > BURST_MODE_HEALTH) {
+            // System.out.println("PeaShooterBoss: BURST MODE ACTIVATED! (66% health)");
+            hasTriggeredBurstMode = true;
+            performRotatingAttack();
+            burstModeActive = true;
+        }
+
+        // trigger spread mode at 33% health
+        if (!hasTriggeredSpreadMode && currentHealth <= SPREAD_MODE_HEALTH && previousHealth > SPREAD_MODE_HEALTH) {
+            // System.out.println("PeaShooterBoss: SPREAD MODE ACTIVATED! (33% health)");
+            hasTriggeredSpreadMode = true;
+            performRotatingAttack();
+            burstModeActive = false;
+            spreadModeActive = true;
+        }
+
+        if (currentHealth <= 0) {
             System.out.println("PeaShooterBoss defeated!");
             isDead = true;
         }
