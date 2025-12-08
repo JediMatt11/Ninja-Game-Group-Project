@@ -1,6 +1,7 @@
 package gameobjects;
 
 import gamecharacters.NinjaPlayer;
+import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.Player;
@@ -44,6 +45,7 @@ public class Chest extends InanimateObject
         {
             curAnimation = open;
             isOpen = true;
+            GameThread.gameAudio.playClip("chest-open.wav", false);
             player.setScore(player.getScore() + 500);
         }
     }
