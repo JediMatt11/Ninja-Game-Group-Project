@@ -51,6 +51,9 @@ public class FireSpirit extends GameCharacter {
         walkLeft = new Animation(spritesheet2, scaleWidth, scaleHeight);
         walkLeft.setSpeed(10);
         runLeft = walkLeft;
+
+        Spritesheet spritesheet3 = new Spritesheet("fire_explode.png", 2, 3, 5,false);
+        dieDown = new Animation(spritesheet3, scaleWidth, scaleHeight);
     }
 
 
@@ -110,21 +113,22 @@ public class FireSpirit extends GameCharacter {
         if (getVelX() > 0) curAnimation = runRight;
         else if (getVelX() < 0) curAnimation = runLeft;
 
-        if (distance <= 50) {
+        if (distance <= 100) {
             explode();
         }
     }
 
     private void explode() {
         if (isDead) return;
+        curAnimation = dieDown;
 
         isDead = true;
         System.out.println("FireSpirit exploded!");
 
         setCurHealth(0);
 
-        setX(-10000);
-        setY(-10000);
+        //setX(-10000);
+        //setY(-10000);
 
         GameThread.data.removeObjectWhenSafe(this);
     }
