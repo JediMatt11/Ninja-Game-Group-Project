@@ -17,7 +17,7 @@ public class SamuraiBoss extends GameCharacter
     protected Animation jumpRight;
 
     private final int DETECTION_RANGE = 500;
-    private final int ATTACK_RANGE = 100;
+    private final int ATTACK_RANGE = 200;
 
     private final int ATTACK_DELAY = 100;
     private int attackTimer;
@@ -33,6 +33,7 @@ public class SamuraiBoss extends GameCharacter
     private final int JUMP_COOLDOWN = 10000;
     private final int JUMP_RANGE = 250;
     private long last_jump_used;
+    private double run_speed;
 
     public SamuraiBoss(String name, int x, int y, int z, int scaleWidth, int scaleHeight)
     {
@@ -108,12 +109,12 @@ public class SamuraiBoss extends GameCharacter
         {
             if (patrol_timer < (PATROL_WAIT_TIMER / 2))
             {
-                velX = -speed;
+                setVelX(-speed);
                 curAnimation = walkLeft;
             }
             else
             {
-                velX = speed;
+                setVelX(speed);
                 curAnimation = walkRight;
             }
             patrol_timer++;
@@ -122,8 +123,9 @@ public class SamuraiBoss extends GameCharacter
 
             if(!didXValueUpdate(getX()) && frame_count>10)
             {
-                velX=-velX;
-                if (velX>0)
+
+                setVelX(-getVelX());
+                if (getVelX()>0)
                 {
                     curAnimation = walkRight;
                     patrol_timer = 30;
@@ -138,6 +140,7 @@ public class SamuraiBoss extends GameCharacter
         }
         else
         {
+
             // Leaving this here for use when jump functionality is ready
 
             /*if (getDistanceFromPlayer()>JUMP_RANGE && (System.currentTimeMillis()-last_jump_used) > JUMP_COOLDOWN)
@@ -146,7 +149,7 @@ public class SamuraiBoss extends GameCharacter
                 jumpAtPlayer();
             }*/
 
-            if (Math.abs(NinjaPlayer.getActivePlayer().getX()-getX()) < ATTACK_RANGE) // Swing at the player if they are close enough
+            if (getDistanceFromPlayer() < ATTACK_RANGE) // Swing at the player if they are close enough
             {
                 if (attackTimer >= ATTACK_DELAY)
                 {
@@ -160,12 +163,12 @@ public class SamuraiBoss extends GameCharacter
             {
                 if (Player.getActivePlayer().getX() < getX())
                 {
-                    velX = -speed;
+                    setVelX(-speed);
                     curAnimation = walkLeft;
                 }
                 else
                 {
-                    velX = speed;
+                    setVelX(speed);
                     curAnimation = walkRight;
                 }
             }
@@ -180,8 +183,6 @@ public class SamuraiBoss extends GameCharacter
 
     public boolean canSeePlayer()
     {
-        if (Player.getActivePlayer().getY() > (getY() + 200))
-            return false;
 
         return getDistanceFromPlayer() < DETECTION_RANGE;
     }
@@ -219,14 +220,19 @@ public class SamuraiBoss extends GameCharacter
 
     public double getDistanceFromPlayer()
     {
-        return calculateDistanceToObject(Player.getActivePlayer());
+        return Math.abs(NinjaPlayer.getActivePlayer().getX()-getX());
     }
 
     @Override
     public boolean handleCollision(GameObject collidingObject)
     {
         if (collidingObject.isNinja())
+        {
+            System.out.println(NinjaPlayer.getActivePlayer().getCurHealth());
+            Player.getActivePlayer().takeDamage(DEFAULT_DAMAGE);
+            System.out.println(NinjaPlayer.getActivePlayer().getCurHealth());
             return false;
+        }
         else
             return super.handleCollision(collidingObject);
     }

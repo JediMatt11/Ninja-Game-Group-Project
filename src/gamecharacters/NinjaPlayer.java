@@ -7,18 +7,13 @@ import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.Collectible;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
-import gameframework.inputhandlers.KeyboardHandler;
 import gameframework.inputhandlers.MouseHandler;
 import gameframework.sound.GameAudio;
-import gameframework.sound.GameClip;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.NinjaPlayerKunai;
-import gameobjects.NinjaShuriken;
 import inputhandlers.NinjaKeyboardHandler;
 
-import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
-import java.util.logging.Handler;
 
 public class NinjaPlayer extends Player
 {
@@ -34,6 +29,8 @@ public class NinjaPlayer extends Player
     private int coins;
     private int keys;
     private final int DEFAULT_NINJA_JUMP_IMPULSE=-13;
+    private long last_damage_taken;
+    private final double DAMAGE_DELAY = 1000;
 
     //Nate
     private static int score;
@@ -77,6 +74,7 @@ public class NinjaPlayer extends Player
         setKeys(0);
         setCoins(0);
         jumpImpulse = DEFAULT_NINJA_JUMP_IMPULSE;
+        last_damage_taken =0;
 
     }
 
@@ -275,5 +273,15 @@ public class NinjaPlayer extends Player
             x = x;
         super.setPosition(x, y);
     }
+
+    @Override
+    public void takeDamage(int damage)
+    {
+        if (System.currentTimeMillis()-last_damage_taken < DAMAGE_DELAY)
+            return;
+        super.takeDamage(damage);
+        last_damage_taken = System.currentTimeMillis();
+    }
+
     /********/
 }
