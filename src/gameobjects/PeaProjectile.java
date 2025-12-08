@@ -45,6 +45,24 @@ public class PeaProjectile extends InanimateObject {
         initVelocityVectors();
     }
 
+    // constructor with custom direction - used for spread and rotating attacks
+    public PeaProjectile(String name, int x, int y, int z, int scaleWidth, int scaleHeight, GameObject player, double dirX, double dirY) {
+        super(name, x, y, z, scaleWidth, scaleHeight);
+        setType(NinjaGameObjectType.PEA_PROJECTILE);
+
+        this.targetPlayer = player;
+        this.targetPosition = new Point(player.getX(), player.getY());
+        this.startPosition = new Point(x, y);
+        requiresUpdating = true;
+
+        setGravity(0);
+        setDamage(DAMAGE);
+
+        // set velocity directly from provided direction
+        this.vx = dirX * speed;
+        this.vy = dirY * speed;
+    }
+
     @Override
     protected void initializeBaseAnimation(BufferedImage image) {
         BufferedImage peaImg = GameThread.resourceManager.loadImageResource(
