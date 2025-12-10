@@ -20,7 +20,8 @@ public class FireSpirit extends GameCharacter {
     private boolean isDead = false;
     private final double EXPLOSION_DISTANCE = 120;
 
-    private int explosionTimer = 30; // 30 frames (approx 0.5 seconds)
+    // 40 frames for the explosion animation to finish
+    private int explosionTimer = 40;
 
     private FlyingEnemyAI movementAI;
     private FlyingPatrolBehavior patrolBehavior;
@@ -57,16 +58,32 @@ public class FireSpirit extends GameCharacter {
         walkLeft.setSpeed(10);
         runLeft = walkLeft;
 
-        Spritesheet spritesheet3 = new Spritesheet("fire_explode.png", 2, 3, 5, false);
+        Spritesheet spritesheet3 = new Spritesheet("fire_explode.png", 2, 2, 4, false);
         dieDown = new Animation(spritesheet3, scaleWidth, scaleHeight);
-        dieDown.setSpeed(-7);
+        dieDown.setSpeed(10);
     }
 
     @Override
     public void update(GameObjects objects) {
+        // --- 1. HANDLE DEATH/EXPLOSION LOGIC ---
         if (isDead) {
             explosionTimer--;
+
+            // Only apply damage and remove when the timer finishes
             if (explosionTimer <= 0) {
+
+                // DEAL DAMAGE HERE (End of animation)
+                if (currentPlayer != null) {
+                    // Optional: Check distance again if you want the player to be able to dodge
+                    // double dist = calculateDistanceToObject(currentPlayer);
+                    // if (dist <= EXPLOSION_DISTANCE) { ... }
+
+                    int damage = 200;
+                    int newHealth = Math.max(0, currentPlayer.getCurHealth() - damage);
+                    currentPlayer.setCurHealth(newHealth);
+                    System.out.println("Player took " + damage + " damage from explosion!");
+                }
+
                 GameThread.data.removeObjectWhenSafe(this);
             }
             return;
@@ -107,7 +124,7 @@ public class FireSpirit extends GameCharacter {
     private void explode() {
         if (isDead) return;
 
-        System.out.println("FireSpirit exploded!");
+        System.out.println("FireSpirit starting explosion...");
         isDead = true;
         setVelX(0);
         setVelY(0);
@@ -115,8 +132,7 @@ public class FireSpirit extends GameCharacter {
         curAnimation = dieDown;
         curAnimation.reset();
 
-        if (currentPlayer != null) {
-            currentPlayer.setCurHealth(currentPlayer.getCurHealth() - 25);
-        }
+        // Damage code removed from here.
+        // It now happens in update() when explosionTimer hits 0.
     }
 }
