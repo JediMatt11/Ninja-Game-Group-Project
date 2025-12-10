@@ -43,6 +43,7 @@ public class LevelBoss extends GameCharacter
     private Animation idleDying;
     private Animation attackRangedLeft, getAttackRangedRight;
 
+    private boolean deadCheck;
 
 
     public LevelBoss(String name,
@@ -112,12 +113,12 @@ public class LevelBoss extends GameCharacter
         attackLeft.setSpeed(4);
 
 // ====== HEAVY ATTACK (Phase 2) ======
-        Spritesheet heavyRightSheet = new Spritesheet("boss_attack/bossHeavyAttackSheetRight.png", 3, 1, 3);
-        heavyAttackRight = new Animation(heavyRightSheet, (int)(scaleWidth * 1.3), scaleHeight);
+        Spritesheet heavyRightSheet = new Spritesheet("boss_attack/bossHeavyAttackSheetRight.png", 4, 1, 4);
+        heavyAttackRight = new Animation(heavyRightSheet, (int)(scaleWidth * 1.7), scaleHeight);
         heavyAttackRight.setSpeed(3);
 
-        Spritesheet heavyLeftSheet = new Spritesheet("boss_attack/bossHeavyAttackSheetLeft.png", 3, 1, 3, false);
-        heavyAttackLeft = new Animation(heavyLeftSheet, (int)(scaleWidth * 1.3), scaleHeight);
+        Spritesheet heavyLeftSheet = new Spritesheet("boss_attack/bossHeavyAttackSheetLeft.png", 4, 1, 4, false);
+        heavyAttackLeft = new Animation(heavyLeftSheet, (int)(scaleWidth * 1.7), scaleHeight);
         heavyAttackLeft.setSpeed(3);
 
 /*
@@ -154,10 +155,18 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
     public void update(GameObjects objects) {
 
-        if (isDead)
+        if (isDead && !deadCheck)
         {
             frameCounter++;
             curAnimation = idleDying;
+            NinjaPlayer.addScore(1000);
+            deadCheck = true;
+            return;
+        }
+        else if (isDead)
+        {
+            frameCounter++;
+            //curAnimation = idleDying
             return;
         }
             super.update(objects);
