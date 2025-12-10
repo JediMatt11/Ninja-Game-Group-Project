@@ -85,8 +85,8 @@ public class PeaShooterBoss extends GameCharacter {
 
         super.update(objects);
 
-        velX = 0;
-        velY = 0;
+        setVelX(0);
+        setVelY(0);
 
         long currentTime = System.currentTimeMillis();
 

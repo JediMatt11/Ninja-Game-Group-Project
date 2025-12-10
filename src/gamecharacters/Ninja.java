@@ -22,6 +22,9 @@ public class Ninja extends GameCharacter {
     private long moveDelay = 2000;
     private long assualtTime = 500;
     private boolean assualtExhausted = false;
+    private boolean isDead = false;
+    private long removalTimeMillis = 0;
+    private static final int REMOVAL_DELAY = 500;
     // Attack loop variables
     private long attackDelay = 1500;
     private long lastAttackTime = 0;
@@ -48,8 +51,8 @@ public class Ninja extends GameCharacter {
     public void initializeStatus() {
 
         speed = 1;
-        setTotalHealth(200);
-        setCurHealth(200);
+        setTotalHealth(75);
+        setCurHealth(75);
         //gravity = 10;
         //jumpImpulse = 4;
 
@@ -78,10 +81,16 @@ public class Ninja extends GameCharacter {
         attackRight = new Animation(spritesheetAttackRight, scaleWidth, scaleHeight);
         attackRight.setSpeed(20);
 
+        Spritesheet spritesheetDeath = new Spritesheet("ninja_death_animation3.png",
+                3, 3, 9, true);
+        dieDown = new Animation(spritesheetDeath, scaleWidth + 30, scaleHeight + 15);
+        dieDown.setSpeed(3);
+        dieDown.runOnlyOnce();
+
         Spritesheet spritesheetIdle = new Spritesheet("ninja_idle.png",
                 1, 1, 1, false);
         idle = new Animation(spritesheetIdle, scaleWidth, scaleHeight);
-        idle.setSpeed(5);
+        idle.setSpeed(0);
     }
 
     public void update(GameObjects objects) {
@@ -116,133 +125,140 @@ public class Ninja extends GameCharacter {
             return;
         }
 
+        if (!isDead) {
+            if (!isPlayerClose()) { // If the player is not close by then it is time to patrol
 
-        if (!isPlayerClose()) { // If the player is not close by then it is time to patrol
+                // Check if the player is nearby
+                if (isPlayerNearby()) // If the player is nearby, set the icon on the awarenessIndicator
+                    awarenessIndicator.setSuspicious();
+                else // If the player is not nearby, turn off the awarenessIndicator
+                    awarenessIndicator.setOff();
 
-            // Check if the player is nearby
-            if (isPlayerNearby()) // If the player is nearby, set the icon on the awarenessIndicator
-                awarenessIndicator.setSuspicious();
-            else // If the player is not nearby, turn off the awarenessIndicator
-                awarenessIndicator.setOff();
+                speed = 1;
+                lastAttackTime = 0; // reset timer for attack phase
+                assualtExhausted = false;
+                // while the ninja is not at a patrolBound, execute the following
+                if (!atPatrolBound) {
+                    // If the ninja movingRight boolean is true (true by default) then set the movement to right
+                    // and set the current animation to walking right animation
+                    if (movingRight) {
+                        moveRight(false);
+                        curAnimation = walkRight;
 
-            speed = 1;
-            lastAttackTime = 0; // reset timer for attack phase
-            assualtExhausted = false;
-            // while the ninja is not at a patrolBound, execute the following
-            if (!atPatrolBound) {
-                // If the ninja movingRight boolean is true (true by default) then set the movement to right
-                // and set the current animation to walking right animation
-                if (movingRight) {
-                    moveRight(false);
-                    curAnimation = walkRight;
+                        // If we are at the patrol bounds heading right, then it's time to sit for a while...
+                        // set the movingRight to false and the atPatrolBounds to true to break the loop
+                        if (getX() >= rightPatrolBounds.x) {
+                            movingRight = false;
+                            atPatrolBound = true;
+                        }
+                        // If moving right is false, then we must be moving left...
+                        // set movement to moveLeft and current animation to walkLeft animation
+                    } else {
+                        moveLeft(false);
+                        curAnimation = walkLeft;
 
-                    // If we are at the patrol bounds heading right, then it's time to sit for a while...
-                    // set the movingRight to false and the atPatrolBounds to true to break the loop
-                    if (getX() >= rightPatrolBounds.x) {
-                        movingRight = false;
-                        atPatrolBound = true;
+                        // If we are at the patrol bounds heading left, then it's time to turn around...
+                        // set the movingRight to true and the atPatrolBounds to true to break the loop
+                        if (getX() <= leftPatrolBounds.x) {
+                            movingRight = true;
+                            atPatrolBound = true;
+                        }
                     }
-                // If moving right is false, then we must be moving left...
-                // set movement to moveLeft and current animation to walkLeft animation
-                } else {
-                    moveLeft(false);
-                    curAnimation = walkLeft;
+                }
+                // If we get to the else block that means that we are at a patrol bounds
+                else { // atPatrolBound == true
 
-                    // If we are at the patrol bounds heading left, then it's time to turn around...
-                    // set the movingRight to true and the atPatrolBounds to true to break the loop
-                    if (getX() <= leftPatrolBounds.x) {
-                        movingRight = true;
-                        atPatrolBound = true;
+                    // For the very first frame we need to create a random amount of time to wait before we go forward
+                    // We also stop the ninja and set the current animation to idle
+                    if (lastMoveTime == 0) {
+                        moveDelay = rand.nextInt(2000);
+                        lastMoveTime = currentTime;
+                        stop();
+                        targetVelX = 0;
+                        curAnimation = idle;
                     }
-                }
-            }
-            // If we get to the else block that means that we are at a patrol bounds
-            else { // atPatrolBound == true
 
-                // For the very first frame we need to create a random amount of time to wait before we go forward
-                // We also stop the ninja and set the current animation to idle
-                if (lastMoveTime == 0) {
-                    moveDelay = rand.nextInt(2000);
-                    lastMoveTime = currentTime;
-                    stop();
-                    curAnimation = idle;
-                }
-
-                // If the random time delay (set above) has passed then it's time to get back to patrolling
-                // Set the atPatrolBound too false to break this loop and set the last move time to 0 for the next time we reach a bound
-                if (currentTime - lastMoveTime >= moveDelay) {
-                    // Done idling, resume patrol
-                    atPatrolBound = false;
-                    lastMoveTime = 0; // reset timer for next bound
-                }
-            }
-        }
-        // The player is nearby, it's time to attack!
-        else {
-
-            //Set the awareness indicator
-            awarenessIndicator.setAlert();
-
-            // Stop the ninja from patrolling, set speed higher so it can catch the player
-            stop();
-            setSpeed(2);
-
-            // Check the players directional x position by determining the horizontal difference
-            int dx = currentPlayer.getX() - getX();
-
-            // Check if the attack timer is properly set (it equals 0)
-            if (lastAttackTime == 0) {
-                lastAttackTime = currentTime;
-            }
-
-            // If that difference is positive, then the player must be on the right side
-            if (dx > 0) {
-                // if we are in the starting assualt period (moving right) && the ninjas assualt period is not exhausted, then rush towards the player
-                if ((currentTime - lastAttackTime <= assualtTime) && (!assualtExhausted)) {
-                    moveRight(true);
-                    curAnimation = walkRight;
-                }
-                // if we are not in the assualt period then it's time to attack the player
-                else {
-                    stop();
-                    // Shoot quicker if it is the first time in the loop
-                    if (!assualtExhausted) {
-                        lastAttackTime = 900;
-                    }
-                    assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
-                    curAnimation = attackRight;
-                    if (currentTime - lastAttackTime >= attackDelay) {
-                        GameObject newShuriken = spawnShuriken();
-                        GameThread.data.addObjectWhenSafe(newShuriken);
-                        lastAttackTime = currentTime;
+                    // If the random time delay (set above) has passed then it's time to get back to patrolling
+                    // Set the atPatrolBound too false to break this loop and set the last move time to 0 for the next time we reach a bound
+                    if (currentTime - lastMoveTime >= moveDelay) {
+                        // Done idling, resume patrol
+                        atPatrolBound = false;
+                        lastMoveTime = 0; // reset timer for next bound
                     }
                 }
             }
-            // If it's not on the right side (positive) then it must be on the left (negative)
+            // The player is nearby, it's time to attack!
             else {
-                // if we are in the starting assualt period (moving left) && the ninjas assualt period is not exhausted, then rush towards the player
-                if ((currentTime - lastAttackTime <= assualtTime) && (!assualtExhausted)) {
-                    moveLeft(true);
-                    curAnimation = walkLeft;
-                }
-                // if we are not in the assault period then it's time to attack the player
-                else {
-                    stop();
-                    // Shoot quicker if it is the first time in the loop
-                    if (!assualtExhausted) {
-                        lastAttackTime = 900;
-                    }
-                    assualtExhausted = true; // If we get to this step we should exhaust the assault charge ability
-                    curAnimation = attackLeft;
-                    if (currentTime - lastAttackTime >= attackDelay)
-                    {
-                       GameObject newShuriken = spawnShuriken();
-                       GameThread.data.addObjectWhenSafe(newShuriken);
-                       lastAttackTime = currentTime;
-                    }
-                }
-            }
 
+                //Set the awareness indicator
+                awarenessIndicator.setAlert();
+
+                // Stop the ninja from patrolling, set speed higher so it can catch the player
+                stop();
+                setSpeed(2);
+
+                // Check the players directional x position by determining the horizontal difference
+                int dx = currentPlayer.getX() - getX();
+
+                // Check if the attack timer is properly set (it equals 0)
+                if (lastAttackTime == 0) {
+                    lastAttackTime = currentTime;
+                }
+
+                // If that difference is positive, then the player must be on the right side
+                if (dx > 0) {
+                    // if we are in the starting assualt period (moving right) && the ninjas assualt period is not exhausted, then rush towards the player
+                    if ((currentTime - lastAttackTime <= assualtTime) && (!assualtExhausted)) {
+                        moveRight(true);
+                        curAnimation = walkRight;
+                    }
+                    // if we are not in the assualt period then it's time to attack the player
+                    else {
+                        stop();
+                        // Shoot quicker if it is the first time in the loop
+                        if (!assualtExhausted) {
+                            lastAttackTime = 900;
+                        }
+                        assualtExhausted = true; // If we get to this step we should exhaust the assualt charge ability
+                        curAnimation = attackRight;
+                        if (currentTime - lastAttackTime >= attackDelay) {
+                            GameObject newShuriken = spawnShuriken();
+                            GameThread.data.addObjectWhenSafe(newShuriken);
+                            lastAttackTime = currentTime;
+                        }
+                    }
+                }
+                // If it's not on the right side (positive) then it must be on the left (negative)
+                else {
+                    // if we are in the starting assualt period (moving left) && the ninjas assualt period is not exhausted, then rush towards the player
+                    if ((currentTime - lastAttackTime <= assualtTime) && (!assualtExhausted)) {
+                        moveLeft(true);
+                        curAnimation = walkLeft;
+                    }
+                    // if we are not in the assault period then it's time to attack the player
+                    else {
+                        stop();
+                        // Shoot quicker if it is the first time in the loop
+                        if (!assualtExhausted) {
+                            lastAttackTime = 900;
+                        }
+                        assualtExhausted = true; // If we get to this step we should exhaust the assault charge ability
+                        curAnimation = attackLeft;
+                        if (currentTime - lastAttackTime >= attackDelay) {
+                            GameObject newShuriken = spawnShuriken();
+                            GameThread.data.addObjectWhenSafe(newShuriken);
+                            lastAttackTime = currentTime;
+                        }
+                    }
+                }
+
+            }
+        } else {
+            stop();
+            if (System.currentTimeMillis() >= removalTimeMillis) {
+                // Removes the character from the update list because the character has died
+                GameThread.data.removeObjectWhenSafe(this);
+            }
         }
     }
 
@@ -284,8 +300,26 @@ public class Ninja extends GameCharacter {
         return shouldIgnore;
     }
 
+    @Override
+    public boolean handleCollision(GameObject collidingObject) {
+        if(collidingObject.getType() == NinjaGameObjectType.NINJA_PLAYER_KUNAI) {
+            setCurHealth(getCurHealth() - collidingObject.getDamage());
+            GameThread.data.removeObjectWhenSafe(collidingObject);
+        }
+
+        if(getCurHealth() <= 0){
+            stop();
+            curAnimation = dieDown;
+            GameThread.data.removeObjectWhenSafe(awarenessIndicator);
+            isDead = true;
+            removalTimeMillis = System.currentTimeMillis() + REMOVAL_DELAY;
+        }
+
+        return super.handleCollision(collidingObject);
+    }
+
     /* Steve: Temporary, used for debugging*/
-    /* public boolean isNinja() { return true; }
+    /*public boolean isNinja() { return true; }
     public void setPosition(int x, int y)
     {
         if (this.getY() != y )
@@ -295,14 +329,6 @@ public class Ninja extends GameCharacter {
     public boolean latch(GameObject platformObject)
     {
         return super.latch(platformObject);
-    }
-
-    public void setInMidAir(boolean onAir)
-    {
-        if (onAir == true)
-            onAir = onAir;
-        super.setInMidAir(onAir);
-
     }*/
     /******/
 }
