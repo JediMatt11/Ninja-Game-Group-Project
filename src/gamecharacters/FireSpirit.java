@@ -59,6 +59,7 @@ public class FireSpirit extends GameCharacter {
 
         Spritesheet spritesheet3 = new Spritesheet("fire_explode.png", 2, 3, 5, false);
         dieDown = new Animation(spritesheet3, scaleWidth, scaleHeight);
+        dieDown.setSpeed(-7);
     }
 
     @Override
