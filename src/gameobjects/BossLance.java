@@ -39,6 +39,8 @@ public class BossLance extends InanimateObject {
         super(name, x, y, z, scaleWidth, scaleHeight);
         this.targetPositon = targetPosition;
         this.startPosition = new Point(x, y + SPAWN_Y_BUFFER); // Adds a buffer amount so that it can more accurately advance the target
+        setType(NinjaGameObjectType.BossLance);
+        setGravity(0);
         requiresUpdating = true;
         this.ttlDelay = TTL;
         this.ttlStartTime = System.currentTimeMillis();
@@ -46,27 +48,21 @@ public class BossLance extends InanimateObject {
         // Make buffer adjustments to the target and spawn points
 //        this.targetPositon.x =- TARGET_X_BUFFER;
         this.targetPositon.y = this.targetPositon.y + TARGET_Y_BUFFER;
-
-
         initVelocityVectors();
         initializeAnimations();
     }
 
     public void initializeAnimations(){
-        //Add lance pngs
-        Spritesheet emptySpritesheet = new Spritesheet("shuriken_static.png",
-                1, 1, 1, false);
-        Animation empty = new Animation(emptySpritesheet, scaleWidth, scaleHeight);
-        empty.setSpeed(0);
-        disappear = empty;
+        Spritesheet lanceSheet = new Spritesheet("lance.png", 1, 1,1, false);
+        Animation lance = new Animation(lanceSheet, scaleWidth, scaleHeight);
 
-        //Add lance pngs
-        Spritesheet staticSpritesheet = new Spritesheet("ninja_star_normal_throwing.png",
-                2, 1, 2, false);
-        Animation staticImage = new Animation(staticSpritesheet, scaleWidth, scaleHeight);
-        empty.setSpeed(1);
-        staticView = staticImage;
-        curAnimation = staticImage;
+        lance.setSpeed(0);
+        lance.pause();
+        lance.setRunTimes(1);
+
+        staticView = lance;
+        disappear = lance;
+        curAnimation = lance;
     };
 
     @Override
@@ -152,34 +148,6 @@ public class BossLance extends InanimateObject {
             return;
         }
     }
-
-
-//    private void initVelocityVectors() {
-//        int dx = targetPositon.x - startPosition.x;
-//        int dy = targetPositon.y - startPosition.y;
-//
-//        // --- TEMPORARY FIX FOR STRAIGHT MOVEMENT ---
-//        // vx is set to 'speed' if we need to go right, or '-speed' if we need to go left.
-//        if (dx > 0) {
-//            vx = speed; // Move right by 2 pixels per frame
-//        } else if (dx < 0) {
-//            vx = -speed; // Move left by 2 pixels per frame
-//        } else {
-//            vx = 0;
-//        }
-//
-//        // vy is set to 'speed' if we need to go down, or '-speed' if we need to go up.
-//        if (dy > 0) {
-//            vy = speed; // Move down by 2 pixels per frame
-//        } else if (dy < 0) {
-//            vy = -speed; // Move up by 2 pixels per frame
-//        } else {
-//            vy = 0;
-//        }
-//
-//        // Note: The total distance traveled will be slightly faster diagonally (hypotenuse)
-//        // but this verifies the movement system.
-//    };
 
     private void initVelocityVectors() {
         // Calculate the direction vector by getting the length to the target in X and length to the target in Y

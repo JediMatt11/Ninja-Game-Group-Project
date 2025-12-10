@@ -236,7 +236,7 @@ public class NinjaPlayer extends Player
         score-=scoreToRemove;
         //BasicHUD.setScore(score);
     }
-    public static int getScore(){
+    public int getScore(){
         return score;
     }
 

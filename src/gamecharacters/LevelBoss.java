@@ -41,7 +41,7 @@ public class LevelBoss extends GameCharacter
     private Animation heavyAttackLeft, heavyAttackRight;
     private Animation specialAttackLeft, specialAttackRight;
     private Animation idleDying;
-    private Animation attackRangedLeft, getAttackRangedRight;
+    private Animation attackRangedLeft, attackRangedRight;
 
 
 
@@ -242,7 +242,8 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
         switch (attackPhase) {
             case 1:
-                if (rng < 0.9) basicAttack();
+                //if (rng < 0.9) basicAttack();
+                if (rng < 0.9) lanceAttack();
                 break;
 
             case 2:
@@ -250,7 +251,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
                 break;
 
             case 3 :
-                if(rng < 0.3) lanceAttack();
+                if (rng < 0.3) lanceAttack();
                 break;
         }
     }
@@ -295,6 +296,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         }
         else{
             curAnimation = (direction == Direction.LEFT) ? attackLeft : attackRight;
+            System.out.println("Boss RANGE attack (" + attackPower + " dmg)");
         }
 
         GameObject lance = spawnLance();
@@ -323,7 +325,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         int startY = getY() + getBounds().height / 2;
 
         int targetX = player.getX() + player.getBounds().width / 2;
-        int targetY = player.getX() + player.getBounds().width / 2;
+        int targetY = player.getX() + player.getBounds().height / 2;
 
         Point target = new Point(targetX, targetY);
 
@@ -332,7 +334,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         int projWidth = 50;
         int projHeight = 50;
 
-        return new BossLance("boss_lance", startX, startY, 5, projWidth, projHeight, target, ttlMs);
+        return new BossLance("lance.png", startX, startY, 5, projWidth, projHeight, target, ttlMs);
     }
 
 
@@ -383,7 +385,7 @@ public void updateAttackPower() {
             case NinjaGameObjectType.NINJA_SHURIKEN:
                 // If the boss is hit by a player attack, take damage
                 handleCollision(go);
-                System.out.println("Boss hit by kunai!");
+                System.out.println("Boss hit by shuriken!");
                 takeDamage(10);       // You can adjust the damage value or read it from the attack
                 performAttack();      // Recalculate attack phase after taking damage
                 break;
