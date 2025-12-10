@@ -242,7 +242,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
         switch (attackPhase) {
             case 1:
-                if (rng < 0.9) lanceAttack()/*basicAttack()*/;
+                if (rng < 0.9) basicAttack();
                 break;
 
             case 2:
