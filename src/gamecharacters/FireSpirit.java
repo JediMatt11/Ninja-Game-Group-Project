@@ -20,7 +20,6 @@ public class FireSpirit extends GameCharacter {
     private boolean isDead = false;
     private final double EXPLOSION_DISTANCE = 120;
 
-    // 40 frames for the explosion animation to finish
     private int explosionTimer = 40;
 
     private FlyingEnemyAI movementAI;
@@ -65,20 +64,14 @@ public class FireSpirit extends GameCharacter {
 
     @Override
     public void update(GameObjects objects) {
-        // --- 1. HANDLE DEATH/EXPLOSION LOGIC ---
         if (isDead) {
             explosionTimer--;
 
-            // Only apply damage and remove when the timer finishes
             if (explosionTimer <= 0) {
 
-                // DEAL DAMAGE HERE (End of animation)
                 if (currentPlayer != null) {
-                    // Optional: Check distance again if you want the player to be able to dodge
-                    // double dist = calculateDistanceToObject(currentPlayer);
-                    // if (dist <= EXPLOSION_DISTANCE) { ... }
 
-                    int damage = 200;
+                    int damage = 50;
                     int newHealth = Math.max(0, currentPlayer.getCurHealth() - damage);
                     currentPlayer.setCurHealth(newHealth);
                     System.out.println("Player took " + damage + " damage from explosion!");
@@ -132,7 +125,5 @@ public class FireSpirit extends GameCharacter {
         curAnimation = dieDown;
         curAnimation.reset();
 
-        // Damage code removed from here.
-        // It now happens in update() when explosionTimer hits 0.
     }
 }
