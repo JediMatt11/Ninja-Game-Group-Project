@@ -66,6 +66,12 @@ public class BossLance extends InanimateObject {
     };
 
     @Override
+    public boolean shouldIgnoreCollisionWith(GameObject other)
+    {
+        return other != null && other.getType() == NinjaGameObjectType.LEVEL_BOSS;
+    }
+
+    @Override
     public boolean handleObjectCollision(GameObject object) {
         return false;
     }
@@ -80,72 +86,22 @@ public class BossLance extends InanimateObject {
     {
         super.update(objects);
 
-        // If the projectile is at the target position then it is time to break the projectile motion loop
-        if (getPosition() == targetPositon){
-            atTarget = true;
-        }
-
-        // get the current system time
         long currentTime = System.currentTimeMillis();
-        // If the initial delay has passed, then hone for a random amount of time
-        if (currentTime - lastRecordedTime > honeDelay){ // Check if we have passed the initial delay
-            if (!honePeriodExhausted) { // Check if the shuriken hone period has already been used
-                // if it has not been used yet, then it's time to use it...
-                hone = true;
-                lastRecordedTime = currentTime;
-                // RESET the delay so that the hone period has a different delay number than the original
-                honeDelay = rand.nextInt(1000, 2000);
-                honePeriodExhausted = true; // then set the hone period used flag to true so that we cannot use it again
-            }
-            else { // If we get here it means it's time to shutoff the honing, because the random hone period has ended
-                hone = false;
-            }
-        }
 
-        if (atBoss){
+        if(atBoss){
             setPosition(startPosition.x, startPosition.y);
             atBoss = false;
         }
 
-        if (!atTarget){
+        if(!atTarget){
+            int currentX= getX();
+            int currentY= getY();
 
-            int currentX = getX();
-            int currentY = getY();
-
-            if (hone){ // Hone or travel towards the target every update when hone is true
-                // Calculate the direction vector by getting the length to the target in X and length to the target in Y
-                int dx = targetPositon.x - startPosition.x;
-                int dy = targetPositon.y - startPosition.y;
-
-
-                // Use the pythagorean theorem to determine the length of the hypotenuse (the distance between the start and the end point)
-                double len = (sqrt(dx*dx + dy*dy));
-
-//        // Normalize each point... Converts the vector into a unit that has a length of exactly one
-                // NORMALIZATION NOT WORKING
-                double nx = dx / len;
-                double ny = dy / len;
-
-                // Multiply a speed and get a projectile that moves in a constant way
-                vx = nx * speed;
-                vy = ny * speed;
-                setPosition(getX() + (int)vx, getY() + (int)vy);
-            }
-            else{ // Regular projectile action (move in a straight line)
-                // Apply the changes to the shuriken projectile in an iterative way
-
-                setPosition(currentX + (int)vx, currentY + (int)vy);
-            }
-        }
-        else {
-            curAnimation = disappear;
+            setPosition(currentX + (int) vx, currentY + (int) vy);
         }
 
-        // Check if the TTL (Time To Live) has run out
-        if (currentTime > ttlStartTime + ttlDelay) {
-            // If it has then, it is time to delete the object
+        if(currentTime > ttlStartTime + ttlDelay){
             GameThread.data.removeObjectWhenSafe(this);
-            return;
         }
     }
 

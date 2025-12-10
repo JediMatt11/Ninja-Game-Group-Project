@@ -242,7 +242,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
         switch (attackPhase) {
             case 1:
-                if (rng < 0.9) basicAttack();
+                if (rng < 0.9) lanceAttack()/*basicAttack()*/;
                 break;
 
             case 2:
@@ -323,20 +323,20 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         int startY = getY() + getBounds().height / 2;
 
         int targetX = player.getX() + player.getBounds().width / 2;
-        int targetY = player.getX() + player.getBounds().width / 2;
+        int targetY = player.getY() + player.getBounds().height / 2;
 
         Point target = new Point(targetX, targetY);
 
         int ttlMs = 3500;
-
         int projWidth = 50;
         int projHeight = 50;
 
-        return new BossLance("boss_lance", startX, startY, 5, projWidth, projHeight, target, ttlMs);
+        BossLance lance = new BossLance("lance.png", startX, startY, 5, projWidth, projHeight, target, ttlMs);
+
+        lance.setDamage(attackPower);
+
+        return lance;
     }
-
-
-
 
 // make a mthod that takes its attachphase and fix the attack power to that and phase one attack poer should be 25 and then going up by 25
 public void updateAttackPower() {
@@ -352,11 +352,9 @@ public void updateAttackPower() {
 
         if (cur <= max * 0.33f) {
             attackPhase = 3;
-        }
-        else if (cur <= max * 0.66f) {
+        } else if (cur <= max * 0.66f) {
             attackPhase = 2;
-        }
-        else {
+        } else {
             attackPhase = 1;
         }
 

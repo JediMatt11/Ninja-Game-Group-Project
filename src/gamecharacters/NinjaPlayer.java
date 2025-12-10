@@ -165,7 +165,7 @@ public class NinjaPlayer extends Player
 
     @Override
     public boolean handleObjectCollision(GameObject object){
-        if(object.getType() == NinjaGameObjectType.NINJA_SHURIKEN || object.getType() == NinjaGameObjectType.SKELETON_BONE || object.getType() == NinjaGameObjectType.PEA_PROJECTILE){
+        if(object.getType() == NinjaGameObjectType.NINJA_SHURIKEN || object.getType() == NinjaGameObjectType.SKELETON_BONE || object.getType() == NinjaGameObjectType.PEA_PROJECTILE || object.getType() == NinjaGameObjectType.BossLance){
             setCurHealth(getCurHealth() - object.getDamage());
             /*System.out.println("\n\n" + object.getDamage() + " has been received, new health is: " + getCurHealth() +
                      " The object that hit was NinjaGameObjectType: " + object.getType() + "\n\n");*/
