@@ -160,6 +160,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         {
             frameCounter++;
             curAnimation = idleDying;
+            //NinjaPlayer.addScore(1000);
             return;
         }
             super.update(objects);

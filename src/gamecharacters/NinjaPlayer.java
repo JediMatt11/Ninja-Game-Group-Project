@@ -65,9 +65,13 @@ public class NinjaPlayer extends Player
     }
     public static void addScore(int scoreToAdd) {
         score += scoreToAdd;
+        System.out.println("Score now = " + score);
         //BasicHUD.setScore(score);
     }
 
+    public int getScore() {
+        return score;
+    }
 
 
     @Override
