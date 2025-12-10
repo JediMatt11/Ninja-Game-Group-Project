@@ -23,6 +23,7 @@ public class Coin extends Collectible
         Player player = Player.getActivePlayer();
         GameThread.gameAudio.playClip("collect.wav", false);
         player.setScore(player.getScore() + score_value);
+        NinjaPlayer.addScore(score_value);
         if (player instanceof NinjaPlayer)
             ((NinjaPlayer)player).setCoins( ((NinjaPlayer)player).getCoins()+1);
     }

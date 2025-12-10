@@ -1,5 +1,6 @@
 package hud;
 
+import gamecharacters.NinjaPlayer;
 import gameframework.display.GameDisplay;
 import gameframework.display.HUDPanel;
 import java.awt.Color;
@@ -30,7 +31,7 @@ public class BasicHUD extends HUDPanel
     {
         if (!isEnabled())
             return;
-
+        score = NinjaPlayer.getActivePlayer().getScore();
         // Draw HUD frame
         g.setColor(Color.WHITE);
         g.drawRect(convertToHUDCoords(0, 'X'), convertToHUDCoords(0, 'Y'), 200, 80);

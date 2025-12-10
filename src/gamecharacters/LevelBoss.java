@@ -13,7 +13,6 @@ import gameframework.gameobjects.GameObjects;
 import gameframework.sound.GameAudio;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.BossLance;
-import gameobjects.Key;
 import java.awt.Point;
 
 import gameobjects.NinjaPlayerKunai;
@@ -44,6 +43,7 @@ public class LevelBoss extends GameCharacter
     private Animation idleDying;
     private Animation attackRangedLeft, getAttackRangedRight;
 
+    private boolean deadCheck;
 
 
     public LevelBoss(String name,
@@ -113,12 +113,12 @@ public class LevelBoss extends GameCharacter
         attackLeft.setSpeed(4);
 
 // ====== HEAVY ATTACK (Phase 2) ======
-        Spritesheet heavyRightSheet = new Spritesheet("boss_attack/bossHeavyAttackSheetRight.png", 3, 1, 3);
-        heavyAttackRight = new Animation(heavyRightSheet, (int)(scaleWidth * 1.3), scaleHeight);
+        Spritesheet heavyRightSheet = new Spritesheet("boss_attack/bossHeavyAttackSheetRight.png", 4, 1, 4);
+        heavyAttackRight = new Animation(heavyRightSheet, (int)(scaleWidth * 1.7), scaleHeight);
         heavyAttackRight.setSpeed(3);
 
-        Spritesheet heavyLeftSheet = new Spritesheet("boss_attack/bossHeavyAttackSheetLeft.png", 3, 1, 3, false);
-        heavyAttackLeft = new Animation(heavyLeftSheet, (int)(scaleWidth * 1.3), scaleHeight);
+        Spritesheet heavyLeftSheet = new Spritesheet("boss_attack/bossHeavyAttackSheetLeft.png", 4, 1, 4, false);
+        heavyAttackLeft = new Animation(heavyLeftSheet, (int)(scaleWidth * 1.7), scaleHeight);
         heavyAttackLeft.setSpeed(3);
 
 /*
@@ -155,28 +155,36 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
     public void update(GameObjects objects) {
 
-        if (isDead)
+        if (isDead && !deadCheck)
         {
             frameCounter++;
             curAnimation = idleDying;
+            NinjaPlayer.addScore(1000);
+            deadCheck = true;
+            return;
+        }
+        else if (isDead)
+        {
+            frameCounter++;
+            //curAnimation = idleDying
             return;
         }
             super.update(objects);
 
             // Movement & behavior cycle
             if (frameCounter < 20) {
-                setVelX(speed);
+                velX = speed;
                 curAnimation = walkRight;
                 direction = Direction.RIGHT;
             } else if (frameCounter < 40) {
-                setVelX(-speed);
+                velX = -speed;
                 curAnimation = walkLeft;
                 direction = Direction.LEFT;
             } else if (frameCounter < 60) {
-                setVelX(0);
+                velX = 0;
                 curAnimation = idle;
             } else if (frameCounter == 80) {
-                setVelX(0);
+                velX = 0;
                 curAnimation = idle;
                 performAttack();
             }
@@ -194,7 +202,6 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 // this would be called when it gets hit by a player
     public void takeDamage(int damage)
     {
-        Player player = Player.getActivePlayer();
         setCurHealth(getCurHealth() - damage);
 
         // Optional: play a hurt animation
@@ -202,7 +209,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
         if (getCurHealth() <= 0) {
             isDead = true;
-            setVelX(0);                    // stop movement immediately
+            velX = 0;                    // stop movement immediately
 
             // Play the death sound ONE TIME
             if (!deathSoundPlayed) {
@@ -216,8 +223,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 
             updatePhase();   // <--- REQUIRED
             updateAttackPower();
-            if (player instanceof NinjaPlayer)
-                ((NinjaPlayer)player).addKey(new Key("boss_key",-1,-1,-1,0,0));
+
         }
     }
 
@@ -326,20 +332,20 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         int startY = getY() + getBounds().height / 2;
 
         int targetX = player.getX() + player.getBounds().width / 2;
-        int targetY = player.getX() + player.getBounds().width / 2;
+        int targetY = player.getY() + player.getBounds().height / 2;
 
         Point target = new Point(targetX, targetY);
 
         int ttlMs = 3500;
-
         int projWidth = 50;
         int projHeight = 50;
 
-        return new BossLance("boss_lance", startX, startY, 5, projWidth, projHeight, target, ttlMs);
+        BossLance lance = new BossLance("lance.png", startX, startY, 5, projWidth, projHeight, target, ttlMs);
+
+        lance.setDamage(attackPower);
+
+        return lance;
     }
-
-
-
 
 // make a mthod that takes its attachphase and fix the attack power to that and phase one attack poer should be 25 and then going up by 25
 public void updateAttackPower() {
@@ -355,11 +361,9 @@ public void updateAttackPower() {
 
         if (cur <= max * 0.33f) {
             attackPhase = 3;
-        }
-        else if (cur <= max * 0.66f) {
+        } else if (cur <= max * 0.66f) {
             attackPhase = 2;
-        }
-        else {
+        } else {
             attackPhase = 1;
         }
 
@@ -378,16 +382,16 @@ public void updateAttackPower() {
                 knockback(go.getPosition().x < getPosition().x);//go.getDirection().compareTo(this.getDirection()) > 0);
                 // When boss collides with player, trigger an attack
                 handleCollision(go);
-                takeDamage(5);// Resolve overlap (prevents clipping)
+                takeDamage(50);// Resolve overlap (prevents clipping)
                 performAttack();      // Decide what kind of attack to do
                 break;
 // have it takeDamage with the star
 
-            case NinjaGameObjectType.NINJA_PLAYER_KUNAI:
+            case NinjaGameObjectType.NINJA_SHURIKEN:
                 // If the boss is hit by a player attack, take damage
                 handleCollision(go);
                 System.out.println("Boss hit by kunai!");
-                takeDamage(25);       // You can adjust the damage value or read it from the attack
+                takeDamage(10);       // You can adjust the damage value or read it from the attack
                 performAttack();      // Recalculate attack phase after taking damage
                 break;
 

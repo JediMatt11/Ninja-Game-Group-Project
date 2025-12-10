@@ -39,6 +39,7 @@ public class NinjaPlayer extends Player
     private static int score;
     private static GameObjects keyList;
 
+
     public int getCoins() {return coins;}
     public void setCoins(int newCoins)
     {
@@ -62,6 +63,16 @@ public class NinjaPlayer extends Player
         if (keyList==null)
             keyList=new GameObjects(false);
     }
+    public static void addScore(int scoreToAdd) {
+        score += scoreToAdd;
+        System.out.println("Score now = " + score);
+        //BasicHUD.setScore(score);
+    }
+
+    public int getScore() {
+        return score;
+    }
+
 
     @Override
     public void initializeStatus()
@@ -154,7 +165,7 @@ public class NinjaPlayer extends Player
 
     @Override
     public boolean handleObjectCollision(GameObject object){
-        if(object.getType() == NinjaGameObjectType.NINJA_SHURIKEN || object.getType() == NinjaGameObjectType.SKELETON_BONE || object.getType() == NinjaGameObjectType.PEA_PROJECTILE){
+        if(object.getType() == NinjaGameObjectType.NINJA_SHURIKEN || object.getType() == NinjaGameObjectType.SKELETON_BONE || object.getType() == NinjaGameObjectType.PEA_PROJECTILE || object.getType() == NinjaGameObjectType.BossLance){
             setCurHealth(getCurHealth() - object.getDamage());
             /*System.out.println("\n\n" + object.getDamage() + " has been received, new health is: " + getCurHealth() +
                      " The object that hit was NinjaGameObjectType: " + object.getType() + "\n\n");*/

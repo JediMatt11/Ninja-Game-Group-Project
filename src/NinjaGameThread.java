@@ -131,9 +131,9 @@ public class NinjaGameThread extends GameThread
         GameThread.changeKeyboardHandler(new NinjaKeyboardHandler());
 
         //guest player in the game :-) (for the time being)
-        ElfPlayer elfPlayer = new ElfPlayer("elf1", 300, 300,
-                150, 150);
-        GameThread.addPlayableCharacter(elfPlayer, false);
+       // ElfPlayer elfPlayer = new ElfPlayer("elf1", 300, 300,
+             //   150, 150);
+        //GameThread.addPlayableCharacter(elfPlayer, false);
 
         //create all playable characters for the game
         NinjaPlayer ninjaPlayer = new NinjaPlayer("ninja1", 200, 200,
