@@ -47,7 +47,7 @@ public class NinjaHUD extends HUDPanel
         COIN_SPRITE =GameThread.resourceManager.loadImageResource("hud/Coin.png","");
         KEY_SPRITE = GameThread.resourceManager.loadImageResource("hud/Key.png","");
 
-        PIXELIFY_SANS = new Font("fonts/PixelifySans.ttf",Font.PLAIN,60);
+        PIXELIFY_SANS = GameThread.resourceManager.loadFontResource("fonts/PixelifySans.ttf",60);
     }
 
     private void initializeHearts()
@@ -111,7 +111,7 @@ public class NinjaHUD extends HUDPanel
         g.drawImage(COIN_SPRITE,convertToHUDCoords(0,'X'),
                 convertToHUDCoords(scale + scale /8,'Y'), scale /2, scale /2,null);
 
-        g.drawString(":"+ player.getScore()/*getCoins()*/,convertToHUDCoords(scale /2,'X'),
+        g.drawString(":"+ player.getScore()/100,convertToHUDCoords(scale /2,'X'),
                 convertToHUDCoords(scale + subscale,'Y'));
 
         //draws the amount of keys that the player has
