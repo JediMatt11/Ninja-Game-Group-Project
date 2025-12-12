@@ -60,6 +60,7 @@ public class FireSpirit extends GameCharacter {
         Spritesheet spritesheet3 = new Spritesheet("fire_explode.png", 2, 2, 4, false);
         dieDown = new Animation(spritesheet3, scaleWidth, scaleHeight);
         dieDown.setSpeed(10);
+        dieDown.linkSoundEffect("fireSpirit_boom.wav",true,false);
     }
 
     @Override
@@ -116,6 +117,7 @@ public class FireSpirit extends GameCharacter {
 
     private void explode() {
         if (isDead) return;
+
 
         System.out.println("FireSpirit starting explosion...");
         isDead = true;
