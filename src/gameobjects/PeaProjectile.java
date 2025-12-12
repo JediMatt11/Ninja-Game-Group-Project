@@ -36,6 +36,10 @@ public class PeaProjectile extends InanimateObject {
 
         setGravity(0);
 
+        //Added By Logan
+        setDamage(DAMAGE);
+        //
+
         initVelocityVectors();
     }
 

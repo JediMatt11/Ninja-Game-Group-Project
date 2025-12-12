@@ -62,6 +62,10 @@ public class SkeletonBone extends InanimateObject {
         setDamage(DAMAGE);
         //
 
+        //Added By Logan
+        setDamage(DAMAGE);
+        //
+
         initVelocityVectors();
         initializeAnimations();
 
@@ -199,10 +203,10 @@ public class SkeletonBone extends InanimateObject {
         }
 
         // Check if the TTL (Time To Live) has run out
-        if (currentTime > ttlStartTime + ttlDelay || collidesWith(ninja)) {
+        if (currentTime > ttlStartTime + ttlDelay) {
             // If it has then, it is time to delete the object
             GameThread.data.removeObjectWhenSafe(this);
-            ninja.setCurHealth(ninja.getCurHealth() - 10);
+//            ninja.setCurHealth(ninja.getCurHealth() - 10);
             System.out.println(ninja.getCurHealth());
 
             return;

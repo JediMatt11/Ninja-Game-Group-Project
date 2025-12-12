@@ -1,13 +1,11 @@
 package gameobjects;
 
 import gameframework.GameThread;
-import gameframework.animations.Animation;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameframework.inputhandlers.MouseHandler;
 
 import java.awt.*;
-import java.util.Random;
 
 import static java.lang.Math.sqrt;
 
@@ -19,9 +17,6 @@ public class NinjaPlayerKunai extends ThrownWeapon {
     private long delay = 2000;
     private double vx;
     private double vy;
-    private Animation disappear;
-    private Animation staticView;
-    private Random rand = new Random();
     private boolean thrownByPlayer;
     private long ttlStartTime = 0;
     private int ttlDelay;
