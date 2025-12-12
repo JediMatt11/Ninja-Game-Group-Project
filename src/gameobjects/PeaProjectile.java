@@ -20,6 +20,7 @@ public class PeaProjectile extends InanimateObject {
     private int speed = 6;
     private double vx;
     private double vy;
+    private final int DAMAGE = 10;
 
     // bouncing mechanics
     private int maxBounces = 2; // max number of bounces allowed

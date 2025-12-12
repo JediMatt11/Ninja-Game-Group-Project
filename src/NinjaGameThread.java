@@ -141,10 +141,10 @@ public class NinjaGameThread extends GameThread
         GameThread.addPlayableCharacter(ninjaPlayer, true);
 
         //RANGED WEAPON TESTING
-        WeaponFactory shurikenFactory = new ShurikenFactory();
-        Weapon shuriken = shurikenFactory.createWeapon(ninjaPlayer);
-        ninjaPlayer.setWeapon(shuriken);
-        GameThread.data.addObjectWhenSafe(shuriken);
+//        WeaponFactory shurikenFactory = new ShurikenFactory();
+//        Weapon shuriken = shurikenFactory.createWeapon(ninjaPlayer);
+//        ninjaPlayer.setWeapon(shuriken);
+//        GameThread.data.addObjectWhenSafe(shuriken);
 
         //MELEE WEAPON TESTING
         /*WeaponFactory specialStarFactory = new SpecialStarFactory();
