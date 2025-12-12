@@ -1,4 +1,5 @@
 import gamecharacters.FireSpirit;
+import gameframework.display.StartMenu;
 import hud.NinjaHUD;
 import gamecharacters.ElfPlayer;
 import gamecharacters.NinjaPlayer;
@@ -13,16 +14,65 @@ import gameframework.weapons.WeaponFactory;
 import gameweapons.ShurikenFactory;
 //import gameweapons.SpecialStarFactory;
 
+import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 
 public class NinjaGameThread extends GameThread
 {
     public static final int DISPLAY_WIDTH = 1920 /*1280*/;
     public static final int DISPLAY_HEIGHT = 1080 /*800*/;
 
+    private static JFrame menuFrame;
+    private static StartMenu startMenu;
+    public volatile static boolean gameStarted = false;
+
     public NinjaGameThread(GameObjectFactory gameObjectFactory)
     {
         super(gameObjectFactory);
+    }
+
+    private static void showStartMenu()
+    {
+
+        menuFrame = new JFrame("Ninja Game - Menu");
+        menuFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        menuFrame.setResizable(false);
+
+        BufferedImage menuBackground = null;
+        try
+        {
+            menuBackground = resourceManager.loadImageResource("FirstLevel_BG.png", "level1");
+        } catch (Exception e)
+        {
+            System.out.println("Could not load menu background, using default");
+        }
+
+        startMenu = new StartMenu(DISPLAY_WIDTH, DISPLAY_HEIGHT, menuBackground);
+
+        startMenu.setMenuListener(new StartMenu.MenuListener()
+        {
+            @Override
+            public void onPlayClicked()
+            {
+
+                menuFrame.setVisible(false);
+                menuFrame.dispose();
+                gameStarted = true;
+            }
+
+            @Override
+            public void onQuitClicked()
+            {
+                System.exit(0);
+            }
+        });
+
+        menuFrame.add(startMenu);
+        menuFrame.pack();
+        menuFrame.setLocationRelativeTo(null);
+        menuFrame.setVisible(true);
+
     }
 
 
@@ -70,6 +120,10 @@ public class NinjaGameThread extends GameThread
         GameThread.AREA_GRID_COLS = 6;
         GameThread.AREA_GRID_ROWS = 1;
         /********/
+
+        showStartMenu();
+        // freeze this thread until the user presses play in the start menu
+        while (!gameStarted);
 
         //create the game thread and start the engine
         NinjaGameThread ninjaGameThread = new NinjaGameThread(ninjaGameObjectFactory);

@@ -23,8 +23,6 @@ public class Ninja extends GameCharacter {
     private long assualtTime = 500;
     private boolean assualtExhausted = false;
     private boolean isDead = false;
-    private long removalTimeMillis = 0;
-    private static final int REMOVAL_DELAY = 500;
     // Attack loop variables
     private long attackDelay = 1500;
     private long lastAttackTime = 0;
@@ -84,7 +82,7 @@ public class Ninja extends GameCharacter {
         Spritesheet spritesheetDeath = new Spritesheet("ninja_death_animation3.png",
                 3, 3, 9, true);
         dieDown = new Animation(spritesheetDeath, scaleWidth + 30, scaleHeight + 15);
-        dieDown.setSpeed(3);
+        dieDown.setSpeed(5);
         dieDown.runOnlyOnce();
 
         Spritesheet spritesheetIdle = new Spritesheet("ninja_idle.png",
@@ -255,10 +253,9 @@ public class Ninja extends GameCharacter {
             }
         } else {
             stop();
-            if (System.currentTimeMillis() >= removalTimeMillis) {
-                // Removes the character from the update list because the character has died
+            // Removes the character from the update list after the death animation because the character has died
+            if (dieDown.getCurrentFrameIndex() >= 8)
                 GameThread.data.removeObjectWhenSafe(this);
-            }
         }
     }
 
@@ -302,8 +299,9 @@ public class Ninja extends GameCharacter {
 
     @Override
     public boolean handleCollision(GameObject collidingObject) {
-        if(collidingObject.getType() == NinjaGameObjectType.NINJA_PLAYER_KUNAI) {
-            setCurHealth(getCurHealth() - collidingObject.getDamage());
+        if(collidingObject.getClass().getSuperclass().getSimpleName().equals("ThrownWeapon")) {
+            int dmg = collidingObject.getDamage();
+            takeDamage(dmg);
             GameThread.data.removeObjectWhenSafe(collidingObject);
         }
 
@@ -312,10 +310,14 @@ public class Ninja extends GameCharacter {
             curAnimation = dieDown;
             GameThread.data.removeObjectWhenSafe(awarenessIndicator);
             isDead = true;
-            removalTimeMillis = System.currentTimeMillis() + REMOVAL_DELAY;
         }
 
         return super.handleCollision(collidingObject);
+    }
+
+    @Override
+    public void takeDamage(int damage) {
+        setCurHealth(getCurHealth() - damage);
     }
 
     /* Steve: Temporary, used for debugging*/

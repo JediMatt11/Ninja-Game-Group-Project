@@ -20,9 +20,6 @@ public class PeaProjectile extends InanimateObject {
     private int speed = 6;
     private double vx;
     private double vy;
-    //Added By Logan
-    private final int DAMAGE = 10;
-    //
 
     // bouncing mechanics
     private int maxBounces = 2; // max number of bounces allowed
@@ -38,9 +35,6 @@ public class PeaProjectile extends InanimateObject {
         requiresUpdating = true;
 
         setGravity(0);
-        //Added By Logan
-        setDamage(DAMAGE);
-        //
 
         //Added By Logan
         setDamage(DAMAGE);
@@ -51,23 +45,16 @@ public class PeaProjectile extends InanimateObject {
 
     @Override
     protected void initializeBaseAnimation(BufferedImage image) {
-        BufferedImage peaImg = GameThread.resourceManager.loadImageResource(
-                "pea_projectile.png", "level1"
-        );
+        BufferedImage peaImg = GameThread.resourceManager.loadImageResource("pea_projectile.png", "level1");
+        Animation projAnim = new Animation(peaImg, "pea_projectile", scaleWidth, scaleHeight);
+        projAnim.setSpeed(0);
 
-        if (peaImg != null) {
-            Animation projAnim = new Animation(peaImg, "pea_projectile", scaleWidth, scaleHeight);
-            projAnim.setSpeed(0);
-
-            // adjust borders for unmovable objects
-            if (isUnmovable()) {
-                projAnim.adjustFrameBordersPosition(getX(), getY());
-            }
-
-            changeActiveAnimation(projAnim, true);
-        } else {
-            System.err.println("ERROR: Could not load pea image for pea projectile!");
+        // adjust borders for unmovable objects
+        if (isUnmovable()) {
+            projAnim.adjustFrameBordersPosition(getX(), getY());
         }
+
+        changeActiveAnimation(projAnim, true);
     }
 
     @Override

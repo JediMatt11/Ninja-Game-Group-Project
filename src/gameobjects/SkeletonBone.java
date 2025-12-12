@@ -19,7 +19,7 @@ public class SkeletonBone extends InanimateObject {
 
     private NinjaPlayer ninja;
     private final int TARGET_Y_BUFFER = 75;
-    private final int SPAWN_Y_BUFFER = 25;
+    private final int SPAWN_Y_BUFFER = 50;
     private boolean atTarget = false;
     private boolean atNinja = false;
     private boolean hone = false;
@@ -47,12 +47,15 @@ public class SkeletonBone extends InanimateObject {
         super(name, x, y, z, scaleWidth, scaleHeight);
         setType(NinjaGameObjectType.SKELETON_BONE);
         this.targetPosition = targetPosition;
-        this.startPosition = new Point(x, y + SPAWN_Y_BUFFER); // Adds a buffer amount so that it can more accurately advance the target
+        this.startPosition = new Point(x , y); // Adds a buffer amount so that it can more accurately advance the target
         requiresUpdating = true;
         this.ttlDelay = TTL;
         this.ttlStartTime = System.currentTimeMillis();
 
-        this.targetPosition.y = this.targetPosition.y + TARGET_Y_BUFFER;
+        this.targetPosition.y = this.targetPosition.y - 75;
+
+
+
 
         setGravity(0);
         //Added By Logan
@@ -88,7 +91,14 @@ public class SkeletonBone extends InanimateObject {
     }
 
     @Override
-    public boolean handleObjectCollision(GameObject object){ return false;}
+    public boolean handleObjectCollision(GameObject collidingObject){
+        if (!collidingObject.isDisableCollision()) {
+            GameThread.data.removeObjectWhenSafe(this);
+            return true;
+        }
+        else
+            return true;
+    }
 
     @Override
     public boolean shouldIgnoreCollisionWith(GameObject other){

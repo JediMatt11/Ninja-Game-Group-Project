@@ -3,29 +3,31 @@ package gamecharacters;
 import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
+import gameframework.gameai.navigation.flying.FlyingEnemyAI;
+import gameframework.gameai.navigation.flying.FlyingPatrolBehavior;
+import gameframework.gameai.navigation.flying.FlyingMeleeBehavior;
 import gameframework.gamecharacters.GameCharacter;
 import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
 
-// Updated as of 12/03/2025
+import java.awt.*;
 
 public class FireSpirit extends GameCharacter {
 
-    private final int MAX_CHARACTER_VISION = 500;
-    private double distanceToPlayer;
-    private Player currentPlayer;
-
+    private Player currentPlayer = null;
     private boolean isDead = false;
+    private final double EXPLOSION_DISTANCE = 120;
 
-    int i = 0;
+    private int explosionTimer = 40;
 
-    public FireSpirit(String name,
-                      int x, int y, int z,
-                      int scaleWidth, int scaleHeight) {
-        super(name, NinjaGameObjectType.FIRE_SPIRIT,
-                x, y, scaleWidth, scaleHeight);
+    private FlyingEnemyAI movementAI;
+    private FlyingPatrolBehavior patrolBehavior;
+    private FlyingMeleeBehavior chaseBehavior;
+
+    public FireSpirit(String name, int x, int y, int z, int scaleWidth, int scaleHeight) {
+        super(name, NinjaGameObjectType.FIRE_SPIRIT, x, y, scaleWidth, scaleHeight);
     }
 
     @Override
@@ -33,105 +35,95 @@ public class FireSpirit extends GameCharacter {
         speed = 5;
         setTotalHealth(100);
         setCurHealth(100);
+        patrolBehavior = new FlyingPatrolBehavior(this, new Point(getX() - 100, getY()), new Point(getX() + 100, getY()));
+        chaseBehavior = new FlyingMeleeBehavior(this, speed);
+        movementAI = new FlyingEnemyAI(this, patrolBehavior, chaseBehavior, 500);
         curAnimation = idle;
     }
 
     @Override
     public void initializeAnimations() {
-        Spritesheet spritesheet = new Spritesheet("fire_idle.png", 1, 2, 2, false);
-        idle = new Animation(spritesheet, scaleWidth, scaleHeight);
+        Spritesheet idleSheet = new Spritesheet("fire_idle.png", 1, 2, 2, false);
+        idle = new Animation(idleSheet, scaleWidth, scaleHeight);
         idle.setSpeed(8);
 
-        Spritesheet spritesheet1 = new Spritesheet("fire_right.png", 2, 1, 2,false);
-        walkRight = new Animation(spritesheet1, scaleWidth, scaleHeight);
+        Spritesheet rightSheet = new Spritesheet("fire_right.png", 2, 1, 2, false);
+        walkRight = new Animation(rightSheet, scaleWidth, scaleHeight);
         walkRight.setSpeed(10);
         runRight = walkRight;
 
-        Spritesheet spritesheet2 = new Spritesheet("fire_left.png", 2, 1, 2,false);
-        walkLeft = new Animation(spritesheet2, scaleWidth, scaleHeight);
+        Spritesheet leftSheet = new Spritesheet("fire_left.png", 2, 1, 2, false);
+        walkLeft = new Animation(leftSheet, scaleWidth, scaleHeight);
         walkLeft.setSpeed(10);
         runLeft = walkLeft;
-    }
 
+        Spritesheet spritesheet3 = new Spritesheet("fire_explode.png", 2, 2, 4, false);
+        dieDown = new Animation(spritesheet3, scaleWidth, scaleHeight);
+        dieDown.setSpeed(10);
+    }
 
     @Override
     public void update(GameObjects objects) {
-        if (isDead) return;
+        if (isDead) {
+            explosionTimer--;
+
+            if (explosionTimer <= 0) {
+
+                if (currentPlayer != null) {
+
+                    int damage = 50;
+                    int newHealth = Math.max(0, currentPlayer.getCurHealth() - damage);
+                    currentPlayer.setCurHealth(newHealth);
+                    System.out.println("Player took " + damage + " damage from explosion!");
+                }
+
+                GameThread.data.removeObjectWhenSafe(this);
+            }
+            return;
+        }
 
         super.update(objects);
 
-        // Safety check to find the player if not set
-        if (currentPlayer == null) {
-            currentPlayer = Player.getActivePlayer();
-            if (currentPlayer == null) {
-                for (GameObject obj : objects) {
-                    if (obj instanceof Player) {
-                        currentPlayer = (Player) obj;
-                        break;
-                    }
+        if (currentPlayer == null || !objects.contains(currentPlayer)) {
+            currentPlayer = null;
+            for (GameObject obj : objects) {
+                if (obj instanceof NinjaPlayer p) {
+                    currentPlayer = p;
+                    break;
                 }
             }
+            if (currentPlayer == null) return;
         }
 
-        if (currentPlayer != null && isPlayerClose()) {
-            chasePlayer(objects);
+        boolean chasing = movementAI.update(currentPlayer);
+        if (chasing) {
+            double dist = calculateDistanceToObject(currentPlayer);
+
+            if (dist <= EXPLOSION_DISTANCE) {
+                explode();
+                return;
+            }
+
+            if (getVelX() > 0) curAnimation = runRight;
+            else if (getVelX() < 0) curAnimation = runLeft;
+
         } else {
-            // Patrol Logic
-            setVelY(0);
-            i++;
-            if (i < 60) {
-                setVelX(3);
-                curAnimation = walkRight;
-                if (objects.size() > 13 && collidesWith(objects.get(13))) {
-                    i = 61;
-                }
-            } else if (i < 120) {
-                setVelX(-3);
-                curAnimation = walkLeft;
-                if (objects.size() > 13 && collidesWith(objects.get(13))) {
-                    i = 0;
-                }
-            } else {
-                i = 0;
-            }
-        }
-    }
-
-    public void chasePlayer(GameObjects objects) {
-        double diffX = currentPlayer.getX() - getX();
-        double diffY = currentPlayer.getY() - getY();
-        double distance = Math.sqrt(diffX * diffX + diffY * diffY);
-
-        if (distance > 0) {
-            setVelX((int) Math.round((diffX / distance) * speed));
-            setVelY((int) Math.round((diffY / distance) * speed));
-        }
-
-        if (getVelX() > 0) curAnimation = runRight;
-        else if (getVelX() < 0) curAnimation = runLeft;
-
-        if (distance <= 50) {
-            explode();
+            if (getVelX() > 0) curAnimation = walkRight;
+            else if (getVelX() < 0) curAnimation = walkLeft;
+            else curAnimation = idle;
         }
     }
 
     private void explode() {
         if (isDead) return;
 
+        System.out.println("FireSpirit starting explosion...");
         isDead = true;
-        System.out.println("FireSpirit exploded!");
+        setVelX(0);
+        setVelY(0);
 
-        setCurHealth(0);
+        curAnimation = dieDown;
+        curAnimation.reset();
 
-        setX(-10000);
-        setY(-10000);
-
-        GameThread.data.removeObjectWhenSafe(this);
     }
-
-    private boolean isPlayerClose() {
-        distanceToPlayer = calculateDistanceToObject(currentPlayer);
-        return distanceToPlayer <= MAX_CHARACTER_VISION;
-    }
-
 }

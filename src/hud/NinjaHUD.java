@@ -4,6 +4,7 @@ import gamecharacters.NinjaPlayer;
 import gameframework.GameThread;
 import gameframework.display.GameDisplay;
 import gameframework.display.HUDPanel;
+import gameframework.gamecharacters.Player;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -15,15 +16,17 @@ public class NinjaHUD extends HUDPanel
 {
     public final int HEART_VALUE = 100;
 
+    //GUI assets
     private static BufferedImage COIN_SPRITE;
     private static BufferedImage KEY_SPRITE;
     private Font PIXELIFY_SANS;
 
+    //object data
     private ArrayList<Heart> hearts;
     private NinjaPlayer player;
     private int lastHealth;
 
-    public NinjaPlayer getPlayer() {return player;}
+    public Player getPlayer (){return player;}
     public void setPlayer(NinjaPlayer player)
     {
         if (player != null)
@@ -47,7 +50,7 @@ public class NinjaHUD extends HUDPanel
         COIN_SPRITE =GameThread.resourceManager.loadImageResource("hud/Coin.png","");
         KEY_SPRITE = GameThread.resourceManager.loadImageResource("hud/Key.png","");
 
-        PIXELIFY_SANS = new Font("fonts/PixelifySans.ttf",Font.PLAIN,60);
+        PIXELIFY_SANS = GameThread.resourceManager.loadFontResource("fonts/PixelifySans.ttf",60);
     }
 
     private void initializeHearts()
@@ -62,11 +65,9 @@ public class NinjaHUD extends HUDPanel
         }
 
         //will be used to generate the amount of hearts that are full
-        //this is where the issue is
         int fullHeartAmount = player.getCurHealth()/HEART_VALUE;
         for (Heart heart: hearts)
         {
-            //this is somehow setting all the hearts at the same time??
             if (fullHeartAmount > 0)
                 heart.setHeartIsEmpty(false);
 
@@ -84,8 +85,11 @@ public class NinjaHUD extends HUDPanel
 
         //display item box on screen
         ItemBox box = new ItemBox();
-        g.drawImage(box.initializeCurrentItem(),convertToHUDCoords(0,'X'),
+        g.drawImage(ItemBox.emptyBox,convertToHUDCoords(0,'X'),
                 convertToHUDCoords(0, 'Y'), scale, scale,null);
+        //draws the current weapon being held
+        g.drawImage(box.initializeCurrentItem(),convertToHUDCoords(0,'X'),convertToHUDCoords(0,'Y'),
+                scale,scale,null);
 
         //checks to update the status of hearts and clears the hearts
         if (player.getCurHealth() != lastHealth)
@@ -111,13 +115,13 @@ public class NinjaHUD extends HUDPanel
         g.drawImage(COIN_SPRITE,convertToHUDCoords(0,'X'),
                 convertToHUDCoords(scale + scale /8,'Y'), scale /2, scale /2,null);
 
-        g.drawString(":"+ player.getScore()/*getCoins()*/,convertToHUDCoords(scale /2,'X'),
+        g.drawString(":"+ player.getScore(),convertToHUDCoords(scale /2,'X'),
                 convertToHUDCoords(scale + subscale,'Y'));
 
         //draws the amount of keys that the player has
-        g.drawImage(KEY_SPRITE,convertToHUDCoords(scale + scale,'X'),
+        g.drawImage(KEY_SPRITE,convertToHUDCoords(scale*3,'X'),
                 convertToHUDCoords(scale + scale /8,'Y'), scale, scale /2,null);
-        g.drawString(":"+player.getKeys(),convertToHUDCoords(scale *3,'X'),
+        g.drawString(":"+player.getKeys(),convertToHUDCoords(scale *4,'X'),
                 convertToHUDCoords(scale +subscale,'Y'));
     }
 }
