@@ -35,6 +35,9 @@ public class NinjaPlayer extends Player
     private int keys;
     private final int DEFAULT_NINJA_JUMP_IMPULSE=-13;
 
+    private long last_damage_taken;
+    private final double DAMAGE_DELAY = 1000;
+
     //Nate
     private static int score;
     private static GameObjects keyList;
@@ -77,6 +80,7 @@ public class NinjaPlayer extends Player
         setKeys(0);
         setCoins(0);
         jumpImpulse = DEFAULT_NINJA_JUMP_IMPULSE;
+        last_damage_taken = 0;
 
     }
 
@@ -164,6 +168,9 @@ public class NinjaPlayer extends Player
                 gameAudio.playClip("game-over.wav", false);
             } else gameAudio.playClip("death-hit-sound.wav", false);
         }
+
+        if (object.getType() == NinjaGameObjectType.SAMURAI_MINI_BOSS)
+            return false;
 
         if(canClipThroughLedges && isLedge(object)){
 
@@ -256,6 +263,8 @@ public class NinjaPlayer extends Player
         return false;
     }
 
+
+
     /* Temporary used for debugging*/
     public boolean isNinja() { return true;}
     public void setPosition(int x, int y)
@@ -271,6 +280,15 @@ public class NinjaPlayer extends Player
         if (x < getX() - 30)
             x = x;
         super.setPosition(x, y);
+    }
+
+    @Override
+    public void takeDamage(int damage)
+    {
+        if (System.currentTimeMillis()-last_damage_taken < DAMAGE_DELAY)
+            return;
+        super.takeDamage(damage);
+        last_damage_taken = System.currentTimeMillis();
     }
     /********/
 }
