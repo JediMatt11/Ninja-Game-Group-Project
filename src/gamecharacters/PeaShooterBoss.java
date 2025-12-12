@@ -5,6 +5,7 @@ import gameframework.GameThread;
 import gameframework.animations.Animation;
 import gameframework.animations.Spritesheet;
 import gameframework.gamecharacters.GameCharacter;
+import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.GameObject;
 import gameframework.gameobjects.GameObjects;
 import gameobjects.NinjaGameObjectType;
@@ -138,18 +139,10 @@ public class PeaShooterBoss extends GameCharacter {
         // Update animation to face the player
         updateAnimationTowardsPlayer(dx, dy);
 
-        spawnPeaProjectile(dx, dy, distance);
+        spawnPeaProjectile(dx, dy, distance, player);
     }
 
-    private void spawnPeaProjectile(float dx, float dy, float distance) {
-        // get the player
-        gameframework.gamecharacters.Player player = gameframework.gamecharacters.Player.getActivePlayer();
-        if (player == null) return;
-
-        // normalize direction
-        float vx = (dx / distance) * PROJECTILE_SPEED;
-        float vy = (dy / distance) * PROJECTILE_SPEED;
-
+    private void spawnPeaProjectile(float dx, float dy, float distance, Player player) {
         // spawn position at a center of boss
         int spawnX = getX() + (scaleWidth / 2) - 15; // -15 to center the 30px pea
         int spawnY = getY() + (scaleHeight / 2) - 15;

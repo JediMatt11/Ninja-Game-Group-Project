@@ -134,6 +134,6 @@ public class Skeleton extends GameCharacter {
     }
 
     private GameObject spawnBone() {
-        return new SkeletonBone("bone_static.png", getX(), getY(), 20, 150, 150, ninja.getPosition(), 3500);
+        return new SkeletonBone("bone_static.png", getX(), getY(), 20, 100, 100, ninja.getPosition(), 3500);
     }
 }

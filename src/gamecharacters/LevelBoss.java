@@ -13,6 +13,7 @@ import gameframework.gameobjects.GameObjects;
 import gameframework.sound.GameAudio;
 import gameobjects.NinjaGameObjectType;
 import gameobjects.BossLance;
+import gameobjects.Key;
 import java.awt.Point;
 
 import gameobjects.NinjaPlayerKunai;
@@ -27,6 +28,7 @@ import java.awt.image.BufferedImage;
 
 public class LevelBoss extends GameCharacter
 {
+   // private static final Object DEFAULT_SCORE = 1000;
     private int attackCooldown = 0; // frames until next attack allowed
     private int attackPhase = 1;// 1 = normal, 2 = enraged, etc.
     private int attackPower=25;
@@ -35,7 +37,7 @@ public class LevelBoss extends GameCharacter
     private boolean isDead;
     private boolean deathSoundPlayed = false;
 
-
+    //private final int DEAFULT_SCORE = 100;
 
     // === Boss-specific animations ===
     private Animation heavyAttackLeft, heavyAttackRight;
@@ -61,8 +63,8 @@ public class LevelBoss extends GameCharacter
     {
         // The boss should be stronger and slower than regular enemies
         speed = 5;                 // slower but powerful
-        setTotalHealth(1000);      // high HP for a boss
-        setCurHealth(1000);
+        setTotalHealth(10);      // high HP for a boss
+        setCurHealth(10);
         //gravity = 0;
 
         curAnimation = idle;       // start idle
@@ -158,6 +160,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
         {
             frameCounter++;
             curAnimation = idleDying;
+            //NinjaPlayer.addScore(1000);
             return;
         }
             super.update(objects);
@@ -193,6 +196,7 @@ The code for managing the delay between attacks (attackCooldown) is present but 
 // this would be called when it gets hit by a player
     public void takeDamage(int damage)
     {
+        Player player = Player.getActivePlayer();
         setCurHealth(getCurHealth() - damage);
 
         // Optional: play a hurt animation
@@ -208,13 +212,15 @@ The code for managing the delay between attacks (attackCooldown) is present but 
                 idleDying.linkSoundEffect("BossDeath.wav", true, false);
                 //GameAudio.playSound("BossDeath.wav");
                 deathSoundPlayed = true;
+                player.setScore(player.getScore() + 1000);
             }
             curAnimation = idleDying;    // show death animation
             System.out.println(getName() + " has died!");
 
             updatePhase();   // <--- REQUIRED
             updateAttackPower();
-
+          //  if (player instanceof NinjaPlayer)
+              //  ((NinjaPlayer)player).addKey(new Key("boss_key",-1,-1,-1,0,0));
         }
     }
 

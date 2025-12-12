@@ -1,6 +1,8 @@
 package gameobjects;
 
 import gamecharacters.NinjaPlayer;
+import gameframework.GameThread;
+import gameframework.gamecharacters.Player;
 import gameframework.gameobjects.Collectible;
 
 public class Coin extends Collectible
@@ -18,8 +20,11 @@ public class Coin extends Collectible
     public void collect()
     {
         super.collect();
-        NinjaPlayer.addScore(score_value);
-        NinjaPlayer.setCoins(NinjaPlayer.getCoins()+1);
+        Player player = Player.getActivePlayer();
+        GameThread.gameAudio.playClip("collect.wav", false);
+        player.setScore(player.getScore() + score_value);
+        if (player instanceof NinjaPlayer)
+            ((NinjaPlayer)player).setCoins( ((NinjaPlayer)player).getCoins()+1);
     }
 
     public void setScore_value(int new_score_value)
